@@ -1,0 +1,503 @@
+var suggestList = [
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    {"label":"期間限定！ お得なSTORMゲーミングPCセット [パソコン][特集]","url":"//www.sofmap.com/contents/?id=nw_ga_storm&sid=20240518&ref=sjt"},
+    {"label":"ASUS(エイスース) ポータブルゲーミングPC ROG Ally X(エイライ) [パソコン]","url":"//www.sofmap.com/contents/?id=nw_ga_asus&sid=rog_ally&ref=sjt"},
+    {"label":"Surface Pro 第11世代 (サーフェス プロ) [特集]","url":"//www.sofmap.com/contents/?id=surface&sid=2024&ref=sjt#pro11"},
+    {"label":"Surface Laptop 第7世代 (サーフェス ラップトップ) [特集]","url":"//www.sofmap.com/contents/?id=surface&sid=2024&ref=sjt#laptop138"},
+    
+    {"label":"Apple iPad Pro (M4) 11インチ/13インチ [アップル]","url":"//www.sofmap.com/contents/?id=apple&sid=ipad_pro2405&ref=sjt"},
+    {"label":"Apple iPad Air (M2) 11インチ/13インチ [アップル]","url":"//www.sofmap.com/contents/?id=apple&sid=ipad_air2405&ref=sjt"},
+    
+    {"label":"ゲーミングデスクトップPC STORM(ストーム) [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_storm&sid=0&ref=sjt"},
+    {"label":"ソフマップオリジナル STORM BTOパソコン カスタマイズ注文 [BTO/CTO]","url":"//www.sofmap.com/contents/?id=nw_ga_storm&sid=bto&ref=sjt"},
+    {"label":"ゲーミングデスクトップPC STORM(ストーム) 幻界シリーズ [BTO][特集]","url":"//www.sofmap.com/contents/?id=nw_ga_storm&sid=genkai&ref=sjt"},
+    {"label":"ゲーミングデスクトップPC STORM(ストーム) 新界シリーズ [BTO][特集]","url":"//www.sofmap.com/contents/?id=nw_ga_storm&sid=shinkai&ref=sjt"},
+    {"label":"ゲーミングデスクトップPC STORM(ストーム) 鏡界シリーズ [BTO][特集]","url":"//www.sofmap.com/contents/?id=nw_ga_storm&sid=kyokai&ref=sjt"},
+    {"label":"ゲーミングデスクトップPC STORM(ストーム) NV5シリーズ [BTO][特集]","url":"//www.sofmap.com/contents/?id=nw_ga_storm&sid=nv5&ref=sjt"},
+    
+    {"label":"MSI CLAW（エムエスアイ クロー） ポータブルゲーミングPC [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_msi&sid=claw&ref=sjt"},
+    {"label":"Apple M3チップ搭載 MacBook Air 13インチ (マックブック エアー) [アップル]","url":"//www.sofmap.com/search_result/exec/?product_code=100827585+100827586+100827587+100827588+100827589+100827590+100827591+100827592+100827601+100827602+100827603+100827604&ref=sjt"},
+    {"label":"Apple M3チップ搭載 MacBook Air 15インチ (マックブック エアー) [アップル]","url":"//www.sofmap.com/search_result/exec/?product_code=100827593+100827594+100827595+100827596+100827597+100827598+100827599+100827600+100827605+100827606+100827607+100827608&ref=sjt"},
+    {"label":"ポータブル電源のおすすめ商品 [特集]","url":"//www.sofmap.com/contents/?id=nw_et_select&sid=potaden&ref=sjt"},
+    {"label":"Acer(エイサー) Core Ultra 7 プロセッサー搭載 AIエンジン内蔵モバイルノートパソコン 「Swift Go」 [パソコン]","url":"//www.sofmap.com/contents/?id=nw_pc_acer&sid=swiftgo&ref=sjt"},
+    {"label":"Lenovo(レノボ) ポータブルゲーミングPC Legion Go [パソコン]","url":"//www.sofmap.com/product_detail.aspx?sku=100616636&ref=sjt"},
+    {"label":"GIGABYTE（ギガバイト）ゲーミング特集 [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_gigabyte&sid=0&ref=sjt"},
+    {"label":"Apple M3 Pro/M3 Maxチップ搭載 MacBook Pro 16インチ (マックブック プロ) [アップル]","url":"//www.sofmap.com/contents/?id=apple&sid=newproduct&ref=sjt#macbook16"},
+    {"label":"Apple M3/M3 Pro/M3 Maxチップ搭載 MacBook Pro 14インチ (マックブック プロ) [アップル]","url":"//www.sofmap.com/contents/?id=apple&sid=newproduct&ref=sjt#macbook14"},
+    {"label":"Apple M3チップ搭載 iMac 24インチ (アイマック) [アップル]","url":"//www.sofmap.com/contents/?id=apple&sid=newproduct&ref=sjt#imac24"},
+    {"label":"GeForce RTX40 SUPERシリーズ グラフィックボード［特集］","url":"//www.sofmap.com/contents/?id=nw_ga_nvidia&sid=rtx40super&ref=sjt"},
+    {"label":"オールインワンVRヘッドセット Meta Quest 3 (メタ クエスト 3) [特集]","url":"//www.sofmap.com/contents/?id=meta&sid=quest3&ref=sjt"},
+    {"label":"Apple Watch Ultra 2 (AppleWatchUltra2) [アップルウォッチ]","url":"//www.sofmap.com/contents/?id=applewatch&sid=ultra2_list&ref=sjt"},
+    {"label":"Apple Watch Series 9（GPS + Cellularモデル） (AppleWatchSeries9) [アップルウォッチ]","url":"//www.sofmap.com/contents/?id=applewatch&sid=9_list_c&ref=sjt"},
+    {"label":"Apple Watch Series 9（GPSモデル） (AppleWatchSeries9) [アップルウォッチ]","url":"//www.sofmap.com/contents/?id=applewatch&sid=9_list&ref=sjt"},
+    {"label":"ゲーミングデスクトップPC STORM(ストーム) 『ストリートファイター6』 推奨パソコン [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_storm&sid=street_fighter6&ref=sjt"},
+    {"label":"PlayStation5 PS5（プレイステーション5 プレステ5）[ゲーム機本体][アキバ☆ソフマップ]","url":"//a.sofmap.com/contents/?id=nw_gf_psvr2&sid=DFGEAv4v5Z&ref=sjt"},
+    {"label":"SONY(ソニー) フルワイヤレスイヤホン WF-1000XM5 [特集]","url":"//www.sofmap.com/contents/?id=nw_ax_sony&sid=wf_1000xm5&ref=sjt"},
+    {"label":"ASUS(エイスース) ROG Phone 8 ゲーミングスマートフォン [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_asus&sid=rog_phone8&ref=sjt"},
+    {"label":"Apple M2 Max/M2 Ultraチップ搭載 Mac Studio (マック スタジオ) [アップル]","url":"//www.sofmap.com/search_result.aspx?product_code=24898688,24898689&ref=sjt"},
+    
+    {"label":"GeForce RTX40シリーズ グラフィックボード［特集］","url":"//www.sofmap.com/contents/?id=nw_ga_nvidia&sid=rtx40&ref=sjt"},
+    {"label":"ASUS（エイスース） ROG RTX40シリーズ搭載ゲーミングノートPC [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_asus&sid=rtx40&ref=sjt"},
+    {"label":"GIGABYTE(ギガバイト) RTX40シリーズ搭載ゲーミングPC [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_gigabyte&sid=rtx40&ref=sjt"},
+    {"label":"MSI(エムエスアイ) RTX40シリーズ搭載ゲーミングPC [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_msi&sid=rtx40&ref=sjt"},
+    {"label":"GeForce RTX 4090 [PCパーツ]","url":"////www.sofmap.com/search_result.aspx?gid=&keyword=RTX4090&stk_flg=1&ref=sjt"},
+    {"label":"GeForce RTX 4080 [PCパーツ]","url":"////www.sofmap.com/search_result.aspx?gid=&keyword=RTX4080&stk_flg=1&ref=sjt"},
+    {"label":"GeForce RTX 4070ti [PCパーツ]","url":"////www.sofmap.com/search_result.aspx?gid=&keyword=RTX4070ti&stk_flg=1&ref=sjt"},
+    {"label":"GeForce RTX 4070 [PCパーツ]","url":"////www.sofmap.com/search_result.aspx?gid=&keyword=RTX4070&stk_flg=1&ref=sjt"},
+    {"label":"GeForce RTX 4060ti [PCパーツ]","url":"////www.sofmap.com/search_result.aspx?gid=&keyword=RTX4060ti&stk_flg=1&ref=sjt"},
+    {"label":"ASUSゲーミング特集 [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_asus&sid=0&ref=sjt"},
+    {"label":"Pulsar(パルサー) ゲーミングデバイス[特集]","url":"//www.sofmap.com/contents/?id=nw_ga_select&sid=pulsar&ref=sjt"},
+    {"label":"PlayStation VR2 PSVR2 (プレイステーションVR2/プレステVR2) [本体][アキバ☆ソフマップ]","url":"//a.sofmap.com/contents/?id=nw_gf_psvr2&sid=DFGEAv4v5Z&ref=sjt"},
+    {"label":"Apple M2/M2 Proチップ搭載 Mac mini (マック ミニ) [アップル]","url":"//www.sofmap.com/search_result/exec/?product_code=24250437,24250424,24250423&ref=sjt"},
+    {"label":"Logicool(ロジクール) ゲーミングマウス G502Xシリーズ [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_select&sid=mouse_g502x&ref=sjt"},
+    
+    {"label":"Apple iPad (第10世代) [アップル]","url":"//www.sofmap.com/contents/?id=ipad&sid=2210&ref=sjt"},
+    {"label":"SONY(ソニー) VLOGCAM ZV-1F 超広角単焦点レンズ一体型カメラ [カメラ・ビデオカメラ]","url":"//www.sofmap.com/search_result.aspx?product_code=23885356,23885357&ref=sjt"},
+    
+    
+    {"label":"ぽかぽかあったか暖房特集 [特集]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=2022danbo&stopics=heating&ref=sjt"},
+    {"label":"Google Pixel Watch 2 (グーグル ピクセル ウォッチ 2) [スマートウォッチ]","url":"//www.sofmap.com/contents/?id=google&sid=pixel_watch&ref=sjt"},
+    {"label":"AMD Ryzen 8000G シリーズ［特集］","url":"//www.sofmap.com/contents/?id=nw_ps_amd&sid=ryzen&ref=sjt"},
+    {"label":"Apple iPhone 14 [アップル]","url":"//www.sofmap.com/contents/?id=iphone14&sid=0&ref=sjt"},
+    {"label":"Apple iPhone 14 Plus [アップル]","url":"//www.sofmap.com/contents/?id=iphone14&sid=0&ref=sjt"},
+    {"label":"Apple iPhone 14 Pro [アップル]","url":"//www.sofmap.com/contents/?id=iphone14pro&sid=0&ref=sjt"},
+    {"label":"Apple iPhone 14 Pro Max [アップル]","url":"//www.sofmap.com/contents/?id=iphone14pro&sid=0&ref=sjt"},
+    {"label":"Apple Watch Series 8 (AppleWatch8)［アップルウォッチ］","url":"//www.sofmap.com/search_result/exec/?product_code=23719301+23719302+23719303+23719304+23719305+23719306+23719343+23719344+23719345+23719346+23719347+23719348+23719349+23719350+23719351+23719352+23719353+23719354+23719355+23719356+23719357+23719358+23719359+23719360+23719363+23719364+23719367+23719368&stopics=applewatch&stk_flg=1&ref=sjt"},
+    {"label":"Apple Watch Ultra (AppleWatchUltra)［アップルウォッチ］","url":"//www.sofmap.com/search_result/exec/?product_code=23719289+23719290+23719291+23719292+23719293+23719294+23719501+23719502+23719503+23719504+23719505+23719506+23719507+23719508+23719509+23719510+23719511+23719512&stopics=applewatch&stk_flg=1&ref=sjt"},
+    {"label":"SONY(ソニー) ゲーミングヘッドセット 「INZONE」(インゾーン) [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_sony&sid=INZONE_Buds&ref=sjt"},
+    {"label":"SONY(ソニー) ゲーミングモニター 「INZONE」(インゾーン) [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_sony&sid=0&ref=sjt"},
+    {"label":"SIMフリースマートフォン Nothing Phone(1) (ナッシング) [スマホ/スマートフォン]","url":"//www.sofmap.com/search_result.aspx?product_code=23569016,23569017,23569018,23569019,23569020&ref=sjt"},
+    {"label":"中古を買うならソフマップ [特集]","url":"//www.sofmap.com/contents/?id=used&sid=0&ref=sjt"},
+    {"label":"中古 未使用品","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=%96%A2%8Eg%97p%95i&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古 展示品","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=%93W%8E%A6%95i&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古WindowsPC (中古ウィンドウズパソコン)[パソコン/中古パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010&keyword=%92%86%8C%C3+windows&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古WindowsデスクトップPC (中古ウィンドウズデスクトップパソコン)[パソコン/中古パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010150010&order_by=DEFAULT&product_type=USED&ref=sjt"},
+    {"label":"中古ゲーミングノートPC [パソコン/中古パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001020011&order_by=DEFAULT&product_type=USED&ref=sjt"},
+    {"label":"中古ゲーミングデスクトップPC [パソコン/中古パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001020012&order_by=DEFAULT&product_type=USED&ref=sjt"},
+    
+    {"label":"エアコン特集！ [特集]","url":"//www.sofmap.com/search_result.aspx?keyword=2022airconditioner&order_by=PRICE_ASC&stopics=aircon2022&ref=sjt"},
+    {"label":"セカンド冷凍庫 [特集]","url":"//www.sofmap.com/search_result.aspx?styp=p_srt&product_type=ALL&keyword=2022freezer&order_by=PRICE_ASC&dispcnt=50&stopics=second_freezer&ref=sjt"},
+    {"label":"扇風機/サーキュレーター [特集]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=2022electricfan&stopics=fan_2021&ref=sjt"},
+    {"label":"Razerおすすめ商品ゲーミングマウス・ヘッドセット・キーボード [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_select&sid=razer&ref=sjt"},
+    {"label":"Surface Laptop Go 3（サーフェス ラップトップ ゴー）[特集]","url":"//www.sofmap.com/contents/?id=surface&sid=laptop_go&ref=sjt"},
+    {"label":"Surface Laptop Studio 2（サーフェス ラップトップスタジオ）[特集]","url":"//www.sofmap.com/contents/?id=surface&sid=laptop_studio&ref=sjt"},
+    {"label":"Intel(インテル) 第14世代 Core プロセッサー「Raptor Lake Refresh」シリーズ CPU [PCパーツ]","url":"//www.sofmap.com/contents/?id=nw_ps_parts&sid=intel14th&ref=sjt"},
+    {"label":"SONY(ソニー) フルワイヤレスイヤホン 「LinkBuds」 WF-LS900Nシリーズ [特集]","url":"//www.sofmap.com/contents/?id=nw_ax_sony&sid=wfls900n&ref=sjt"},
+    {"label":"SONY(ソニー) ノイズキャンセリングヘッドホン 「WH-1000XM5」 [特集]","url":"//www.sofmap.com/contents/?id=nw_ax_sony&sid=wh1000xm5&ref=sjt"},
+    {"label":"Intel(インテル) 第13世代 Core プロセッサー「Raptor Lake-S」シリーズ CPU [PCパーツ]","url":"//www.sofmap.com/contents/?id=nw_ps_parts&sid=intel13th&ref=sjt"},
+    {"label":"デュアルモニター（デュアルディスプレイ）におすすめなモニター10選 [特集]","url":"//www.sofmap.com/contents/?id=nw_pc_select&sid=Dualmonitor&ref=sjt"},
+    {"label":"PUI PUI モルカー ×ビックカメラグループ [グッズ]「特集」[アキバ☆ソフマップ]","url":"//a.sofmap.com/contents/?id=nw_hy_molcar&sid=0&ref=sjt"},
+    {"label":"2024年版 最新ゲーミングノートPC(パソコン) おすすめ10選 [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_select&sid=note&ref=sjt"},
+    {"label":"2024年版 最新ゲーミングデスクトップPC(パソコン) おすすめ10選 [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_select&sid=desktop&ref=sjt"},
+    {"label":"2024年版 最新ノートPC(パソコン) おすすめ20選 [特集]","url":"//www.sofmap.com/contents/?id=nw_pc_select&sid=0&ref=sjt"},
+    {"label":"骨伝導ワイヤレスヘッドホン・イヤホン特集","url":"//www.sofmap.com/contents/?id=nw_ax_wireless&sid=bone_conduction&ref=sjt"},
+    {"label":"Apple M1チップ搭載 MacBook Air 13インチ(マックブック エア) カスタマイズ注文(CTO) [アップル]","url":"//www.sofmap.com/contents/?id=macbook_air_cto&sid=0&ref=sjt"},
+    {"label":"2024年版 Wi-Fiルーター おすすめ12選","url":"//www.sofmap.com/contents/?id=nw_pl_wifi_router&sid=0&ref=sjt"},
+    {"label":"2024年版 Wi-Fi 6ルーター＆メッシュWi-Fiルーター おすすめ6選 (無線ルーター メッシュルーター)[特集]","url":"//www.sofmap.com/contents/?id=nw_pl_wifi6&sid=0&ref=sjt"},
+    {"label":"2024年版 人気のゲーミングルーター おすすめ6選(Wi-Fi 無線ルーター)[特集]","url":"//www.sofmap.com/contents/?id=nw_ga_wlan&sid=0&ref=sjt"},
+    {"label":"【2024年最新版】人気のゲーミングチェア おすすめ20選 [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_select&sid=gchair&ref=sjt"},
+    {"label":"【2024年最新版】人気のゲーミングキーボード おすすめ18選 [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_select&sid=keyboard&ref=sjt"},
+    {"label":"【2024年最新版】人気のゲーミングマウス おすすめ16選 [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_select&sid=mouse&ref=sjt"},
+    {"label":"【グラボ・CPU・価格別】ゲーミングデスクトップPC特集","url":"//www.sofmap.com/contents/?id=nw_ga_desktop&sid=1&ref=sjt"},
+    {"label":"ロジクールG　ゲーミング特集","url":"//www.sofmap.com/contents/?id=nw_ga_logicool&sid=1&ref=sjt"},
+    {"label":"呪術廻戦 [特集][アキバ☆ソフマップ]","url":"//a.sofmap.com/contents/?id=animega-online&sid=jujutsu&ref=sjt"},
+    
+    {"label":"フルワイヤレスイヤホン (完全ワイヤレスイヤホン)","url":"//www.sofmap.com/product_list.aspx?gid=001100010090&ref=sjt"},
+    {"label":"Synology(シノロジー) NAS DiskStationシリーズ","url":"//www.sofmap.com/contents/?id=nw_pl_Synology_nas&ref=sjt"},
+    {"label":"テレワークおすすめアイテム特集","url":"//www.sofmap.com/contents/?id=telework&sid=0&ref=sjt"},
+    {"label":"Ryzen 9","url":"//www.sofmap.com/contents/?id=nw_ps_amd&sid=ryzen&ref=sjt"},
+    {"label":"Ryzen 7","url":"//www.sofmap.com/contents/?id=nw_ps_amd&sid=ryzen&ref=sjt"},
+    {"label":"Ryzen 5","url":"//www.sofmap.com/contents/?id=nw_ps_amd&sid=ryzen&ref=sjt"},
+    {"label":"AMD Ryzen(ライゼン) + マザーボードセット [PCパーツ]","url":"//www.sofmap.com/contents/?id=nw_ps_parts&sid=set&ref=sjt"},
+    {"label":"防犯・防災用品","url":"//www.sofmap.com/product_list.aspx?gid=001170080040&ref=sjt"},
+    {"label":"Apple iPad mini [アップル]","url":"//www.sofmap.com/product_list.aspx?gid=001010040030030&product_type=ALL&styp=p_srt&order_by=DEFAULT&stk_flg=&dispcnt=50&stk_flg=1&ref=sjt"},
+    {"label":"Apple MacBook Air （マックブック エアー） [アップル]","url":"//www.sofmap.com/product_list.aspx?product_type=NEW&order_by=DATE_DESC&gid=001010040010020&ref=sjt"},
+    {"label":"Google Nest Hub Max グーグルネストハブマックス（スマートホームディスプレイ）[特集]","url":"//www.sofmap.com/contents/?id=google&sid=nest_hub_max&ref=sjt"},
+    {"label":"Google Nest Mini グーグルネストミニ（スマートスピーカー）[特集]","url":"//www.sofmap.com/contents/?id=google&sid=nest_mini&ref=sjt"},
+    {"label":"ビックカメラアウトレットコーナー (BicCamera OUTLET) [特集]","url":"//www.sofmap.com/contents/?id=outlet&sid=0&ref=sjt"},
+    {"label":"おすすめアウトレットテレビ (OUTLET) [特集]","url":"//www.sofmap.com/contents/?id=outlet&sid=tv&ref=sjt"},
+    {"label":"パソコン[アウトレット]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=OL_%83p%83%5C%83R%83%93&ref=sjt"},
+    {"label":"SIMフリーiPhone","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=SIM%83t%83%8A%81%5B+iphone&ref=sjt"},
+    {"label":"エアコン[アウトレット]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=OL_%83G%83A%83R%83%93&ref=sjt"},
+    {"label":"AirPods Pro (第2世代) MagSafe充電ケース（USB-C）付き フルワイヤレスイヤホン [アップル]","url":"//www.sofmap.com/product_detail.aspx?sku=100495527&ref=sjt"},
+    {"label":"ゲーミングPC (ゲームPC・パソコン）[特集]","url":"//www.sofmap.com/pages/?id=gaming_zone&sid=0&ref=sjt"},
+    {"label":"モニター おすすめ10選【2024年最新版】 [特集]","url":"//www.sofmap.com/contents/?id=nw_pc_select&sid=monitor&ref=sjt"},
+    {"label":"無停電電源装置（UPS）の選び方 [特集]","url":"//www.sofmap.com/contents/?id=nw_pl_select&sid=ups&ref=sjt"},
+    {"label":"ゲーミングモニター おすすめ10選【2024年最新版】 [特集]","url":"//www.sofmap.com/contents/?id=nw_ga_select&sid=monitor&ref=sjt"},
+    {"label":"POCKETALK ポケトーク Sシリーズ（翻訳機）","url":"//www.sofmap.com/search_result.aspx?product_code=20040421+20040422+20040423+20040424+20040425+20040426+20040428+20040429+20040430+20040434&product_type=ALL&styp=p_srt&order_by=DEFAULT&dispcnt=50&ref=sjt"},
+    {"label":"EPSON エプソン インクカートリッジ対応表 [特集]","url":"//www.sofmap.com/contents/?id=5511&sid=epson_res&ref=sjt"},
+    {"label":"Canon キャノン インクカートリッジ対応表 [特集]","url":"//www.sofmap.com/contents/?id=5511&sid=canon_res&ref=sjt"},
+    {"label":"hp インクカートリッジ対応表 [特集]","url":"//www.sofmap.com/contents/?id=5511&sid=hp_res&ref=sjt"},
+    {"label":"brother ブラザー インクカートリッジ対応表 [特集]","url":"//www.sofmap.com/contents/?id=5511&sid=brother_res&ref=sjt"},
+    {"label":"ウイルスバスタークラウド（セキュリティソフト）[特集]","url":"//www.sofmap.com/contents/?id=5592&sid=0&ref=sjt"},
+    {"label":"スマホ SIMフリー スマートフォン [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001070010&ref=sjt"},
+    {"label":"MSI PCパーツ［新品カテゴリ］","url":"//www.sofmap.com/search_result.aspx?product_type=NEW&gid=001030&styp=p_gnr&keyword=msi&ref=sjt"},
+    {"label":"中古 リフレッシュPC (Refreshed PC) [パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=%83%8A%83t%83%8C%83b%83V%83%85PC&ref=sjt"},
+    {"label":"中古Lets note (レッツノート)[パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010&keyword=%92%86%8C%C3+%83%8C%83b%83c%83m%81%5B%83g&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"徹底比較 ブルーレイディスクレコーダー（Blu-ray）[特集]","url":"//www.sofmap.com/contents/?id=5334&sid=0_res&ref=sjt"},
+    {"label":"扇風機 [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001110150&ref=sjt"},
+    {"label":"防災対策 いざという時のために備えよう [特集]","url":"//www.sofmap.com/contents/?id=4241&sid=0&ref=sjt"},
+    {"label":"冷蔵庫の選び方 [特集]","url":"//www.sofmap.com/contents/?id=refrigerate&sid=0&ref=sjt"},
+    {"label":"AppleWatch [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001010040060&ref=sjt"},
+    {"label":"DVDプレーヤー [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001090040020&ref=sjt"},
+    {"label":"HDD（内蔵ハードディスク）[カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001030040010&ref=sjt"},
+    {"label":"HDMIケーブル [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001040200030010&ref=sjt"},
+    {"label":"スマホ スマートフォン・携帯電話用アクセサリー [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001070060&ref=sjt"},
+    {"label":"Apple iPad （iPad/Pro/Air/mini）[アップル]","url":"//www.sofmap.com/product_list.aspx?gid=001010010020040&product_type=ALL&styp=p_srt&order_by=DEFAULT&stk_flg=&dispcnt=50&ref=sjt"},
+    {"label":"SSD（外付けソリッドステートドライブ）[PC周辺機器]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=DEFAULT&gid=001040050040010&ref=sjt"},
+    {"label":"SSD（内蔵ソリッドステートドライブ）[PC周辺機器]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=DEFAULT&gid=001040050040020&ref=sjt"},
+    {"label":"エロゲー(アダルトゲーム)(18禁/R-18指定/成人向けゲーム)[アキバ☆ソフマップ]","url":"//a.sofmap.com/product_list.aspx?gid=002210010&ref=sjt"},
+    {"label":"WEBカメラ[PC周辺機器]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=DEFAULT&gid=001040100010&ref=sjt"},
+    {"label":"iPod[Apple]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=DEFAULT&gid=001010040040&ref=sjt"},
+    {"label":"モニターアーム[PC周辺機器]","url":"//www.sofmap.com/product_list.aspx?gid=001040010020010&ref=sjt"},
+    {"label":"macbook[Apple]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=&gid=001010040010010&ref=sjt"},
+    {"label":"ヘッドセット[ゲーミングデバイス]","url":"//www.sofmap.com/product_list.aspx?gid=001020060&ref=sjt"},
+    {"label":"ヘッドセット[オーディオ]","url":"//www.sofmap.com/product_list.aspx?gid=001100010&ref=sjt"},
+    {"label":"Logicool(ロジクール)  あるとさらに便利なパソコンデバイス特集[特集]","url":"//www.sofmap.com/contents/?id=nw_pc_logicool&sid=device&ref=sjt"},
+    {"label":"メモリ（USBメモリ）[PC周辺機器]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=DEFAULT&gid=001040050020&ref=sjt"},
+    {"label":"メモリ（増設メモリ）[PCパーツ]","url":"//www.sofmap.com/product_list.aspx?gid=001030030&ref=sjt"},
+    {"label":"メモリ（メモリーカード）[メディアカード]","url":"//www.sofmap.com/product_list.aspx?gid=001080070&ref=sjt"},
+    {"label":"ノートパソコン[パソコン]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=DEFAULT&gid=001010010010&ref=sjt"},
+    {"label":"アップルウォッチ[Apple]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=DEFAULT&gid=001010040060&ref=sjt"},
+    {"label":"マザーボード[PCパーツ]","url":"//www.sofmap.com/product_list.aspx?gid=001030020&ref=sjt"},
+    {"label":"Chromebook[パソコン]","url":"//www.sofmap.com/search_result.aspx?keyword=Chromebook&product_type=ALL&order_by=&gid=001010010010010&ref=sjt"},
+    {"label":"Xperia[スマートフォンアクセサリ]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=&gid=001070110010&ref=sjt"},
+    {"label":"DSP版 windows11[OSソフト]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=DSP%94%C5+Windows11&ref=sjt"},
+    {"label":"メモリ[PCパーツ]","url":"//www.sofmap.com/product_list.aspx?gid=001030030&ref=sjt"},
+    {"label":"CPU[PCパーツ]","url":"//www.sofmap.com/product_list.aspx?gid=001030010&ref=sjt"},
+    {"label":"東芝 リファービッシュ品[テレビ]","url":"//www.sofmap.com/contents/?id=outlet&sid=regza&ref=sjt"},
+    {"label":"冷蔵庫[家電]","url":"//www.sofmap.com/product_list.aspx?gid=001110010&ref=sjt"},
+    {"label":"マウス[PC周辺機器]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=&gid=001040170010010&ref=sjt"},
+    {"label":"扇風機[家電]","url":"//www.sofmap.com/product_list.aspx?gid=001110150&ref=sjt"},
+    {"label":"MacBook Air[Apple]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=&gid=001010040010020&ref=sjt"},
+    {"label":"テレビ[液晶/有機EL]","url":"//www.sofmap.com/product_list.aspx?gid=001090010&ref=sjt"},
+    {"label":"外付けHDD[PC周辺機器]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=&gid=001040050030010&ref=sjt"},
+    {"label":"USBメモリ[PC周辺機器]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=&gid=001040050020&ref=sjt"},
+    {"label":"スピーカー[オーディオ]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=&gid=001100020010&ref=sjt"},
+    {"label":"intel（インテル） Ark Aシリーズ グラフィックボード（ビデオカード） [PCパーツ]","url":"//www.sofmap.com/search_result.aspx?gid=001030060010&keyword=intel+arc&ref=sjt"},
+    {"label":"グラフィックボード[PCパーツ]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=&gid=001030060010&ref=sjt"},
+    {"label":"ヘッドホン[オーディオ]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=&gid=001100010040&ref=sjt"},
+    {"label":"ディスプレイ[PC周辺機器]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=&gid=001040010010&ref=sjt"},
+    {"label":"スマホ[スマートフォン]","url":"//www.sofmap.com/product_list.aspx?gid=001070010&ref=sjt"},
+    {"label":"ハードディスク[PC周辺機器]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=&gid=001040050030&ref=sjt"},
+    {"label":"imac[Apple]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=DEFAULT&gid=001010040020030&ref=sjt"},
+    {"label":"キーボード[PC周辺機器]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=&gid=001040170010020&ref=sjt"},
+    {"label":"ryzen[PCパーツ]","url":"//www.sofmap.com/search_result.aspx?product_type=ALL&gid=001030010&product_maker_code=100001334&styp=p_srt&order_by=DEFAULT&dispcnt=100&ref=sjt"},
+    {"label":"プリンター[PC周辺機器]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=DEFAULT&gid=001040020010&ref=sjt"},
+    {"label":"Surface[パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010010&product_maker_code=100007766&order_by=DEFAULT&dispcnt=&ref=sjt"},
+    {"label":"エアコン [家電]","url":"//www.sofmap.com/product_list.aspx?gid=001110030&ref=sjt"},
+    {"label":"Xperia [スマートフォン]","url":"//www.sofmap.com/search_result.aspx?gid=001070010&product_maker_code=100004206&order_by=DEFAULT&dispcnt=&ref=sjt"},
+    {"label":"AMD グラフィックボード(ビデオカード) RADEON(ラデオン)[PCパーツ]","url":"//www.sofmap.com/search_result.aspx?gid=001030060010&spec_category=020%255c%2523AMD%2523PIM364020P0035%252300&order_by=DATE_DESC&dispcnt=&ref=sjt"},
+    {"label":"中古ノートパソコン MacBook[Apple]","url":"//www.sofmap.com/search_result.aspx?gid=001010040010&keyword=%92%86%8C%C3+Macbook&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古デスクトップパソコン Mac[Apple]","url":"//www.sofmap.com/search_result.aspx?gid=001010170&keyword=%92%86%8C%C3+Mac&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古タブレットPC iPad[Apple]","url":"//www.sofmap.com/search_result.aspx?gid=001010040030&keyword=%92%86%8C%C3+ipad&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古iPhone(アイフォン)[スマートフォン]","url":"//www.sofmap.com/search_result.aspx?gid=001070&keyword=%92%86%8C%C3+iPhone&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古AppleWatch(アップルウォッチ)[時計]","url":"//www.sofmap.com/search_result.aspx?gid=001010040060&keyword=%92%86%8C%C3+Apple+Watch&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古ノートパソコン[パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010110&keyword=%92%86%8C%C3+%83m%81%5B%83g%83p%83%5C%83R%83%93&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古デスクトップパソコン[パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010150&keyword=%92%86%8C%C3+%83f%83X%83N%83g%83b%83v%83p%83%5C%83R%83%93&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古タブレットPC[パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010140&keyword=%92%86%8C%C3+%83%5E%83u%83%8C%83b%83g&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"OS [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001050090&ref=sjt"},
+    {"label":"PCケース [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001030080&ref=sjt"},
+    {"label":"PCパーツ [カテゴリ]","url":"//www.sofmap.com/contents/?id=5512&sid=0&ref=sjt"},
+    {"label":"アンテナ・チューナー [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001090080&ref=sjt"},
+    {"label":"イヤホン [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001100010010&ref=sjt"},
+    {"label":"インク・トナー [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001040150&ref=sjt"},
+    {"label":"インスタントカメラ [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001080260010&ref=sjt"},
+    {"label":"ウェアラブルカメラ [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001080080&ref=sjt"},
+    {"label":"オフィスソフト [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001050020010&ref=sjt"},
+    {"label":"カードリーダー [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001060070070&ref=sjt"},
+    {"label":"ゲーミングキーボード [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001020050&ref=sjt"},
+    {"label":"ゲーミングチェア・レーシングシミュレーター [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001020090&ref=sjt"},
+    {"label":"ゲーミングディスプレイ [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001020020&ref=sjt"},
+    {"label":"ゲーミングヘッドセット [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001020060&ref=sjt"},
+    {"label":"ゲーミングマウス [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001020030&ref=sjt"},
+    {"label":"ゲーミングマウスパッド [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001020040&ref=sjt"},
+    {"label":"ゲームパッド/ゲームコントローラー・ジョイスティック [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001020080&ref=sjt"},
+    {"label":"コンパクトデジタルカメラ [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001080010010&ref=sjt"},
+    {"label":"セキュリティソフト [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001050030&ref=sjt"},
+    {"label":"テレビ台・シアターラック [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001090020&ref=sjt"},
+    {"label":"ドローン・マルチコプター [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001080100&ref=sjt"},
+    {"label":"ビデオカメラアクセサリー [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001080060&ref=sjt"},
+    {"label":"ブルーレイディスクプレーヤー [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001090040010&ref=sjt"},
+    {"label":"ブルーレイディスクレコーダー [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001090030010&ref=sjt"},
+    {"label":"ブルートゥースイヤホン [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001100010020&ref=sjt"},
+    {"label":"ブルートゥースヘッドホン [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001100010050&ref=sjt"},
+    {"label":"ヘッドホン [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001100010040&ref=sjt"},
+    {"label":"ポータブルテレビ [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001090010030&ref=sjt"},
+    {"label":"ホームシアター [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001090070&ref=sjt"},
+    {"label":"ライトニングケーブル [カテゴリ]","url":"//www.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=NEW&product_type=USED&gid=&keyword=Lightning_Cable&GO_L.x=52&GO_L.y=21&ref=sjt"},
+    {"label":"宛名書き・年賀状ソフト [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001050060010&ref=sjt"},
+    {"label":"加湿器 [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001110070010&ref=sjt"},
+    {"label":"掛け時計 [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001160100&ref=sjt"},
+    {"label":"目覚まし時計 [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001160110&ref=sjt"},
+    {"label":"電源タップ・電源コード [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?gid=001040200060&ref=sjt"},
+    {"label":"サポート（電話＆リモート）パソコンの困ったを解決","url":"//www.sofmap.com/contents/?id=service&sid=support02&ref=sjt"},
+    {"label":"有線キーボード[PC周辺機器]","url":"//www.sofmap.com/search_result.aspx?gid=001040170010020&spec_category=010%255c%2523%2597L%2590%25fc%2523PIM363010P0050%252300&order_by=&dispcnt=&ref=sjt"},
+    {"label":"無線(ワイヤレス)キーボード[PC周辺機器]","url":"//www.sofmap.com/search_result.aspx?gid=001040170010020&spec_category=030%255c%2523%2583%258f%2583C%2583%2584%2583%258c%2583X%2523PIM363010P0050%252300&order_by=&dispcnt=&ref=sjt"},
+    {"label":"キーボード・マウスセット[PC周辺機器]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=&gid=001040170010030&ref=sjt"},
+    {"label":"モニター・ディスプレイ[PC周辺機器]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=DEFAULT&gid=001040010010&ref=sjt"},
+    {"label":"中古モニター・ディスプレイ[PC周辺機器]","url":"//www.sofmap.com/search_result.aspx?gid=001040010010&keyword=%92%86%8C%C3+%83%82%83j%83%5E%81%5B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"Microsoft(マイクロソフト) Surface","url":"//www.sofmap.com/search_result.aspx?gid=001010010&product_maker_code=100007766&order_by=DEFAULT&dispcnt=&ref=sjt"},
+    {"label":"ウェブカメラ[PC周辺機器]","url":"//www.sofmap.com/product_list.aspx?gid=001040100010&ref=sjt"},
+    {"label":"中古iPad [パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010040030&keyword=%92%86%8C%C3+ipad&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古Android(アンドロイド)スマホ[スマートフォン]","url":"//www.sofmap.com/search_result.aspx?gid=001070010020&keyword=%92%86%8C%C3+android&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"MacBook Pro[パソコン]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=DEFAULT&gid=001010040010030&ref=sjt"},
+    {"label":"microSDカード[メディアカード]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=DEFAULT&gid=001080070020&ref=sjt"},
+    {"label":"WALKMAN(ウォークマン)[オーディオ]","url":"//www.sofmap.com/search_result.aspx?gid=001100030010&product_maker_code=100004206&order_by=DEFAULT&dispcnt=&ref=sjt"},
+    {"label":"無線LAN・Wi-Fiルーター[PC周辺機器]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=DEFAULT&gid=001040040010&ref=sjt"},
+    {"label":"プロジェクター[テレビ・レコーダー]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=DEFAULT&gid=001090060010&ref=sjt"},
+    {"label":"スマートウォッチ[健康家電]","url":"//www.sofmap.com/product_list.aspx?gid=001140070010010&ref=sjt"},
+    {"label":"BDレコーダー[アウトレット]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=%83A%83E%83g%83%8C%83b%83g_BD%83%8C%83R%81%5B%83_%81%5B&ref=sjt"},
+    {"label":"冷蔵庫[アウトレット]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=%83A%83E%83g%83%8C%83b%83g_%97%E2%91%A0%8C%C9&ref=sjt"},
+    {"label":"洗濯機[アウトレット]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=%83A%83E%83g%83%8C%83b%83g_%90%F4%91%F3%8B@&ref=sjt"},
+    {"label":"テレビ 液晶テレビ[アウトレット]","url":"//www.sofmap.com/search_result.aspx?gid=001090010010&keyword=+%83A%83E%83g%83%8C%83b%83g_%89t%8F%BB%83e%83%8C%83r&ref=sjt"},
+    {"label":"テレビ 有機ELテレビ[アウトレット]","url":"//www.sofmap.com/search_result.aspx?gid=001090010010&keyword=%83A%83E%83g%83%8C%83b%83g_%97L%8B@EL%83e%83%8C%83r&ref=sjt"},
+    {"label":"テレビ 東芝テレビ[アウトレット]","url":"//www.sofmap.com/search_result.aspx?gid=001090010010&keyword=%83A%83E%83g%83%8C%83b%83g_%93%8C%8E%C5%83e%83%8C%83r&ref=sjt"},
+    {"label":"イヤホン[アウトレット]","url":"//www.sofmap.com/search_result.aspx?gid=001100010&keyword=%83A%83E%83g%83%8C%83b%83g&RSS_ol00006&ref=sjt"},
+    {"label":"ヘッドホン[アウトレット]","url":"//www.sofmap.com/search_result.aspx?gid=001100010&keyword=%83A%83E%83g%83%8C%83b%83g&RSS_ol00006&ref=sjt"},
+    {"label":"オーディオ[アウトレット]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=OL_%83I%81%5B%83f%83B%83I&ref=sjt"},
+    {"label":"ヘッドホン Bluetooth[アウトレット]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=%83A%83E%83g%83%8C%83b%83g_Bluetooth%83w%83b%83h%83z%83%93&ref=sjt"},
+    {"label":"イヤホン Bluetooth[アウトレット]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=%83A%83E%83g%83%8C%83b%83g_Bluetooth%83w%83b%83h%83z%83%93&ref=sjt"},
+    {"label":"PC パソコン[アウトレット]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=OL_%83p%83%5C%83R%83%93&ref=sjt"},
+    {"label":"プレーヤー ポータブルBD/DVDプレーヤー[アウトレット]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=%83A%83E%83g%83%8C%83b%83g_player&ref=sjt"},
+    {"label":"鬼滅の刃 誕生花[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%8BS%96%C5%82%CC%90n+%92a%90%B6%89%D4&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"Chromebook（クロームブック）［特集］","url":"//www.sofmap.com/contents/?id=nw_pc_chromebook&ref=sjt"},
+    {"label":"Surface（サーフェス）［特集］","url":"//www.sofmap.com/contents/?id=surface&sid=family&ref=sjt"},
+    {"label":"PlayStation5 PS5（プレイステーション5 プレステ5）[ゲームソフト]","url":"//a.sofmap.com/product_list.aspx?gid=002110020090&ref=sjt"},
+    {"label":"ソフマッププレミアムCLUB FAQ ［お問い合わせ］","url":"//qa.sofmap.com/category/show/17?site_domain=default&ref=sjt"},
+    {"label":"Sofmap Premium Club FAQ［お問い合わせ］","url":"//qa.sofmap.com/category/show/17?site_domain=default&ref=sjt"},
+    {"label":"中古imac 一体型デスクトップ[リコレ!]","url":"//www.sofmap.com/search_result.aspx?gid=001010040020&keyword=%92%86%8C%C3+imac&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"アダルトゲーム[アキバ☆ソフマップ]","url":"//a.sofmap.com/product_list.aspx?gid=002210010&ref=sjt"},
+    {"label":"恋愛×ロワイアル[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%97%F6%88%A4%81%7E%83%8D%83%8F%83C%83A%83%8B&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"ツルミク[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%83c%83%8B%83%7E%83N&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"カスタムオーダーメイド3D2[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%83J%83X%83%5E%83%80%83I%81%5B%83_%81%5B%83%81%83C%83h3D2&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"中古マザーボード[PCパーツ]","url":"//www.sofmap.com/search_result.aspx?gid=001030020&keyword=%92%86%8C%C3+%83%7D%83U%81%5B%83%7B%81%5B%83h&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古フルワイヤレスイヤホン[オーディオ]","url":"//www.sofmap.com/search_result.aspx?gid=001100010090&keyword=%92%86%8C%C3+%83t%83%8B%83%8F%83C%83%84%83%8C%83X%83C%83%84%83z%83%93&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古コンパクトデジタルカメラ[カメラ・ビデオカメラ]","url":"//www.sofmap.com/search_result.aspx?gid=001080010010&keyword=%92%86%8C%C3+%83R%83%93%83p%83N%83g%83f%83W%83%5E%83%8B%83J%83%81%83%89&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古デジタル一眼レフカメラ[カメラ・ビデオカメラ]","url":"//www.sofmap.com/search_result.aspx?gid=001080010020010&keyword=%92%86%8C%C3+%83f%83W%83%5E%83%8B%88%EA%8A%E1%83%8C%83t&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古ミラーレス一眼カメラ[カメラ・ビデオカメラ]","url":"//www.sofmap.com/search_result.aspx?gid=001080010020040&keyword=%92%86%8C%C3+%83%7E%83%89%81%5B%83%8C%83X%88%EA%8A%E1&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古GoPro[カメラ・ビデオカメラ]","url":"//www.sofmap.com/search_result.aspx?gid=001080080&keyword=%92%86%8C%C3+gopro&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古アクションカメラ[カメラ・ビデオカメラ]","url":"//www.sofmap.com/search_result.aspx?gid=001080080&keyword=%92%86%8C%C3+%83A%83N%83V%83%87%83%93%83J%83%81%83%89&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古テレビ [ビジュアル]","url":"//www.sofmap.com/search_result.aspx?gid=001090010&keyword=%92%86%8C%C3+%83e%83%8C%83r&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古有機ELテレビ[ビジュアル]","url":"//www.sofmap.com/search_result.aspx?gid=001090010020&keyword=%92%86%8C%C3+%97L%8B%40EL%83e%83%8C%83r&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古ポータブルテレビ[ビジュアル]","url":"//www.sofmap.com/search_result.aspx?gid=001090010030&keyword=%92%86%8C%C3+%83%7C%81%5B%83%5E%83u%83%8B%83e%83%8C%83r&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古ブルーレイ(Blu-ray)ディスクレコーダー[ビジュアル]","url":"//www.sofmap.com/search_result.aspx?gid=001090030010&keyword=%92%86%8C%C3+%83u%83%8B%81%5B%83%8C%83C%83%8C%83R%81%5B%83_%81%5B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古プロジェクター[ビジュアル]","url":"//www.sofmap.com/search_result.aspx?gid=001090060010&keyword=%92%86%8C%C3+%83v%83%8D%83W%83F%83N%83%5E%81%5B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古ブルーレイ(Blu-ray)ディスクプレーヤー[ビジュアル]","url":"//www.sofmap.com/search_result.aspx?gid=001090040010&keyword=%92%86%8C%C3+%83u%83%8B%81%5B%83%8C%83C%83v%83%8C%81%5B%83%84%81%5B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古冷蔵庫 展示品[家電]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=%93W%8E%A6%95i+%97%E2%91%A0%8C%C9&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古冷凍庫 展示品[家電]","url":"//www.sofmap.com/search_result.aspx?gid=001110010020&keyword=%93W%8E%A6%95i+%97%E2%93%80%8C%C9&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古洗濯機 展示品[家電]","url":"//www.sofmap.com/search_result.aspx?gid=001110020&keyword=%93W%8E%A6%95i+%90%F4%91%F3%8B%40&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古一眼レフ用カメラレンズ[カメラ・ビデオカメラ]","url":"//www.sofmap.com/search_result.aspx?gid=001080030010&keyword=%92%86%8C%C3+%88%EA%8A%E1%97p%83J%83%81%83%89%83%8C%83%93%83Y&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古ミラーレス一眼用カメラレンズ[カメラ・ビデオカメラ]","url":"//www.sofmap.com/search_result.aspx?gid=001080030020&keyword=%92%86%8C%C3+%83%7E%83%89%81%5B%83%8C%83X%88%EA%8A%E1%97p%83J%83%81%83%89%83%8C%83%93%83Y&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古カメラレンズ[カメラ・ビデオカメラ]","url":"//www.sofmap.com/search_result.aspx?gid=001080030&keyword=%92%86%8C%C3+%83J%83%81%83%89%83%8C%83%93%83Y&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古炊飯器　展示品[キッチン家電]","url":"//www.sofmap.com/search_result.aspx?gid=001130020010&keyword=%93W%8E%A6%95i+%90%86%94%D1%8A%ED&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古ペンタブレット本体[PC周辺機器]","url":"//www.sofmap.com/search_result.aspx?gid=001040080&keyword=%92%86%8C%C3+%83y%83%93%83%5E%83u%83%8C%83b%83g&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古プリンター[PC周辺機器]","url":"//www.sofmap.com/search_result.aspx?gid=001040020&keyword=%92%86%8C%C3+%83v%83%8A%83%93%83%5E%81%5B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古HDD(ハードディスク)[PC周辺機器]","url":"//www.sofmap.com/search_result.aspx?gid=001040050030&keyword=%92%86%8C%C3&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古SSD(ソリッドステートドライブ) [PC周辺機器]","url":"//www.sofmap.com/search_result.aspx?gid=001040050040&keyword=%92%86%8C%C3&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古Macbook[パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010040010&keyword=%92%86%8C%C3+Macbook&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古Macbook Air[パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010040010020&keyword=%92%86%8C%C3+Macbook+Air&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古Macbok pro[パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010040010030&keyword=%92%86%8C%C3+Macbook+Pro&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古一眼レフ用カメラレンズ　展示品[カメラ・ビデオカメラ]","url":"//www.sofmap.com/search_result.aspx?gid=001080030010&keyword=%93W%8E%A6%95i+%88%EA%8A%E1%97p%83J%83%81%83%89%83%8C%83%93%83Y&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古ゲーミングマウス[ゲーミングデバイス]","url":"//www.sofmap.com/search_result.aspx?gid=001020030&keyword=%92%86%8C%C3+%83Q%81%5B%83%7E%83%93%83O%83%7D%83E%83X&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古ゲーミングキーボード[ゲーミングデバイス]","url":"//www.sofmap.com/search_result.aspx?gid=001020050&keyword=%92%86%8C%C3+%83Q%81%5B%83%7E%83%93%83O%83L%81%5B%83%7B%81%5B%83h&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古ゲーミングヘッドセット[ゲーミングデバイス]","url":"//www.sofmap.com/search_result.aspx?gid=001020060&keyword=%92%86%8C%C3+%83Q%81%5B%83%7E%83%93%83O%83w%83b%83h%83Z%83b%83g&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古ゲーミングモニター[ゲーミングデバイス]","url":"//www.sofmap.com/search_result.aspx?gid=001020020&keyword=%92%86%8C%C3+%83Q%81%5B%83%7E%83%93%83O%83%82%83j%83%5E%81%5B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古PC(パソコン)モニター 展示品[周辺機器]","url":"//www.sofmap.com/search_result.aspx?gid=001040010010&keyword=%93W%8E%A6%95i+%83%82%83j%83%5E%81%5B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古PlayStation5 PS5（プレイステーション5 プレステ5）用ゲームソフト[ゲーム]","url":"//www.sofmap.com/search_result.aspx?gid=001240080020&keyword=%92%86%8C%C3+%83%5C%83t%83g&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古PlayStation4 PS4（プレイステーション4 プレステ4）用ゲームソフト[ゲーム]","url":"//www.sofmap.com/search_result.aspx?gid=001240030020&keyword=%92%86%8C%C3+%83%5C%83t%83g&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古PlayStation4 PS4（プレイステーション4 プレステ4）本体[ゲーム]","url":"//www.sofmap.com/search_result.aspx?gid=001240030010&keyword=%92%86%8C%C3+PS4+%96%7B%91%CC&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"神様のような君へ[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%90_%97l%82%CC%82%E6%82%A4%82%C8%8CN%82%D6&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"ガラス姫と鏡の従者[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%83K%83%89%83X%95P%82%C6%8B%BE%82%CC%8F%5D%8E%D2&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"エウシュリー[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%83G%83E%83V%83%85%83%8A%81%5B&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"山崎水愛[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%8ER%8D%E8%90%85%88%A4&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"同級生リメイク[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%93%AF%8B%89%90%B6%83%8A%83%81%83C%83N&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"アイキス2[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%83A%83C%83L%83X2&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"アトリエかぐや[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%83A%83g%83%8A%83G%82%A9%82%AE%82%E2&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"我が姫君に栄冠を (わがきみ)[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%89%E4%82%AA%95P%8CN%82%C9%89h%8A%A5%82%F0&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"クロシェット[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%83N%83%8D%83V%83F%83b%83g&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"鬼滅の刃（きめつのやいば）［書籍］","url":"//www.sofmap.com/search_result.aspx?gid=001280&keyword=%8BS%96%C5%82%CC%90n&ref=sjt"},
+    {"label":"iPod(アイポッド) [カテゴリ]","url":"//www.sofmap.com/product_list.aspx?product_type=ALL&order_by=DEFAULT&gid=001010040040&ref=sjt"},
+    {"label":"天冥のコンキスタ[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%93V%96%BB%82%CC%83R%83%93%83L%83X%83%5E&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"ユキイロサイン[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%83%86%83L%83C%83%8D%83T%83C%83%93&GO_L=%26%2361442%3B+%8C%9F%8D%F5&aac=on&ref=sjt"},
+    {"label":"源平繚乱絵巻 -GIKEI-[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=GIKEI&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"買取[ラクウル]","url":"//raku-uru.sofmap.com/?ref=sjt"},
+    {"label":"Apple買取(iphone ipad macbook imac applewatch ipod)[ラクウル]","url":"//raku-uru.sofmap.com/tradein/?ref=sjt"},
+    {"label":"黒獣2[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%8D%95%8Fb2&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"ソフトハウスキャラ[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%83%5C%83t%83g%83n%83E%83X%83L%83%83%83%89&GO_L=%26%2361442%3B+%8C%9F%8D%F5&aac=on&ref=sjt"},
+    {"label":"恋と選挙とチョコレート HIGH RESOLUTION[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%97%F6%82%C6%91I%8B%93%82%C6%83%60%83%87%83R%83%8C%81%5B%83g+HIGH+RESOLUTION&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"いつまでも息子のままじゃいられない！[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%82%A2%82%C2%82%DC%82%C5%82%E0%91%A7%8Eq%82%CC%82%DC%82%DC%82%B6%82%E1%82%A2%82%E7%82%EA%82%C8%82%A2%81I&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"限定特価！家電お買い得セール [SALE]","url":"//www.sofmap.com/contents/?id=2959&sid=4&ref=sjt"},
+    {"label":"アダルト商品（R18/18禁）[アキバ☆ソフマップ]","url":"//a.sofmap.com/product_list.aspx?gid=002210&ref=sjt"},
+    {"label":"みるくふぁくとりー [アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%82%DD%82%E9%82%AD%82%D3%82%9F%82%AD%82%C6%82%E8%81%5B&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"成人向け(アダルト)コンテンツ (R-18/18禁) [アキバ☆ソフマップ]","url":"//a.sofmap.com/product_list.aspx?gid=002210&ref=sjt"},
+    {"label":"黒獣[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%8D%95%8Fb&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"lilim[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=lilim&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"虜のシリーズ[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%97%B8%82%CC&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"天色＊アイルノーツ[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%93V%90F%81%96%83A%83C%83%8B%83m%81%5B%83c&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"コイカツ! [アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%83R%83C%83J%83c&GO_L=%26%2361442%3B+%8C%9F%8D%F5&aac=on&ref=sjt"},
+    {"label":"夢月ゆのん [アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?mode=SEARCH&styp=p_bar&product_type=ALL&gid=&keyword=%96%B2%8C%8E%82%E4%82%CC%82%F1&GO_L=%26%2361442%3B+%8C%9F%8D%F5&ref=sjt"},
+    {"label":"ロジクール","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=%83%8D%83W%83N%81%5B%83%8B&product_maker_code=100009708&price_from=&price_to=&keyword_not=&ref=sjt"},
+    {"label":"ロジクール マウス","url":"//www.sofmap.com/search_result.aspx?product_type=ALL&product_maker_code=100009708&order_by=DEFAULT&gid=001020030&ref=sjt"},
+    {"label":"ロジクール キーボード","url":"//www.sofmap.com/search_result.aspx?product_type=ALL&product_maker_code=100009708&order_by=DEFAULT&gid=001020050&ref=sjt"},
+    {"label":"ロジクール ヘッドセット","url":"//www.sofmap.com/search_result.aspx?product_type=ALL&product_maker_code=100009708&order_by=DEFAULT&gid=001020060&ref=sjt"},
+    {"label":"ゲーミング","url":"//www.sofmap.com/product_list.aspx?gid=001020010&ref=sjt"},
+    {"label":"魔法少女消耗戦線 DeadΩAegis[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?gid=&keyword=%96%82%96%40%8F%AD%8F%97%8F%C1%96%D5%90%ED%90%FC%09&ref=sjt"},
+    {"label":"聖の少女 －美娼女学園3－[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?gid=&keyword=%90%B9%82%CC%8F%AD%8F%97&ref=sjt"},
+    {"label":"バンダイ[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?gid=&keyword=%83o%83%93%83_%83C%83R%83%8C%83N%83%5E%81%5B%83Y&ref=sjt"},
+    {"label":"魂ネイションズ[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?gid=&keyword=%83o%83%93%83_%83C%83R%83%8C%83N%83%5E%81%5B%83Y&ref=sjt"},
+    {"label":"バンダイスピリッツ DX超合金[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?keyword=DX%92%b4%8d%87%8b%e0&ref=sjt"},
+    {"label":"新品Nintendo Switch 本体（ニンテンドースイッチ）[カテゴリ]","url":"//www.sofmap.com/search_result.aspx?gid=001240010010&keyword=switch&ref=sjt"},
+    {"label":"Nintendo Switch ソフト（ニンテンドースイッチ）[カテゴリ]","url":"//www.sofmap.com/search_result.aspx?gid=001240010020&keyword=switch&keyword_not=&product_type=NEW&price_from=&price_to=&ref=sjt"},
+    {"label":"中古Nintendo Switch 本体（ニンテンドースイッチ）[カテゴリ]","url":"//www.sofmap.com/search_result.aspx?gid=001240010010&keyword=%92%86%8C%C3+switch+%96%7B%91%CC&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古Nintendo Switch ソフト（ニンテンドースイッチ）[カテゴリ]","url":"//www.sofmap.com/search_result.aspx?gid=001240010020&keyword=switch&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"月姫 -A piece of blue glass moon-[カテゴリ]","url":"//www.sofmap.com/search_result.aspx?gid=001240&keyword=%8C%8E%95P&ref=sjt"},
+    {"label":"AirTag（エアタグ）[アップル]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=AirTag&ref=sjt"},
+    {"label":"MagSafe(マグセーフ) バッテリーパック [アップル]","url":"//www.sofmap.com/product_detail.aspx?sku=22382637&ref=sjt"},
+    {"label":"SONY(ソニー) フルワイヤレスイヤホン WF-1000XM4 [特集]","url":"//www.sofmap.com/contents/?id=nw_ax_sony&sid=wf_1000xm4&ref=sjt"},
+    {"label":"S.H.Figuarts  仮面ライダーゼロワン ライジングホッパー 50th Anniversary ver. [アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?gid=&keyword=%83o%83%93%83_%83C%83R%83%8C%83N%83%5E%81%5B%83Y&ref=sjt"},
+    {"label":"聖闘士聖衣神話EX 眠りを司る神ヒュプノス [アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?gid=&keyword=%83o%83%93%83_%83C%83R%83%8C%83N%83%5E%81%5B%83Y&ref=sjt"},
+    {"label":"DX超合金 初回限定版 VF-31AX カイロス プラス(ハヤテ・インメルマン機) [アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?gid=&keyword=%83o%83%93%83_%83C%83R%83%8C%83N%83%5E%81%5B%83Y&ref=sjt"},
+    {"label":"METAL ROBOT魂 <SIDE AB> ビルバイン [アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?gid=&keyword=%83o%83%93%83_%83C%83R%83%8C%83N%83%5E%81%5B%83Y&ref=sjt"},
+    {"label":"DYNACTION 汎用ヒト型決戦兵器人造人間エヴァンゲリオン初号機+カシウスの槍（リニューアルカラーエディション） [アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?gid=&keyword=%83o%83%93%83_%83C%83R%83%8C%83N%83%5E%81%5B%83Y&ref=sjt"},
+    {"label":"Figuarts mini アリス","url":"//a.sofmap.com/product_detail.aspx?sku=22427355&ref=sjt"},
+    {"label":"ROBOT魂 <SIDE MS> RX-79(G) 陸戦型ガンダム ver. A.N.I.M.E.","url":"//a.sofmap.com/product_detail.aspx?sku=22427350&ref=sjt"},
+    {"label":"ラクウル かんたん買取キット <買い取り金額3,000円増額>［特集］","url":"//www.sofmap.com/contents/?id=raku-uru&sid=kantan_kit&ref=sjt"},
+    {"label":"中古iPad Pro[パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010040030020&keyword=%92%86%8C%C3+ipad+Pro&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古iPad Air[パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010040030040&keyword=%92%86%8C%C3+iPad+Air&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古iPad mini[パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010040030030&keyword=%92%86%8C%C3+iPad+mini&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古ゲーミングマウス　展示品[ゲーミングデバイス]","url":"//www.sofmap.com/search_result.aspx?gid=001020030&keyword=%93W%8E%A6%95i+%83Q%81%5B%83%7E%83%93%83O%83%7D%83E%83X&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古ゲーミングキーボード　展示品[ゲーミングデバイス]","url":"//www.sofmap.com/search_result.aspx?gid=001020050&keyword=%93W%8E%A6%95i+%83Q%81%5B%83%7E%83%93%83O%83L%81%5B%83%7B%81%5B%83h&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古ゲーミングヘッドセット　展示品[ゲーミングデバイス]","url":"//www.sofmap.com/search_result.aspx?gid=001020060&keyword=%93W%8E%A6%95i+%83Q%81%5B%83%7E%83%93%83O%83w%83b%83h%83Z%83b%83g&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古ゲーミングモニター　展示品[ゲーミングデバイス]","url":"//www.sofmap.com/search_result.aspx?gid=001020020&keyword=%93W%8E%A6%95i+%83Q%81%5B%83%7E%83%93%83O%83%82%83j%83%5E%81%5B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古Mac mini[パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010170&keyword=%92%86%8C%C3+Mac+mini&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古surface[パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010120&keyword=%92%86%8C%C3+Surface&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古グラフィックボード[PCパーツ]","url":"//www.sofmap.com/search_result.aspx?gid=001030060010&keyword=%92%86%8C%C3+%83O%83%89%83t%83B%83b%83N%83%7B%81%5B%83h&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古PCメモリ[PCパーツ]","url":"//www.sofmap.com/search_result.aspx?gid=001030030&keyword=%92%86%8C%C3+%83%81%83%82%83%8A&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"中古CPU[PCパーツ]","url":"//www.sofmap.com/search_result.aspx?gid=001030010&keyword=%92%86%8C%C3+CPU&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"展示品 オイルヒーター[暖房器具]","url":"//www.sofmap.com/search_result.aspx?gid=001110040&keyword=%93W%8E%A6%95i+%83I%83C%83%8B%83q%81%5B%83%5E%81%5B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"展示品 セラミックヒーター[暖房器具]","url":"//www.sofmap.com/search_result.aspx?gid=001110040&keyword=%93W%8E%A6%95i+%83Z%83%89%83%7E%83b%83N%83q%81%5B%83%5E%81%5B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"未使用品 セラミックヒーター[暖房器具]","url":"//www.sofmap.com/search_result.aspx?gid=001110040&keyword=%96%A2%8Eg%97p%95i+%83Z%83%89%83%7E%83b%83N%83q%81%5B%83%5E%81%5B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"展示品 電気ケトル[キッチン家電]","url":"//www.sofmap.com/search_result.aspx?gid=001130040010&keyword=%93W%8E%A6%95i+%83P%83g%83%8B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"展示品 電気ポット[キッチン家電]","url":"//www.sofmap.com/search_result.aspx?gid=001130040020&keyword=%93W%8E%A6%95i+%83%7C%83b%83g&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"展示品 ヘアドライヤー[美容家電]","url":"//www.sofmap.com/search_result.aspx?gid=001140020&keyword=%93W%8E%A6%95i+%83h%83%89%83C%83%84%81%5B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"未使用品 ヘアドライヤー[美容家電]","url":"//www.sofmap.com/search_result.aspx?gid=001140020&keyword=%96%A2%8Eg%97p%95i+%83h%83%89%83C%83%84%81%5B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"展示品 光美容器[美容家電]","url":"//www.sofmap.com/search_result.aspx?gid=001140030010&keyword=%93W%8E%A6%95i+%8C%F5%94%FC%97e&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"展示品 メンズシェーバー[美容家電]","url":"//www.sofmap.com/search_result.aspx?gid=001140010060&keyword=%93W%8E%A6%95i+%83V%83F%81%5B%83o%81%5B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"未使用品 メンズシェーバー[美容家電]","url":"//www.sofmap.com/search_result.aspx?gid=001140010060&keyword=%96%A2%8Eg%97p%95i+%83V%83F%81%5B%83o%81%5B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"展示品 美顔器[美容家電]","url":"//www.sofmap.com/search_result.aspx?gid=001140010010&keyword=%93W%8E%A6%95i+%94%FC%8A%E7%8A%ED&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"展示品 フェイススチーマー[美容家電]","url":"//www.sofmap.com/search_result.aspx?gid=001140010&keyword=%93W%8E%A6%95i+%83t%83F%83C%83X%83X%83%60%81%5B%83%7D%81%5B&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"展示品 電動歯ブラシ[美容家電]","url":"//www.sofmap.com/search_result.aspx?gid=001140050010010&keyword=%93W%8E%A6%95i+%93d%93%AE%8E%95%83u%83%89%83V&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"展示品 ヘアアイロン[美容家電]","url":"//www.sofmap.com/search_result.aspx?gid=001140020020&keyword=%93W%8E%A6%95i+%83A%83C%83%8D%83%93&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"テイルズ オブ アライズ[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?gid=&keyword=%83e%83C%83%8B%83Y+%83I%83u+%83A%83%89%83C%83Y&ref=sjt"},
+    {"label":"中古ウォークマン[オーディオ]","url":"//www.sofmap.com/search_result.aspx?gid=001100030010&keyword=%92%86%8C%C3+%83E%83H%81%5B%83N%83%7D%83%93&keyword_not=&product_type=USED&ref=sjt"},
+    {"label":"刀剣乱舞無双[アキバ☆ソフマップ]","url":"//a.sofmap.com/search_result.aspx?gid=&keyword=%93%81%8C%95%97%90%95%91%96%B3%91o&ref=sjt"},
+    {"label":"原神 おやすみアクリルストラップ【BOX】 1BOX(8個入り) ◆ビックカメラグループ限定BOX購入先着特典「アクリルストラップ『鍾離 お目覚めver.』」","url":"//a.sofmap.com/product_detail.aspx?sku=22839009&ref=sjt"},
+    {"label":"ノートン 360 （Norton360）（セキュリティソフト）","url":"//www.sofmap.com/contents/?id=norton&sid=0&ref=sjt"},
+    
+    {"label":"中古 リフレッシュPC (Refreshed PC) [パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=&keyword=%83%8A%83t%83%8C%83b%83V%83%85PC&ref=sjt"},
+    {"label":"中古Lets note (レッツノート)[パソコン]","url":"//www.sofmap.com/search_result.aspx?gid=001010&keyword=%92%86%8C%C3+%83%8C%83b%83c%83m%81%5B%83g&keyword_not=&product_type=USED&ref=sjt"},
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    ];

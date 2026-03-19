@@ -1,0 +1,2003 @@
+'use strict';
+
+/*-----------------------------------------
+  back to page top
+-----------------------------------------*/
+$(function () {
+  if ($('#js-pagetop').length > 0) {
+    const $pageTop = $('#js-pagetop'),
+      $window = $(window);
+
+    $window.scroll(function () {
+      if ($window.scrollTop() > 200) {
+        $pageTop.stop().fadeIn();
+      } else {
+        $pageTop.stop().fadeOut();
+      }
+    });
+  }
+});
+
+/*-----------------------------------------
+  root fontsize
+-----------------------------------------*/
+// PCビューのときは、660以下でも文字をvwでは扱わない
+document.addEventListener("DOMContentLoaded", function () {
+  const body = document.body;
+  const html = document.documentElement;
+
+  function adjustFontSize() {
+    if (window.innerWidth <= 660 && body.classList.contains('view--pc')) {
+      html.style.fontSize = '100%';
+    } else {
+      html.removeAttribute('style');
+    }
+  }
+  // 初回実行
+  adjustFontSize();
+  // リサイズ実行
+  window.addEventListener('resize', adjustFontSize);
+});
+
+
+/*-----------------------------------------
+ widowsフォントの位置調整　
+-----------------------------------------*/
+$(function () {
+  const selectors = [
+    ".c-badge-stock",
+    ".c-badge-product-type",
+    ".c-badge-product-type2",
+    ".c-badge-line",
+    ".c-badge-fill",
+    ".c-badge-shipping",
+    ".c-badge-bonus-type",
+    ".c-badge-th"
+  ].join(",");
+
+  const $badgeElements = $(selectors);
+
+  if (navigator.userAgent.includes("Windows")) {
+    $badgeElements.each(function () {
+      const $el = $(this);
+      // 子要素がない or 中身がテキストだけの場合
+      if ($el.children().length === 0 && $.trim($el.text()).length > 0) {
+        $el.addClass("is-windows");
+      }
+    });
+  }
+});
+
+/*-----------------------------------------
+  header の高さに関係する処理
+-----------------------------------------*/
+// アンカーリンクやスティッキーで使用
+
+/* element */
+let $header;
+let $headerNav;
+let $headerMinimal;
+let $categoryMenu;
+let $productListSticky;
+let $orderHistoryListSticky;
+let $belowHeaderSticky; // 【汎用】
+let $calendarYearMonthSticky;
+let $modalHeader;
+let $getHeightTarget1;
+let $getHeightTarget2;
+
+//sp only
+let $headerNavLower;
+let $productListStickySP;
+let $productListStickySP2;
+let $orderHistoryListStickySP
+let $belowHeaderStickySP; // 【汎用】
+let $dateSticky;
+let $getHeightTargetSP1;
+let $getHeightTargetSP2;
+
+/* height */
+let headerHeight;
+let headerNavHeight;
+let headerMinimalHeight;
+let categoryMenuHeight;
+let productListStickyHeight;
+let orderHistoryListStickyHeight;
+let modalHeaderHeight;
+let targetHeight1;
+let targetHeight2;
+
+//sp only
+let headerNavLowerHeight;
+let calendarYearMonthStickyHeight;
+let targetHeightSP1;
+let targetHeightSP2;
+
+function setElementVariables() {
+  $header = $('.l-header,.header-wrp'); // header-wrpは119
+  $headerNav = $('.l-header-nav__lower');
+  $headerMinimal = $('.is-minimal .l-header');
+  $categoryMenu = $('#cat_menuarea');
+  $productListSticky = $('.js-min-md-p-product-list__sticky');
+  $orderHistoryListSticky = $('.js-min-md-p-orderHistory-list__sticky');
+  $belowHeaderSticky = $('.js-below-header__sticky'); // header直下で汎用
+  $calendarYearMonthSticky = $('.p-calendar-year-month__container');
+  $modalHeader = $('.c-modal--form___head, .p-modal--buy-confirm___head, .p-modal___head');
+  $getHeightTarget1 = $('.js-get-height-target-01');
+  $getHeightTarget2 = $('.js-get-height-target-02');
+
+  // SP
+  $productListStickySP = $('.js-sp-p-product-list__sticky');
+  $productListStickySP2 = $('.js-sp-p-product-list__sticky--2');
+  $orderHistoryListStickySP = $('.js-sp-p-orderHistory-list__sticky');
+  $belowHeaderStickySP = $('.js-below-header__sticky'); // header直下で汎用
+  $headerNavLower = $('.l-header-nav__lower');
+  $dateSticky = $('.p-product-list__date-container');
+  $getHeightTargetSP1 = $('.js-sp-get-height-target-01');
+  $getHeightTargetSP2 = $('.js-sp-get-height-target-02');
+
+  // 存在しない要素の高さは0を設定
+  headerHeight = $header.length ? $header.outerHeight() : 0;
+  headerNavHeight = $headerNav.length ? $headerNav.outerHeight() : 0;
+  headerMinimalHeight = $headerMinimal.length ? $headerMinimal.outerHeight() : 0;
+  categoryMenuHeight = $categoryMenu.length ? $categoryMenu.outerHeight() : 0;
+  productListStickyHeight = $productListSticky.length ? $productListSticky.outerHeight() : 0;
+  orderHistoryListStickyHeight = $orderHistoryListSticky.length ? $orderHistoryListSticky.outerHeight() : 0;
+  modalHeaderHeight = $modalHeader.length ? $modalHeader.outerHeight() : 0;
+
+  headerNavLowerHeight = $headerNavLower.length ? $headerNavLower.outerHeight() : 0;
+  calendarYearMonthStickyHeight = $calendarYearMonthSticky.length ? $calendarYearMonthSticky.outerHeight() : 0;
+  targetHeight1 = $getHeightTarget1.length ? $getHeightTarget1.outerHeight() : 0;
+  targetHeight2 = $getHeightTarget2.length ? $getHeightTarget2.outerHeight() : 0;
+  targetHeightSP1 = $getHeightTargetSP1.length ? $getHeightTargetSP1.outerHeight() : 0;
+  targetHeightSP2 = $getHeightTargetSP2.length ? $getHeightTargetSP2.outerHeight() : 0;
+}
+
+/*　sticky position
+/*-----------------------------------------*/
+function adjustStickyPosition() {
+  if ($(window).width() > 660) { // PC
+    const $stickies = $productListSticky.add($orderHistoryListSticky);
+
+    if ($stickies.length) {
+      // ブラウザ計算誤差で隙間ができることがあるので1px詰める
+      $stickies.css('top', headerHeight + categoryMenuHeight - 1);
+    }
+    if ($belowHeaderSticky.length) {
+      $belowHeaderSticky.css('top', headerHeight + categoryMenuHeight);
+    }
+    if ($calendarYearMonthSticky.length) {
+      $calendarYearMonthSticky.css('top', headerHeight + categoryMenuHeight + productListStickyHeight - 1);
+    }
+  } else { // SP
+    if ($belowHeaderStickySP.length) {
+      $belowHeaderStickySP.css('top', headerHeight + categoryMenuHeight);
+    }
+    if ($productListStickySP.length) {
+      if ($('header').hasClass('is-minimal')) {
+        $productListStickySP.css('top', headerMinimalHeight - 1);
+      } else {
+        $productListStickySP.css('top', headerNavHeight - 1);
+      }
+    }
+    if ($productListStickySP2.length) {
+      $productListStickySP2.css('top', headerMinimalHeight + targetHeightSP1 - 1);
+    }
+    if ($orderHistoryListStickySP.length) {
+      if ($('header').hasClass('is-minimal')) {
+        $orderHistoryListStickySP.css('top', headerMinimalHeight - 1);
+      } else {
+        $orderHistoryListStickySP.css('top', headerNavHeight - 1);
+      }
+    }
+    if ($calendarYearMonthSticky.length) {
+      $calendarYearMonthSticky.css('top', headerNavLowerHeight - 1);
+    }
+    if ($dateSticky.length) {
+      $dateSticky.css('top', headerNavLowerHeight + calendarYearMonthStickyHeight - 1);
+    }
+    if ($('.modal_tabbtn').length > 0) {
+      $(".modal_tab__sticky").css('top', headerNavLowerHeight - 1);
+    }
+  }
+}
+
+
+/* anchor position
+/*-----------------------------------------*/
+
+let $targetModal;
+
+// モーダル内のアンカーか判定
+function isInModal($target) {
+  let $closestModal = $target.closest('.c-modal__box');
+  return $closestModal.length > 0 && $closestModal.is(':visible');
+}
+
+
+// ヘッダーの画像だけ優先してからsticky
+$(window).on('load', function () {
+  setElementVariables();
+  adjustStickyPosition();
+});
+
+$(window).resize(function () {
+  setElementVariables(); // 高さを再取得
+  adjustStickyPosition();
+});
+
+
+/* header の高さに関係する処理 end
+/*-----------------------------------------*/
+
+
+/*-----------------------------------------
+  modal 開閉処理のみ（追加処理は別途記述する）
+-----------------------------------------*/
+
+$(function () {
+  let scrPos;
+  let $targetModal;
+
+  // モーダルを閉じる処理
+  function closeModal() {
+    // オーバーレイとモーダルのクラスをリセット
+    $('.l-overlay,.p-overlay').removeClass('no-transition is-visible is-modal js-modal-close js-btn-modal').removeAttr('data-id--modal');
+    $('.c-modal__box').removeClass('is-visible');
+    // スクロール位置を元に戻す
+    $('body').removeClass('fixed').css({ 'top': '' });
+    window.scrollTo({ top: scrPos, behavior: 'instant' });
+  }
+
+  // 2番目のモーダルの処理
+  function handleSecondModal($targetModal) {
+    // 2番目のモーダルに関連するオーバーレイを操作
+    $('.l-overlay.is-modal, .l-overlay.is-second-modal').addClass('no-transition');
+    $('.l-overlay.is-modal').removeClass('is-visible');
+    $('.l-overlay.is-second-modal').addClass('is-visible');
+
+
+    // 2番目のモーダルが「easy」タイプならクラスを追加
+    // 郵便番号検索で使用
+    if ($targetModal.hasClass('is-easy-second')) {
+      $('.l-overlay.is-second-modal').addClass('js-second-modal-close');
+    }
+  }
+
+  // 2番目のモーダルを閉じる処理
+  function closeSecondModal() {
+    // 1番目のモーダルを再表示
+    $('.l-overlay.is-modal').addClass('is-visible');
+    // 2番目のモーダルを非表示に
+    $('.l-overlay.is-second-modal').removeClass('is-visible');
+    $('.c-modal__box.is-second-modal').removeClass('is-visible');
+    // 2番目のモーダルに関連するクラスをリセット
+    $('.l-overlay.is-second-modal').removeClass('js-second-modal-close');
+  }
+
+
+  // オーバーレイの表示処理
+  function openOverlay() {
+    const $overlay1 = $('.l-overlay').not('.is-second-modal');
+
+    // 閉じるときに警告が必要なモーダルかどうかの判定
+    const isUnsavedModal = $targetModal.find('[data-id--modal]').attr('data-id--modal') === 'p-id-modal-alert--unsaved';
+    const isSecondModal = $targetModal.hasClass('is-second-modal');
+
+    if (isUnsavedModal || isSecondModal) {
+      $overlay1.addClass('is-modal js-btn-modal is-visible').attr('data-id--modal', 'p-id-modal-alert--unsaved');
+    } else {
+      // アラートのない普通のモーダル
+      $overlay1.addClass('is-modal js-modal-close is-visible');
+    }
+  }
+
+  // モーダルを開く処理
+  function openModal($trigger) {
+    // モーダル表示前にスクロール位置を保存
+    if (!$('.c-modal__box').hasClass('is-visible')) {
+      scrPos = $(window).scrollTop();
+      $('body').addClass('fixed').css({ 'top': -scrPos });
+    }
+
+    // モーダルIDを取得して表示対象のモーダルを設定
+    let id = $trigger.data('id--modal');
+    $targetModal = $(`.c-modal__box.${id}`);
+    $targetModal.addClass('is-visible');
+
+    // オーバーレイを表示
+    openOverlay();
+
+    // 2番目のモーダルの場合、追加処理を実行
+    if ($targetModal.hasClass('is-second-modal')) {
+      handleSecondModal($targetModal);
+    }
+  }
+
+
+
+  // 開くボタンがクリックされた時の処理
+  $(document).on('click', '.js-btn-modal,.l-overlay.is-modal.js-btn-modal', function (event) {
+    // console.log('modal open line 328');
+    event.preventDefault();
+    openModal($(this));
+  });
+
+  // 動的に追加された閉じるボタンがクリックされた時の処理
+  $(document).on('click', '.js-modal-close,.l-overlay.is-modal.js-modal-close,.p-overlay.is-modal.js-modal-close', function (event) {
+    // console.log('modal close line 335');
+    event.stopPropagation();
+    closeModal();
+  });
+
+  // 2枚目を閉じるボタンがクリックされた時の処理
+  $(document).on('click', '.js-second-modal-close,.l-overlay.is-second-modal.js-second-modal-close', function (event) {
+    event.stopPropagation();
+    closeSecondModal();
+  });
+
+  /*-----------------------------------------
+    modal　追加処理
+  -----------------------------------------*/
+
+  // ヘッダー ホバーパネルの新規会員登録ボタンのオーバーレイ
+  // オーバーレイの表示処理
+  function openCustomOverlay() {
+    const $customOverlay = $('.p-overlay.is-modal-header-regist');
+    $customOverlay.addClass('is-visible is-modal js-modal-close');
+  }
+
+  // モーダルを開く処理
+  function openCustomModal($trigger) {
+    // モーダル表示前にスクロール位置を保存
+    if (!$('.c-modal__box').hasClass('is-visible')) {
+      scrPos = $(window).scrollTop();
+      $('body').addClass('fixed').css({ 'top': -scrPos });
+    }
+
+    // モーダルIDを取得して表示対象のモーダルを設定
+    let id = $trigger.data('id--modal');
+    $targetModal = $(`.c-modal__box.${id}`);
+    $targetModal.addClass('is-visible');
+
+    // オーバーレイを表示
+    openCustomOverlay();
+  }
+
+  // ヘッダー ホバーパネルの新規会員登録ボタン
+  $(document).on('click', '.js-btn-modal-unique', function (event) {
+    // console.log('js-btn-modal-unique');
+    event.preventDefault();
+    openCustomModal($(this));
+  });
+
+
+  // 設置アンケート ページ＆モーダル共通処理
+  // modal処理内 グローバル変数
+  let scrollTimeout;
+  // let $pageQuestionnaire = null;
+  let $modalQuestionnaire = null;
+  let $scrollBox = null;
+  let $qSumSticky = null;
+  let threshold = 0;
+  let scrollInfo = {};
+
+  // 要素の初期の情報を取得する関数 
+  function getElementInitialInfo() {
+    // $pageQuestionnaire = $('.js-page--order-questionnaire');
+    $modalQuestionnaire = $('.js-modal--order-questionnaire');
+    $scrollBox = $('.js-modal--order-questionnaire .js-scroll-box');
+    $qSumSticky = $('.js-modal-q-sum-sticky');
+    threshold = $('.js-modal-q-sum-sticky .js-hide-content-height').outerHeight() || 0;
+
+    // console.log("scrollInfo:", scrollInfo);
+    // console.log("questionnaireElement:", $modalQuestionnaire.length > 0 ? $modalQuestionnaire : $pageQuestionnaire);
+    // console.log("threshold:", threshold);
+    // console.log("$qSumSticky:", $qSumSticky);
+    // console.log("$modalQuestionnaire:", $modalQuestionnaire);
+  }
+
+  // モーダル用のスクロール情報を取得する関数
+  function getModalScrollInfo($scrollBox) {
+    return {
+      scrollPosition: $scrollBox.scrollTop(),
+      elementHeight: $scrollBox.height(),
+      scrollHeight: $scrollBox[0].scrollHeight
+    };
+  }
+
+  // ページ全体のスクロール情報を取得する関数 
+  function getPageScrollInfo() {
+    return {
+      scrollPosition: $(window).scrollTop(),
+      elementHeight: $(window).height(),
+      scrollHeight: $(document).height()
+    };
+  }
+
+  // スクロール処理を行う関数
+  function handleScroll() {
+    scrollInfo = $modalQuestionnaire.length > 0 ? getModalScrollInfo($scrollBox) : getPageScrollInfo();
+    const scrollPosition = scrollInfo.scrollPosition;
+    const elementHeight = scrollInfo.elementHeight;
+    const scrollHeight = scrollInfo.scrollHeight;
+
+    if (scrollPosition + elementHeight < scrollHeight - threshold) {
+      // console.log('スクロール中');
+      // console.log($qSumSticky);
+      // console.log(scrollPosition);
+      // console.log(elementHeight);
+      // console.log(scrollHeight);
+      // console.log(threshold);
+
+      $qSumSticky.addClass('is-hide');
+
+      // 明細が開いていたら、スクロールと連動しない
+      if ($qSumSticky.find('.js-toggle-content').css('display') === 'block') {
+        $qSumSticky.removeClass('is-hide');
+        return;
+      }
+
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(function () {
+        // console.log('スクロール停止');
+        $qSumSticky.removeClass('is-hide');
+      }, 1000);
+
+    }
+
+  }
+
+  // order_questionnaire/edit
+  // ページ上でスクロールイベントを設定
+  if ($('.js-page--order-questionnaire,.js-page---cart,.js-page---order-history-list').length > 0) {
+    getElementInitialInfo();
+    $(window).on('scroll', function () {
+      scrollInfo = getPageScrollInfo(); // 最新のスクロール情報を取得
+      handleScroll();
+    });
+
+
+    // ボタンのクリックイベント
+    $('.js-btn-modal').on('click', function (event) {
+      // console.log('modal open line 439');
+      event.preventDefault();
+      openModal($(this));
+
+      // 設置アンケート /cart/
+      if ($('.js-modal--order-questionnaire').length > 0) {
+        getElementInitialInfo();
+        $('.js-scroll-box').on('scroll', function () {
+          getElementInitialInfo();
+          scrollInfo = getModalScrollInfo($scrollBox);
+          handleScroll();
+        });
+      }
+
+      // カード名義人登録喚起
+      if ($(this).hasClass('js-card-name')) {
+        const $paymentCredit = $targetModal.find('#payment-credit-01');
+        const $checedPaymentCredit = $paymentCredit.prop('checked', true);
+        $('.js-radio-box-toggle').removeClass('is-selected');
+        $('.js-radio-box-toggle .js-toggle-content').css('display', 'none');
+        $checedPaymentCredit.closest('.js-radio-box-toggle').addClass('is-selected');
+        $checedPaymentCredit.closest('.js-radio-box-toggle').find('.js-toggle-content').css('display', 'block');
+      }
+
+      // モーダルヘッダーの高さを取得
+      function setModalElementVariables() {
+        const $modalHeader = $targetModal.find('.c-modal--form___head, .p-modal--buy-confirm___head, .p-modal___head');
+        modalHeaderHeight = $modalHeader.length ? $modalHeader.outerHeight() : 0;
+      }
+
+      // エラーアンカーリンク関連
+      setTimeout(() => {
+        setModalElementVariables($targetModal); // $targetModalを引数として渡す
+        // console.log(modalHeaderHeight);
+      }, 0);
+
+
+      // SPモーダル内スクロール要素の高さ iphone アドレスバー重なり対策
+      function setModalHeaderHeight() {
+        $('.c-modal__box.has-head').each(function () {
+          const modalHeaderHeight = $(this).find('.p-modal__head').outerHeight();
+          $(this).find('.c-modal__content__inner').css('--modal-header', `${modalHeaderHeight}px`);
+        });
+      }
+
+      setModalHeaderHeight();
+
+
+      // モーダル内もっと見る
+      handleSeeMoreContent();
+
+
+
+      // cart アンケート合計金額エリアの高さに関する処理
+      let initialFooterHeight; // 初期の高さを保存する変数
+
+      function adjustFooterHeight() {
+        const $qFooter = $(".js-modal-q-sum-sticky");
+        const $qFooterChangeEl = $(".js-modal-q-sum-sticky .js-hide-content-height");
+
+        if ($qFooter.length) {
+          // const qFooterHeight = $qFooter.outerHeight();
+          const qFooterChangeElHeight = $qFooterChangeEl.outerHeight();
+          // console.log(qFooterHeight);
+          // console.log(qFooterChangeElHeight);
+
+          initialFooterHeight = qFooterChangeElHeight - 2; // 初期の高さを計算して保存
+          $(".js-modal-q-sum-sticky .js-hide-content-height").css("--height", `${initialFooterHeight}px`);
+        }
+      }
+
+      adjustFooterHeight();
+
+    }); // end js-btn-modal click
+
+
+    $('.js-modal-close,.l-overlay.is-modal.js-modal-close').on('click', function (event) {
+      // console.log('modal close line 513');
+      event.stopPropagation();
+      closeModal();
+    });
+
+
+    // モーダル内の同意ボタン cart
+    const $checkbox = $('.js-btn-modal-agreement').find('input[type="checkbox"]');
+
+    // 重要事項をご確認ください。
+    $(document).on('click', '.js-btn-modal-agreement', function () {
+      // console.log('agree');
+      if ($checkbox.prop('checked')) {
+        $checkbox.prop('checked', false);
+        $('.js-questionnaire-completed').addClass('is-disabled');
+        $('.js-agreement-checkset-container').removeClass('is-selected');
+      } else {
+        openModal($(this));
+      }
+
+    });
+
+    // 同意する
+    $('.js-modal-btn-agree').on('click', function () {
+      $checkbox.prop('checked', true);
+      $('.js-questionnaire-completed').removeClass('is-disabled');
+      $('.js-agreement-checkset-container').addClass('is-selected');
+      closeSecondModal();
+    });
+  }
+
+
+
+
+  // }
+
+
+}); // end $(function){modal}
+
+
+
+// top tabmenu
+$(function () {
+
+  if ($('.js-top-tab-menu').length > 0) {
+
+    let $th, tabButtonWidth, posXcenter, windowWidth, windowXCenter, Xdiff, tabMenuScrL, vw, permRange, tabMenu_pdgL, targetX;
+    windowWidth = $(window).width();
+    windowXCenter = windowWidth * 0.5;
+    vw = $(window).width() * 0.01;
+    permRange = vw * 50;
+    tabMenu_pdgL = vw * 4;
+
+    $(".js-top-tab-menu > li").on("click", function () {
+
+      $th = $(this).index();
+      tabButtonWidth = $(this).width();
+      posXcenter = $(this).offset().left - $(window).scrollLeft() + (tabButtonWidth * 0.5);
+      Xdiff = (windowXCenter - posXcenter) * -1;
+      tabMenuScrL = $(".js-top-tab-menu").scrollLeft();
+
+      targetX = tabMenuScrL + Xdiff + tabMenu_pdgL;
+
+      $(".js-top-tab-menu > li").removeClass("is-visible");
+      $(".js-top-tab-panel").removeClass("is-visible");
+      $(this).addClass("is-visible");
+      $(".js-top-tab-panel").eq($th).addClass("is-visible");
+
+      if (posXcenter < permRange || posXcenter > windowWidth - permRange) {
+        $(".js-top-tab-menu").animate({
+          scrollLeft: targetX
+        }, 300, 'swing');
+      }
+
+    });
+
+  }
+});
+
+
+
+
+
+$(function () {
+  function toggleNextElement(event) {
+    event.stopPropagation(); // イベントの伝播を止める
+    event.preventDefault(); // リンクのデフォルト動作を無効化
+    const $toggleButton = $(this);
+    const $nextElement = $toggleButton.next('.js-toggle-content,.sp-js-toggle-content');
+
+    // icon plus minus
+    const $icon = $toggleButton.find('.c-icon');
+    if ($icon.length) {
+      $icon.toggleClass('c-icon--plus c-icon--minus');
+
+      // １つだけオープンの場合
+      if ($toggleButton.hasClass('js-single-open')) {
+        $('.js-toggle-content, .sp-js-toggle-content')
+          .not($nextElement)
+          .slideUp(function () {
+            const $prevIcon = $(this)
+              .prev('.js-slide-toggle-next-element')
+              .find('.c-icon');
+            $prevIcon.removeClass('c-icon--minus').addClass('c-icon--plus');
+          });
+      }
+    }
+
+
+    if ($toggleButton.find('.c-mask-chevron').length > 0) {
+      $toggleButton.toggleClass('has-icon-chevron-top has-icon-chevron-bottom');
+    }
+
+    if ($toggleButton.find('.p-toggle-text').length > 0) {
+      $toggleButton.find('.p-toggle-text').toggleClass('is-switched');
+    }
+
+    if ($toggleButton.find('[class*="line-clamp-"]').length > 0) {
+      $toggleButton.find('[class*="line-clamp-"]').toggleClass('is-unclamped');
+    }
+
+    $nextElement.slideToggle();
+  }
+
+  // $('.js-slide-toggle-next-element,.sp-js-slide-toggle-next-element').click(toggleNextElement);
+  $('.js-slide-toggle-next-element,.sp-js-slide-toggle-next-element')
+    .click(function (e) {
+      const isSpToggleContent = $(this).next().hasClass('sp-js-toggle-content');
+
+      if (isSpToggleContent && $(window).width() > 660) {
+        return;
+      }
+
+      toggleNextElement.call(this, e);
+    });
+
+
+  function checkWindowWidth() {
+    if ($(window).width() > 660) {
+      $('.sp-js-toggle-content').each(function () {
+        const $this = $(this);
+        if ($this.attr('style')) {
+          $this.removeAttr('style');
+        }
+      });
+    }
+  }
+
+  $(window).on('load resize', checkWindowWidth);
+
+  checkWindowWidth();
+
+
+
+  $('.js-slide-toggle-child-element').click(function (event) {
+    event.stopPropagation(); // イベントの伝播を止める
+    event.preventDefault(); // リンクのデフォルト動作を無効化
+    const $toggleButton = $(this);
+    const $nextElement = $toggleButton.find('.js-toggle-content');
+
+    if ($toggleButton.find('.c-icon').length > 0) {
+      $toggleButton.find('.c-icon').toggleClass('c-icon--plus c-icon--minus');
+    } else if ($toggleButton.find('.c-mask-chevron').length > 0) {
+      $toggleButton.toggleClass('has-icon-chevron-top has-icon-chevron-bottom');
+    }
+    $nextElement.slideToggle();
+  });
+
+
+  // 【汎用】親の隣接 アコーディオン icon plus minus
+  // use case：product_list .p-sec-product-list__filter内
+  $('.js-slide-toggle-parent-next-element').click(function (event) {
+    event.preventDefault(); // リンクのデフォルト動作を無効化
+    const $toggleButton = $(this);
+    const $parentNextElement = $toggleButton.closest('.js-toggle-parent').next('.js-toggle-content');
+    $toggleButton.find('.c-icon').toggleClass('c-icon--plus c-icon--minus');
+    $parentNextElement.slideToggle();
+  });
+
+  // 【汎用】隣接の子 アコーディオン
+  $('.js-slide-toggle-next-child-element').click(function (event) {
+    event.preventDefault(); // リンクのデフォルト動作を無効化
+    const $toggleButton = $(this);
+    const $nextChildElement = $toggleButton.next().find('.js-toggle-content');
+    $nextChildElement.slideToggle();
+  });
+
+
+  // 【汎用】親要素の子 アコーディオン
+  $('.js-slide-toggle-parent-child-element').click(function (event) {
+    event.preventDefault(); // リンクのデフォルト動作を無効化
+    const $toggleButton = $(this);
+    const $parentChildElement = $toggleButton.closest('.js-toggle-parent').find('.js-toggle-content');
+    $toggleButton.find('.c-icon').toggleClass('c-icon--plus c-icon--minus');
+    $parentChildElement.slideToggle();
+  });
+
+
+  // 【汎用】隣接 ホバーアコーディオン
+  $('.js-hover-slide-toggle-next-element').hover(function () {
+    const $hoverElement = $(this);
+    const $nextElement = $hoverElement.next('.js-toggle-content');
+
+    // まず次の要素をスライドダウン
+    $nextElement.stop(true, true).slideDown(500);
+
+    // `mouseleave` イベントを削除してから再度登録
+    $hoverElement.add($nextElement).off('mouseleave').on('mouseleave', function (event) {
+      if (!$(event.relatedTarget).closest($hoverElement).length && !$(event.relatedTarget).closest($nextElement).length) {
+        // スライドアップを実行
+        $nextElement.stop(true, true).slideUp(500);
+      }
+    });
+  });
+
+
+  // 【汎用】トグルスイッチ
+  $(".js-btn-toggle").on("click", function () {
+    const group = $(this).data("group");
+    const name = $(this).data("name");
+
+    // 【汎用】同じグループでスイッチ
+    $(".js-btn-toggle[data-group='" + group + "']").each(function () {
+      if ($(this).hasClass("is-selected")) {
+        $(this).removeClass("is-selected");
+      } else {
+        $(this).addClass("is-selected");
+      }
+    });
+
+    // calendar-layout-mode グループの処理
+    if (group === "calendar-layout-mode") {
+      if (name === "row-layout") {
+        $(".js-product-list__list").toggleClass("is-row-layout", $(this).hasClass("is-selected"));
+      }
+      else if (name === "grid-layout") {
+        $(".js-product-list__list").removeClass("is-row-layout"); // is-row-layout を削除
+      }
+    }
+
+    // 【汎用】layout-mode グループの処理
+    if (group === "layout-mode") {
+      const layoutElement = $(".js-layout-mode");
+      if (name === "row-layout") {
+        layoutElement.removeClass("grid-layout").addClass("row-layout");
+      } else if (name === "grid-layout") {
+        layoutElement.removeClass("row-layout").addClass("grid-layout");
+      }
+    }
+
+  });
+
+
+
+  /*-----------------------------------------
+    【汎用】「パスワード表示・非表示」トグル
+  -----------------------------------------*/
+  $(function () {
+    const iconPath = '/static/css/icon/';
+    const eyeIcon = 'icon-password-eye.svg';
+    const eyeOffIcon = 'icon-password-eye-off.svg';
+
+    $('.js-password-toggle').each(function () {
+      const $input = $(this);
+
+      // ラッパー作成
+      $input.wrap('<div class="c-password-toggle__wrapper"></div>');
+      const $wrapper = $input.parent();
+
+      // アイコン画像追加
+      const $btn = $('<button type="button" class="c-password-toggle__button"></button>');
+      const $icon = $(`<img src="${iconPath}${eyeIcon}" alt="パスワード表示/非表示">`);
+      $btn.append($icon);
+      $wrapper.append($btn);
+
+      // トグル処理
+      $btn.on('click', function () {
+        const isPassword = $input.attr('type') === 'password';
+        $input.attr('type', isPassword ? 'text' : 'password');
+        $icon.attr('src', `${iconPath}${isPassword ? eyeOffIcon : eyeIcon}`);
+      });
+    });
+  });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  // 【汎用】tab panel
+  $('.js-tab-menu').on('click', 'a', function (e) {
+    e.preventDefault();
+    // console.log('クリック');
+    const currentAttrValue = $(this).attr('href');
+
+    // product_detail cartボタンを除く
+    if (!$(this).closest('.p-cart-site-buttons__container').length) {
+      $(this).parent().addClass('is-visible').siblings().removeClass('is-visible');
+    }
+
+    $('.js-tab-content' + currentAttrValue).addClass('is-visible').siblings('.js-tab-content').removeClass('is-visible');
+  });
+
+
+  // use case:product_list .p-checked-product-list__overlay内
+  $('.js-toggle-product-checked-list').click(function (event) {
+    event.preventDefault(); // リンクのデフォルト動作を無効化
+    const $toggleButton = $(this);
+    const $parentElement = $toggleButton.parents('.js-checked-product-list');
+    // くの字矢印の場合は垂直回転
+    $toggleButton.find('.c-icon.is-chevron').toggleClass('rotate-180');
+    $parentElement.removeClass('initial-down initial-up');
+    $parentElement.toggleClass('is-down is-up');
+  });
+
+  // use case:buy_thanks
+  $('.js-btn-toggle-buy-slide-pannel').click(function (event) {
+    event.preventDefault(); // リンクのデフォルト動作を無効化
+    const $toggleButton = $(this);
+    const $parentElement = $toggleButton.parents('.js-buy-slide-pannel');
+    $toggleButton.toggleClass('rotate-180');
+    $parentElement.removeClass('initial-down initial-up');
+    $parentElement.toggleClass('is-down is-up');
+  });
+
+});
+
+
+// アイコンの向きを反対にする
+$(function () {
+  function toggleIconYdirection() {
+    $('.js-btn-icon-opposite').on('click', function (event) {
+      event.stopPropagation();
+      event.preventDefault();
+
+      const $toggleButton = $(this);
+
+      if ($toggleButton.find('.c-icon-toggle-y').length > 0) {
+        $toggleButton.find('.c-icon-toggle-y').toggleClass('is-opposite');
+      }
+    });
+  }
+
+  toggleIconYdirection();
+
+  // function checkWindowWidth() {
+  //   if ($(window).width() > 660) {
+  //     $('.is-opposite').each(function () {
+  //       const $this = $(this);
+  //       if ($this.hasClass('is-opposite')) {
+  //         $this.removeClass('is-opposite');
+  //       }
+  //     });
+  //   }
+  // }
+
+  // $(window).on('load resize', checkWindowWidth);
+  // // 初回ロード時
+  // checkWindowWidth();
+
+});
+
+
+
+/*　コンテンツ量が多いときの see more（SP版のみ）
+/*-----------------------------------------*/
+
+// 初期から非表示のコンテンツに対する処理
+function handleSeeMoreHiddenInit() {
+  $('.sp-js-btn-see-more-show').each(function (index, element) {
+    const $button = $(element);
+    $button.on('click', function () {
+      const $childElements = $button.closest('.sp-js-hidden-parent').find('.sp-js-hidden-content');
+      $childElements.show();
+      $button.hide();
+    });
+  });
+}
+
+// 「もっと見る」の表示判定（コンテンツ量 と max-h-*クラスによる高さ制限）
+function handleSeeMoreVisibility() {
+  $('.sp-js-see-more-content.has-max-height').each(function (index, element) {
+    const scrollHeight = element.scrollHeight;
+    const offsetHeight = element.offsetHeight;
+    const hiddenDiff = scrollHeight - offsetHeight;
+
+    // console.log(hiddenDiff);
+    // console.log(scrollHeight);
+    // console.log(offsetHeight);
+
+    if (hiddenDiff > 0) {
+      $(this).addClass('has-gradation');
+      $(this).closest('.sp-js-see-more-parent').find('.sp-js-btn-see-more.has-max-height').css('display', 'flex');
+    }
+
+    $('.sp-js-btn-see-more.has-max-height').each(function (index, element) {
+      const $button = $(element);
+      $button.on('click', function () {
+        const $content = $(this).closest('.sp-js-see-more-parent').find('.sp-js-see-more-content');
+        const scrollHeight = $content.prop('scrollHeight');
+        // console.log(scrollHeight);
+        // $content.animate({ 'max-height': scrollHeight }, 500); sp-js-btn-see-more-show に合わせてshowに変更
+        $content.css('max-height', scrollHeight);
+        $(this).hide();
+        $content.removeClass('has-gradation');
+      });
+    });
+
+  });
+}
+
+// 「もっと見る」の表示判定（コンテンツ量 と タグ5行分の高さ）
+function handleSeeMoreAwooVisibility() {
+
+  $('.sp-js-see-more-content.has-awoo').each(function (index, element) {
+
+    const $awooTagList = $(element).find('.p-awoo-tag__list');
+    const $awooTagListItem = $awooTagList.find('li');
+    const awooTagListInitHeight = $awooTagList.outerHeight();
+    const ListItemHeight = $awooTagListItem.outerHeight(true); // margin-bottom 含む
+    const awooTagListMinimumHeight = ListItemHeight * 5; // 5行分の高さ
+
+    // console.log(awooTagListInitHeight, awooTagListMinimumHeight);
+
+    if (awooTagListInitHeight > awooTagListMinimumHeight) {
+      $(element).css('max-height', awooTagListMinimumHeight);
+      $(element).closest('.sp-js-see-more-parent').find('.sp-js-btn-see-more.has-awoo').css('display', 'flex');
+
+      $('.sp-js-btn-see-more.has-awoo').on('click', function () {
+        const $button = $(this);
+        const $content = $button.closest('.sp-js-see-more-parent').find('.sp-js-see-more-content');
+
+        if ($button.hasClass('is-open')) {
+          $button.removeClass('is-open');
+          $button.find('.js-btn-see-more__text').text('もっと見る');
+          $button.find('.c-icon').removeClass('c-icon--minus').addClass('c-icon--plus');
+          $content.css('max-height', awooTagListMinimumHeight);
+        } else {
+          $button.addClass('is-open');
+          $button.find('.js-btn-see-more__text').text('閉じる');
+          $button.find('.c-icon').removeClass('c-icon--plus').addClass('c-icon--minus');
+          $content.css('max-height', awooTagListInitHeight);
+        }
+      });
+    } else {
+      $('.sp-js-btn-see-more').css({ display: 'none' });
+    }
+  });
+}
+
+// 「もっと見る」の表示判定（コンテンツ量 と タグ5行分の高さ）
+function handleCheck5linesMore() {
+
+  $('.sp-js-see-more-content.js-check-5lines-more').each(function (index, element) {
+
+    const $checkLines = $(element).find('.js-check-lines');
+    const $checkLinesItem = $checkLines.children();
+    const checkLinesInitHeight = $checkLines.outerHeight();
+    const ListItemHeight = $checkLinesItem.outerHeight(true); // margin-bottom 含む
+    const checkLinesMinimumHeight = ListItemHeight * 5; // 5行分の高さ
+
+    console.log(checkLinesInitHeight, checkLinesMinimumHeight);
+
+    if (checkLinesInitHeight > checkLinesMinimumHeight) {
+      $(element).css('max-height', checkLinesMinimumHeight);
+      $(element).closest('.sp-js-see-more-parent').find('.sp-js-btn-see-more.js-check-5lines-more').css('display', 'flex');
+
+      $('.sp-js-btn-see-more.js-check-5lines-more').on('click', function () {
+        const $button = $(this);
+        const $content = $button.closest('.sp-js-see-more-parent').find('.sp-js-see-more-content');
+
+        if ($button.hasClass('is-open')) {
+          $button.removeClass('is-open');
+          $button.find('.js-btn-see-more__text').text('もっと見る');
+          $button.find('.c-icon').removeClass('c-icon--minus').addClass('c-icon--plus');
+          $content.css('max-height', checkLinesMinimumHeight);
+        } else {
+          $button.addClass('is-open');
+          $button.find('.js-btn-see-more__text').text('閉じる');
+          $button.find('.c-icon').removeClass('c-icon--plus').addClass('c-icon--minus');
+          $content.css('max-height', checkLinesInitHeight);
+        }
+      });
+    } else {
+      $('.sp-js-btn-see-more').css({ display: 'none' });
+    }
+  });
+}
+
+// console.log('handleCheck5linesMore loaded');
+handleCheck5linesMore();
+
+// PC版product-detailはレスポンシブ風コーディングなのでリサイズした際に処理が走らないよう除外
+$(window).on('load resize', function () {
+  if ($(window).width() <= 660) {
+    if ($('body').is('.view--pc.page--product-detail')) {
+      if ($('.js-check-5lines-more').length) {
+        handleCheck5linesMore();
+      }
+    } else {
+      handleSeeMoreHiddenInit();
+      handleSeeMoreVisibility();
+      handleSeeMoreAwooVisibility();
+    }
+  } else {
+    $('.sp-js-btn-see-more,.sp-js-btn-see-more-show').hide();
+    $('.sp-js-see-more-content').removeClass('has-gradation');
+  }
+});
+
+
+
+// @useage:calendar_list_sp modal
+$('.js-btn-modal').on('click', function () {
+  setTimeout(function () {
+    if ($('.c-modal__box').is(':visible')) {
+      handleSeeMoreHiddenInit();
+      handleSeeMoreVisibility();
+      handleSeeMoreAwooVisibility();
+    }
+  }, 300);
+});
+
+
+
+
+
+// customer regist ラジオボタン法人選択
+$('.page--regist input:radio[name="customer"]').change(function () {
+  const entityId = $(this).attr('id');
+
+  // 個人選択
+  if (entityId.includes('private')) {
+
+    $('.js-entity-hide-content').each(function () {
+      if ($(this).prop('tagName').toLowerCase() === 'tbody') {
+        $(this).css('display', '');
+      } else {
+        $(this).removeClass('is-visible');
+      }
+    });
+  } else {
+    // それ以外
+    $('.js-entity-hide-content').each(function () {
+      if ($(this).prop('tagName').toLowerCase() === 'tbody') {
+        $(this).css('display', 'table-row-group');
+      } else {
+        $(this).addClass('is-visible');
+      }
+    });
+  }
+});
+
+
+// customer regist 新規にお申し込みのかた
+$(function () {
+  $(document).on('click', '.js-club-type-radio', function () {
+    // クリックされた要素以外の .js-toggle-content を閉じる
+    $('.js-toggle-content').not($(this).find('.js-toggle-content')).slideUp();
+    $('.c-icon').not($(this).find('.c-icon')).removeClass('c-icon--minus').addClass('c-icon--plus');
+    // すべての要素から選択状態のクラスを一旦削除
+    $('.js-club-type-radio').removeClass('is-selected');
+
+    $(document).on('click', '.js-slide-toggle-next-element', function (event) {
+      event.stopPropagation();
+    });
+
+    $(this).find('input[type="radio"]').prop('checked', true).trigger('change');
+    $(this).addClass('is-selected');
+    $(this).find('.js-toggle-content').slideDown();
+    $(this).find('.c-icon').removeClass('c-icon--plus').addClass('c-icon--minus');
+  });
+});
+
+
+
+
+// セレクトボックスの可変幅
+$(window).on('load resize', function () {
+  if ($(window).width() > 660) {
+    $('.js-select-style-01').each(function () {
+      adjustWidth(this); // 読み込み時
+      $(this).change(function () {
+        if ($(window).width() > 660) {
+          adjustWidth(this);
+        } else {
+          // removeAttr('style')は 他の処理で動的に追加されたstyle属性を一緒に消してしまう恐れがあるため使用しない
+          $('.js-select-style-01').css('width', '');
+        }
+      });
+    });
+  } else {
+    $('.js-select-style-01').css('width', '');
+  }
+
+  function adjustWidth(selectElement) {
+    const $selectedOption = $(selectElement).find('option:selected');
+    const tempText = $selectedOption.text() || '';
+    //.text() の対象が undefined の可能性に備える
+
+    // フォントサイズを取得
+    const fontSize = parseFloat($(selectElement).css('font-size'));
+
+    // 日本語文字数を数える
+    const japaneseCharacterCount = countJapaneseCharacters(tempText);
+
+    // 半角数字の文字数を数える
+    const halfWidthNumberCount = countHalfWidthNumbers(tempText);
+
+    // 日本語文字数と半角数字の文字数を合計して幅を計算
+    const width = (japaneseCharacterCount * (fontSize * 1.0)) + (halfWidthNumberCount * (fontSize * 0.8)) + (fontSize * 2.25);
+    // 乗算は1文字あたりの幅の調整
+    // 最後のfontsizeは矢印アイコン分
+
+    // 幅を設定
+    $(selectElement).css('width', width + 'px');
+  }
+
+  // 日本語の文字数を数える関数
+  function countJapaneseCharacters(str) {
+    var matches = str.match(/[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAF\uFF00-\uFFEF]/g);
+    return matches ? matches.length : 0;
+  }
+
+  // 半角数字の文字数を数える関数
+  function countHalfWidthNumbers(str) {
+    var matches = str.match(/[0-9]/g);
+    return matches ? matches.length : 0;
+  }
+});
+
+
+
+
+
+//【汎用】js-radio-box-toggle
+// use case:buy confirm payment
+$(document).on('click', '.js-radio-box-toggle', function () {
+  const $this = $(this);
+  const toggleContent = $this.children('.js-toggle-content');
+
+  // 他を閉じる
+  $('.js-radio-box-toggle-parents .js-toggle-content')
+    .not(toggleContent)
+    .slideUp();
+
+  $('.js-radio-box-toggle')
+    .not(this)
+    .removeClass('is-selected')
+    .find('input[type="radio"]').prop('checked', false);
+
+  // 開く
+  toggleContent
+    .slideDown();
+
+  // 複数階層に radio があるため、先頭の radio を選択
+  $this.find('input[type="radio"]').first().prop('checked', true);
+
+  $this.addClass('is-selected');
+});
+
+
+
+// 【汎用】js-radio-box
+// use case: buy confirm payment
+$('.js-radio-box .p-list-radio-style-01__item__inner div').on('click', function () {
+  // クリックされた要素に対応するアコーディオンを取得
+  const $currentBox = $(this).closest('.js-radio-box');
+
+  // すべてのjs-radio-boxからis-selectedクラスを削除し、ラジオボタンのチェックを外す
+  $('.js-radio-box').removeClass('is-selected');
+  $('.js-radio-box input[type="radio"]').prop('checked', false);
+
+  // クリックされたラジオボックスにis-selectedクラスを追加し、ラジオボタンをチェックする
+  $currentBox.addClass('is-selected');
+  const $input = $currentBox.find('input[type="radio"]');
+  $input.prop('checked', true);
+});
+
+
+//　【汎用】js-checkbox
+$('.js-checkbox').on('click', function () {
+  const checkbox = $(this).find('input[type="checkbox"]');
+  // チェックボックスの状態をトグル
+  checkbox.prop('checked', !checkbox.prop('checked'));
+});
+
+
+
+
+// product_list SP絞り込みボタン
+$(function () {
+  if ($('.js-btn-product-list-sp-filter').length > 0) {
+    // console.log('ある');
+    const $btnSpFilter = $('.js-btn-product-list-sp-filter'),
+      $window = $(window);
+
+    $window.scroll(function () {
+      if ($window.width() < 660) {
+        const $searchResultArea = $('#search_result_area');
+
+        const searchResultAreaTop = $searchResultArea.offset().top;
+        const searchResultAreaHeight = $searchResultArea.outerHeight();
+
+        let scroll = $(window).scrollTop();
+        const windowHeight = $(window).height();
+
+        const fadingPoint = searchResultAreaTop + searchResultAreaHeight - windowHeight;
+        // console.log(searchResultAreaHeight);
+        // console.log(scroll);
+
+        if (scroll > fadingPoint) {
+          $btnSpFilter.fadeOut();
+        } else {
+          $btnSpFilter.fadeIn();
+        }
+      }
+    });
+  }
+});
+
+
+
+
+
+
+
+
+// SP版　右からスライド
+$(function () {
+  $('#js-btn-ranking-drawer-menu').on({
+    'click': function (e) {
+      $('body').addClass('fixed');
+      $('.p-ranking__nav').removeClass('is-hidden');
+      e.preventDefault();
+      return false
+    }
+  });
+  $('#js-btn-ranking-drawer-menu-close').on({
+    'click': function (e) {
+      $('body').removeClass('fixed');
+      $('.p-ranking__nav').addClass('is-hidden');
+    }
+  });
+});
+
+
+// product_detail お気に入りボタン
+$(function () {
+  $('.js-btn-wishlist').on('click', function () {
+    // ハートアイコンの変化
+    const isAdded = $(this).hasClass('is-added');
+    $(this).toggleClass('is-added');
+
+    // バルーン表示
+    const $balloon = $(this).next('.js-balloon-wishlist');
+    if ($balloon.length) { // バルーンが存在する場合
+      $balloon.stop(true, true).show().delay(5000).fadeOut();
+
+      // テキスト置換
+      const replaceText = $balloon.find('.js-replace-text').html();
+      const newText = replaceText.replace(isAdded ? 'に追加しました' : 'から削除しました', isAdded ? 'から削除しました' : 'に追加しました');
+      $balloon.find('.js-replace-text').html(newText);
+    }
+  });
+});
+
+
+
+
+
+
+
+
+// 3219 2022.12 premium upgrade
+$(function () {
+
+  const $inputUpg = $('input:radio[name="upgrade_type"]');
+  const $inputUpg_checked = $('input:radio[name="upgrade_type"]:checked');
+  $inputUpg_checked.next().find('.btn_upgrade').addClass('modalbtn');
+  let $btn_upgrade = $inputUpg_checked.next().find('.btn_upgrade');
+
+  $btn_upgrade.on('click', modalOpenChecked);
+
+
+  // ラジオボタン選択と同時に詳細情報を開く
+  $inputUpg.change(function () {
+
+    $("input[type='radio'][name='" + $(this).attr("name") + "']").each(function () {
+
+      let $btn_upgrade = $(this).next().find('.btn_upgrade');
+      const btn_upgrade_text = $btn_upgrade.text();
+      const textChecked = btn_upgrade_text.replace('選択する', 'お申込み');
+      const textDefault = btn_upgrade_text.replace('お申込み', '選択する');
+
+      if ($(this).is(':checked')) {
+        $btn_upgrade.text(textChecked);
+        $(this).next().addClass('selected');
+        $(this).next().find('.c-icon').removeClass('c-icon--plus');
+        $(this).next().find('.c-icon').toggleClass('c-icon--minus');
+        $(this).next().find('.btn_upgrade').addClass('modalbtn');
+        $(this).next().find('.toggle_inlabel').addClass('open');
+        $(this).next().find('.js-toggle-content').slideDown();
+
+        $btn_upgrade.on('click', modalOpen);
+
+      } else {
+        $inputUpg.removeAttr('checked');
+        $(this).next().removeClass('selected');
+        $(this).next().find('.btn_upgrade').removeClass('modalbtn');
+        $btn_upgrade.text(textDefault);
+      }
+
+      function modalOpen() {
+        if ($btn_upgrade.hasClass('modalbtn')) {
+          var _this = $(this),
+            _id = _this.attr('id'),
+            _target = $('.modal_overlay.' + _id);
+          _target.fadeIn(500);
+        }
+      }
+    });
+
+  });
+
+  function modalOpenChecked() {
+    if ($btn_upgrade.hasClass('modalbtn')) {
+      var _this = $(this),
+        _id = _this.attr('id'),
+        _target = $('.modal_overlay.' + _id);
+      _target.fadeIn(500);
+    }
+  }
+
+
+
+  if ($inputUpg.length > 0) {
+
+    // 「詳細情報を見る」のアコーディオンを開く際に、ラジオボタンにチェックが入らないようにラジオボタンを無効にする
+    $(document).off('click', '.toggle_inlabel');
+    $(document).on('click', function (e) {
+      if (!$(e.target).closest('.toggle_inlabel').length) {
+        $('input').prop('disabled', false);
+      } else {
+        $('input').prop('disabled', true);
+      }
+    });
+  }
+
+  $('.modal_box').on('click', function (event) {
+    event.stopPropagation();
+  });
+
+  $('.js-modal-close').on('click', function (event) {
+    event.preventDefault();
+    $('.modal_overlay').fadeOut(500);
+  });
+
+});
+
+
+// 通常注文用クレジットカード情報 更新
+$(function () {
+  if ($('.page--subscription-card').length > 0) {
+    $('input:radio[name="save_info"]').change(function () {
+      $('.js-hidden-content,.c-btn__container').removeClass('is-visible');
+      $("input[type='radio'][name='" + $(this).attr("name") + "']").each(function () {
+
+        if ($(this).is(':checked')) {
+          $(this).parent().next().slideDown();
+          let inputID = $(this).attr("id");
+          $('.c-btn__container.' + inputID).addClass('is-visible');
+        } else {
+          $(this).parent().next().slideUp();
+        }
+      });
+    });
+  }
+});
+
+
+// SP　windowからはみ出したタブを見える位置に移動
+$(function () {
+
+  if ($('.p-cart-site-buttons__container').length > 0) {
+    let windowWidth, windowXCenter, vw, permRange, tabMenuPaddingLeft;
+
+    windowWidth = $(window).width();
+    windowXCenter = windowWidth * 0.5;
+    vw = windowWidth * 0.01;
+    permRange = vw * 50;
+    tabMenuPaddingLeft = vw * 4;
+
+    $(".js-tab-button").on("click", function () {
+      let tabButtonWidth = $(this).width();
+      let buttonCenterX = $(this).offset().left - $(window).scrollLeft() + (tabButtonWidth * 0.5);
+      let xDifference = (windowXCenter - buttonCenterX) * -1;
+      let currentScrollLeft = $(".js-tab-menu").scrollLeft();
+
+      let targetScrollLeft = currentScrollLeft + xDifference + tabMenuPaddingLeft;
+
+      $(".js-tab-button").removeClass("is-scrolled-x");
+      $(this).addClass("is-scrolled-x");
+      $(this).addClass('is-visible');
+
+      if (buttonCenterX < permRange || buttonCenterX > windowWidth - permRange) {
+        $(".js-tab-menu").animate({
+          scrollLeft: targetScrollLeft
+
+        }, 300, 'swing');
+
+      }
+
+      moveBackgroundToButton(this);
+      setTimeout(() => {
+        $(this).siblings().removeClass('is-visible');
+      }, 150);
+    });
+
+    // 動くボタン背景の処理
+    function moveBackgroundToButton(targetButton) {
+      let clickedButtonOffsetLeft = $(targetButton).offset().left;
+      let bgElementOffsetLeft = $('.js-button-move-bg').offset().left;
+      let bgElementCurrentLeft = $('.js-button-move-bg').position().left;
+      let newBgElementLeft = bgElementCurrentLeft + (clickedButtonOffsetLeft - bgElementOffsetLeft);
+
+      $(".js-button-move-bg").animate({
+        left: newBgElementLeft
+      }, 300, 'swing');
+
+    }
+  }
+});
+
+
+
+// akisof calendar
+// $(function () {
+
+//   if ($("#app").length > 0 && $(window).width() > 660) {
+
+//     $('i.icon').on('click', function () {
+//       $('.l-main').addClass('z-auto');
+//     });
+//     $('.calOverlay,i.close').on('click', function () {
+//       $('.l-main').removeClass('z-auto');
+//     });
+//     $('.calWrap').on('click', function (event) {
+//       event.stopPropagation();
+//     });
+//   }
+// });
+
+
+// 閉じる
+$(function () {
+  $('#commitment_back').on({
+    'click': function (e) {
+      // console.log('close')
+      $('body').removeClass('category_open');
+      $('#commitment_form').addClass('close');
+    }
+  });
+});
+
+
+// btn_apply_sp
+$(function () {
+  var scrollStopEvent = new $.Event("scrollstop");
+  var delay = 100;
+  var timer;
+
+  function scrollStopEventTrigger() {
+    if (timer) {
+      clearTimeout(timer);
+    }
+    timer = setTimeout(function () { $(window).trigger(scrollStopEvent) }, delay);
+  }
+  $(window).on("scroll", scrollStopEventTrigger);
+  $("body").on("touchmove", scrollStopEventTrigger);
+
+  var btn_apply = $('#btn_apply');
+  var first = $(window).scrollTop();
+  // var isFlgExcuteAjax = true;
+  // $(document).ajaxStop(function () {
+  //   isFlgExcuteAjax = false;
+  // });
+  $(window).scroll(function () {
+    var second = $(window).scrollTop();
+    if (first > second) {
+      // page down
+      if (!btn_apply.hasClass('active')) {//&& !isFlgExcuteAjax)
+        btn_apply.addClass('active');
+      }
+    }
+    else if (first < second) {
+      // page up
+      if (!btn_apply.hasClass('active')) {//&& !isFlgExcuteAjax)
+        btn_apply.addClass('active');
+      }
+    }
+
+    $(window).bind("scrollstop", function () {
+      setTimeout(function () {
+        btn_apply.removeClass('active');
+      }, 0); // 2969 2021.12
+    });
+
+    // reset
+    first = second;
+  });
+});
+
+
+/*---------------------------------------------
+  /buy/confirm　GPS お届け先情報（受取先店舗情報）
+---------------------------------------------*/
+
+// タブ切り替えによる placeholder のテキスト変更
+$(function () {
+  $('input:radio[name="tab_name"]').change(function () {
+    const $phWord = $("label[for='" + $("input:radio[name='tab_name']:checked").attr("id") + "']").text(),
+      $phText = $phWord + 'で探す';
+    $('#keyword_local').attr('placeholder', $phText);
+  });
+});
+
+
+
+/*---------------------------------------------
+  /cart/　　商品オプションの選択 アンケート
+---------------------------------------------*/
+$(function () {
+  if ($('.js-permission-form').length > 0) {
+    const $formContent = $('.js-permission-form').find('input, select, textarea, button');
+    // 初期状態で対象フォーム部品を無効
+    $formContent.prop('disabled', true).closest('.js-permission-form').addClass('is-disabled');
+
+    $('.js-btn-permission-form').on('click', function () {
+      $(this).find('input[type="checkbox"]').prop('checked', true).off('click').on('click', function (e) {
+        e.preventDefault(); // 再チェック不可
+      });
+      // const $checkbox = $(this).find('input[type="checkbox"]');
+      // if (!$checkbox.prop('checked')) {
+      //   $checkbox.prop('checked', true).one('click', function (e) {
+      //     e.preventDefault(); // 再チェック不可
+      //   });
+      // }
+
+      $(this).addClass('is-selected'); // 背景活性色
+      $(this).closest('.js-permission-form-parent').find('.js-permission-form').removeClass('is-disabled').addClass('is-active').find('input, select, textarea, button').prop('disabled', false);
+    });
+  }
+
+});
+
+
+
+// cart アンケート合計金額エリアの高さに関する処理
+// ※modal内のscrollは「modal追加処理」内に記述
+if (!$('.js-scroll-box').length > 0) {
+  let initialFooterHeight; // 初期の高さを保存する変数
+
+  function adjustFooterHeight() {
+    const $qFooter = $(".js-modal-q-sum-sticky");
+    const $qFooterChangeEl = $(".js-modal-q-sum-sticky .js-hide-content-height");
+
+    if ($qFooter.length) {
+      // const qFooterHeight = $qFooter.outerHeight();
+      const qFooterChangeElHeight = $qFooterChangeEl.outerHeight();
+      // console.log(qFooterHeight);
+      // console.log(qFooterChangeElHeight);
+
+      initialFooterHeight = qFooterChangeElHeight - 2; // 初期の高さを計算して保存
+      $(".js-modal-q-sum-sticky .js-hide-content-height").css("--height", `${initialFooterHeight}px`);
+    }
+  }
+
+  adjustFooterHeight();
+
+} // end if
+
+/*---------------------------------------------
+  SP modal height iphone対策
+---------------------------------------------*/
+// modalの追加処理の中で動作させる
+function setModalHeaderHeight() {
+  $('.c-modal__box.has-head').each(function () {
+    const modalHeadHeight = $(this).find('.p-modal__head').outerHeight();
+    $(this).find('.c-modal__content__inner').css('--modal-header', `${modalHeadHeight}px`);
+  });
+}
+
+
+
+/*---------------------------------------------
+  ステップバー window幅をはみ出すときの処理
+---------------------------------------------*/
+$(window).on("load", function () {
+  const $parent = $(".js-scroll-end");
+  if ($parent.length) {
+    // 子要素の右端が表示されるようにスクロール
+    $parent.scrollLeft($parent[0].scrollWidth - $parent[0].clientWidth);
+  }
+});
+
+
+// 119 会員メニュー お問い合わせ [詳細を開く]ボタン開閉
+$(function () {
+  $('.js-btn-toggle-inquiry-details').on('click', function (e) {
+    // console.log('js-btn-toggle-inquiry-details');
+    e.preventDefault();
+
+    const $button = $(this);
+    const $textSpan = $button.find('.c-btn-text');
+
+    // Toggle text
+    const newText = $textSpan.text() === '詳細を閉じる' ? '詳細を開く' : '詳細を閉じる';
+    $textSpan.text(newText);
+
+    // Toggle class
+    $button.toggleClass('has-icon-chevron-top has-icon-chevron-bottom');
+  });
+});
+
+
+
+
+
+/*-----------------------------------------
+  横スクロール時の左右送りボタン
+-----------------------------------------*/
+$(function () {
+  if ($(".js-scroll-container").length > 0) {
+
+    // スクロールバー出し入れによるガタツキ防止のため高さを固定
+    function fixScrollContainerHeight() {
+      $('.js-scroll-container').each(function () {
+        const $container = $(this);
+
+        // スクロールバーなしなら高さは測らない
+        if ($container.hasClass('is-scrbar-none')) {
+          return;
+        }
+
+        $container.css('height', 'auto');
+        requestAnimationFrame(() => {
+          const height = $container.outerHeight();
+          $container.css('height', height + 16);
+        });
+      });
+    }
+
+    fixScrollContainerHeight();
+    $(window).on('resize', function () {
+      fixScrollContainerHeight();
+    });
+
+
+    $(".js-scroll-container").each(function () {
+
+      const $wrapper = $(this);
+      const $scrollArea = $wrapper.find(".js-scroll-x");
+      const $scrollContent = $scrollArea.find(".js-scroll-content");
+      const $arrowRight = $wrapper.find(".js-arrow-right");
+      const $arrowLeft = $wrapper.find(".js-arrow-left");
+
+      // ▼ スクロール量：表示領域の30%
+      function getStep() {
+        return Math.floor($scrollArea.outerWidth() * 0.3);
+      }
+
+      // ▼ 横スクロールが必要か
+      function isScrollable() {
+        return $scrollContent.outerWidth() > $scrollArea.outerWidth();
+      }
+
+      // ▼ 矢印の表示更新
+      function updateArrows() {
+        if (!isScrollable()) {
+          $arrowLeft.hide();
+          $arrowRight.hide();
+          return;
+        }
+
+        const scrollLeft = $scrollArea[0].scrollLeft;
+        const scrollMax =
+          $scrollContent.outerWidth() - $scrollArea.outerWidth();
+
+        const threshold = 2; // 誤差吸収用
+
+        // 左端
+        if (scrollLeft <= threshold) {
+          $arrowLeft.hide();
+          $arrowRight.show();
+          return;
+        }
+
+        // 右端
+        if (scrollLeft >= scrollMax - threshold) {
+          $arrowLeft.show();
+          $arrowRight.hide();
+          return;
+        }
+
+        // 途中
+        $arrowLeft.show();
+        $arrowRight.show();
+      }
+
+      // ---- スクロール時 ----
+      $scrollArea.on("scroll", updateArrows);
+
+      // ---- 右へ（30%） ----
+      $arrowRight.on("click", function () {
+        const scrollMax =
+          $scrollContent.outerWidth() - $scrollArea.outerWidth();
+
+        const next = Math.min(
+          $scrollArea.scrollLeft() + getStep(),
+          scrollMax
+        );
+
+        $scrollArea.animate(
+          { scrollLeft: next },
+          300,
+          "swing",
+          updateArrows
+        );
+      });
+
+      // ---- 左へ（30%） ----
+      $arrowLeft.on("click", function () {
+        const next = Math.max(
+          $scrollArea.scrollLeft() - getStep(),
+          0
+        );
+
+        $scrollArea.animate(
+          { scrollLeft: next },
+          300,
+          "swing",
+          updateArrows
+        );
+      });
+
+      // ---- 初期化 & リサイズ ----
+      updateArrows();
+      $(window).on("resize", updateArrows);
+
+    });
+  }
+});
+
+/*-----------------------------------------
+  ホバーしたら子要素にクラスを追加
+-----------------------------------------*/
+$(function () {
+  const TOGGLE_CLASSES = [
+    'is-scrbar-none',
+    'js-scroll-x',
+  ];
+
+  if ($('.js-hover-removeclass').length > 0) {
+    $('.js-hover-removeclass')
+      .on('mouseenter', function () {
+        $(this)
+          .filter('.js-hover-removeclass-target')
+          .add($(this).find('.js-hover-removeclass-target'))
+          .removeClass(TOGGLE_CLASSES.join(' '));
+      })
+      .on('mouseleave', function () {
+        $(this)
+          .filter('.js-hover-removeclass-target')
+          .add($(this).find('.js-hover-removeclass-target'))
+          .addClass(TOGGLE_CLASSES.join(' '));
+      });
+  }
+});
+
+
+/*-----------------------------------------------
+ cart & buy_confirm アラートアンカーリンクの表示条件
+-----------------------------------------------*/
+$(function () {
+  $('.js-anchor-alert-parent').each(function () {
+    const $parent = $(this);
+    const $trigger = $parent.find('.js-anchor-alert-trigger');
+    const $links = $parent.find('.js-anchor-alert-link');
+    const $header = $('.l-header');
+
+    if (!$trigger.length || !$links.length) return;
+
+    function checkAnchorAlert() {
+      const headerHeight = $header.length ? $header.outerHeight(true) : 0;
+      const viewportHeight = window.innerHeight;
+
+      const rect = $trigger[0].getBoundingClientRect();
+
+      const isHidden =
+        rect.top <= headerHeight ||
+        rect.top >= viewportHeight;
+
+      $links.toggleClass('is-visible', isHidden);
+    }
+
+    checkAnchorAlert(); // 初期表示
+    $(window).on('scroll resize', checkAnchorAlert);
+  });
+});
+
+
+
+
+
+
+/*-----------------------------------------
+  smooth scroll 
+-----------------------------------------*/
+// 位置計算が完了してからスクロールさせるため、
+// スクロール処理は位置計算の後に実行する
+//
+// CSSの scroll-behavior: smooth;（ブラウザ標準）は
+// すべてのスクロール操作に影響してしまうため使用しない
+//
+// SP版の人名検索パネルでは、window.scrollTo() を使って
+// 即座にトップへ移動させたいが、
+// scroll-behavior が有効だと意図せずスムーズスクロールが発生してしまうため
+$(function () {
+  let isScrolling = false;
+  let scrollTimer;
+
+  $('a[href^="#"]')
+    .not('.js-tab-menu a')
+    .on('click', function (e) {
+      const targetId = $(this).attr('href');
+      const $target =
+        targetId === '#' || targetId === '' ? $('html') : $(targetId);
+
+      console.log('アンカーリンク');
+      e.preventDefault();
+
+      // 対象がなければ通常動作
+      if (!$target.length) return;
+
+
+      // 連打防止
+      if (isScrolling) return;
+      isScrolling = true;
+      clearTimeout(scrollTimer);
+
+      setElementVariables();
+
+      let $scrollArea = $('html, body');
+      let scrollTopValue = 0;
+
+      // ▼ モーダル内か？
+      const $modalContent = $(this)
+        .closest('.c-modal__box')
+        .find('.c-modal__content');
+
+      if ($modalContent.length) {
+        // ---- モーダル内アンカー ----
+        const contentTop = $modalContent.offset().top;
+        const targetTop = $target.offset().top;
+
+        const $modalHeader = $(this)
+          .closest('.c-modal__box')
+          .find('.p-modal--buy-confirm___head');
+
+        const modalHeaderHeight = $modalHeader.length
+          ? parseFloat($modalHeader.outerHeight())
+          : 0;
+
+        // console.log(modalHeaderHeight);
+
+        scrollTopValue =
+          targetTop - contentTop - modalHeaderHeight;
+
+        $scrollArea = $modalContent;
+      } else {
+        // ---- 通常ページアンカー ----
+        scrollTopValue = $target.offset().top - headerHeight;
+      }
+
+      $scrollArea
+        .stop(true)
+        .animate(
+          { scrollTop: scrollTopValue - 10 }, // アンカーポイントより10px上に余白を設ける
+          500,
+          () => {
+            scrollTimer = setTimeout(() => {
+              isScrolling = false;
+            }, 80);
+          }
+        );
+    });
+});
+
+
+/*-----------------------------------------
+  hash anchor
+-----------------------------------------*/
+// ページ遷移時に一瞬だけ本来のアンカー位置が表示され、
+// その後にJavaScriptで再配置されることでガタンとなっていまうため
+// ブラウザ挙動によるアンカーリンクを採用
+
+// ブラウザの自動スクロール復元を無効にする
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+$(window).on('load resize', function () {
+  setElementVariables();
+  // 1. ヘッダーの高さをCSS変数に代入
+  console.log(headerHeight);
+  $('html').css('--header-height', headerHeight + 'px');
+});
+
+// js-scroll-adjustクラスの変数と連動
+$(window).on('load', function () {
+  const hash = location.hash;
+  if (!hash) return;
+
+  const $target = $(hash);
+  if (!$target.length) return;
+
+  // 2. ページ読み込み完了後に、改めて「正しい位置」へスクロールさせる
+  $target[0].scrollIntoView({
+    behavior: 'instant'
+  });
+});

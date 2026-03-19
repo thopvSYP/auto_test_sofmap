@@ -1,0 +1,2593 @@
+Ôªø'use strict';
+
+/* =========================================
+  Swiper settings
+========================================= */
+
+// top page
+if (document.querySelectorAll('.swiper.p-swiper-top-kv-banner').length > 0) {
+  const swiperCheckedProduct = new Swiper('.swiper.p-swiper-top-kv-banner', {
+    slidesPerView: 'auto',
+    loopAdditionalSlides: 1,
+    centeredSlides: true,   // „Çπ„É©„Ç§„Éâ„Çí‰∏≠Â§Æ„Å´ÈÖçÁΩÆ
+    // preloadImages: false,
+    // lazy: {
+    //   loadPrevNext: true,
+    // },
+    // initialSlide: 0,        // ÊúÄÂàù„ÅÆ„Çπ„É©„Ç§„ÉâÔºà1ÊûöÁõÆÔºâ„Çí‰∏≠Â§Æ„Å´„Åô„Çã
+    loop: true,            // ÂøÖË¶Å„Å´Âøú„Åò„Å¶„É´„Éº„Éó„ÇíÊúâÂäπ„Å´„Åô„Çã
+    autoplay: {
+      delay: 4000,
+    },
+    speed: 1000,
+    // spaceBetween: 12,
+    // resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '.swiper.p-swiper-top-kv-banner .swiper-button-next',
+      prevEl: '.swiper.p-swiper-top-kv-banner .swiper-button-prev',
+    },
+    pagination: {
+      el: '.swiper.p-swiper-top-kv-banner .swiper-pagination',
+      clickable: true, // „Éâ„ÉÉ„Éà„Çí„ÇØ„É™„ÉÉ„ÇØÂèØËÉΩ„Å´„Åô„Çã
+    },
+    breakpoints: {
+      660: {
+        spaceBetween: 12,
+      },
+      0: {
+        spaceBetween: 5,
+      },
+    },
+  });
+}
+
+// p-swiper-top-kv-banner-sp
+if (document.querySelectorAll('.swiper.p-swiper-top-kv-banner-sp').length > 0) {
+  const swiperProductDiff = new Swiper('.swiper.p-swiper-top-kv-banner-sp.swiper', {
+    slidesPerGroup: 1,
+    // slidesPerView: 1,
+    spaceBetween: 0,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '.swiper.p-swiper-top-kv-banner-sp .swiper-button-next',
+      prevEl: '.swiper.p-swiper-top-kv-banner-sp .swiper-button-prev',
+    },
+    loop: true,
+    watchOverflow: true,
+    autoplay: {
+      delay: 4000,
+    },
+    speed: 1000,
+  })
+}
+
+// p-swiper-top-ranking-sp
+if (document.querySelectorAll('.p-swiper-top-ranking-sp').length > 0) {
+  const swiperProductDiff = new Swiper('.p-swiper-top-ranking-sp.swiper', {
+    slidesPerGroup: 1,
+    // slidesPerView: 1.5,
+    spaceBetween: 0,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    // navigation: {
+    //   nextEl: '.p-swiper-top-ranking-sp .swiper-button-next',
+    //   prevEl: '.p-swiper-top-ranking-sp .swiper-button-prev',
+    // },
+    pagination: {
+      el: '.p-swiper-top-ranking-sp .swiper-pagination',
+    },
+    loop: true,
+    watchOverflow: true,
+  })
+}
+
+
+// col1half common
+if (document.querySelectorAll('.js-swiper-settings-col1half').length > 0) {
+
+  // Swiper„ÅÆÂü∫Êú¨Ë®≠ÂÆö
+  const swiperSettingsCol1Half = {
+    centeredSlides: true,   // „Çπ„É©„Ç§„Éâ„Çí‰∏≠Â§Æ„Å´ÈÖçÁΩÆ
+    initialSlide: 0,      // ÊúÄÂàù„ÅÆ„Çπ„É©„Ç§„ÉâÔºà1ÊûöÁõÆÔºâ„Çí‰∏≠Â§Æ„Å´„Åô„Çã
+    slidesPerGroup: 1,
+    slidesPerView: 1.5,
+    preloadImages: false,
+    lazy: {
+      loadPrevNext: true,
+    },
+    spaceBetween: 10,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    loop: true,
+    watchOverflow: true,
+    navigation: {
+      nextEl: '.js-swiper-settings-col1half .swiper-button-next',
+      prevEl: '.js-swiper-settings-col1half .swiper-button-prev',
+    },
+    pagination: {
+      el: '.js-swiper-settings-col1half .swiper-pagination',
+    },
+    autoplay: {
+      delay: 4000,
+    },
+    speed: 1000,
+  };
+
+  document.querySelectorAll('.js-swiper-settings-col1half').forEach((swiperEl, index) => {
+    // „Çπ„É©„Ç§„Éâ„ÅÆÁ∑èÊï∞„ÇíÂèñÂæó
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+
+    // Ëá™ÂãïÂÜçÁîü„Ç™„Éó„Ç∑„Éß„É≥ÔºàÂêÑË¶ÅÁ¥†„Åî„Å®„Å´Âà§ÂÆöÔºâ
+    const swiperOptionsAutoplay = swiperEl.classList.contains('is-autoplay') ? {
+      autoplay: {
+        delay: 4000,
+      },
+      speed: 500,
+    } : {};
+
+    // Swiper„ÅÆË®≠ÂÆö
+    const swiperInstance = new Swiper(swiperEl, {
+      ...swiperSettingsCol1Half,
+      ...swiperOptionsAutoplay, // autoplayË®≠ÂÆö„ÇíËøΩÂä†
+      loop: slideCount > swiperSettingsCol1Half.slidesPerView, // „Çπ„É©„Ç§„ÉâÊï∞„ÅåÂ§ö„ÅÑÂ†¥Âêà„ÅÆ„Åø„É´„Éº„Éó
+      navigation: {
+        nextEl: swiperEl.querySelector('.swiper-button-next'), // ÂêÑ„Çπ„É©„Ç§„ÉÄ„Éº„Å´ÂØæ„Åó„Å¶Ê≠£„Åó„ÅÑ„Éú„Çø„É≥„Çí‰ΩøÁî®
+        prevEl: swiperEl.querySelector('.swiper-button-prev'),
+      },
+      pagination: { // 1„Éö„Éº„Ç∏„Å´Ë§áÊï∞ÂÖ±ÈÄö„Çπ„ÉØ„Ç§„Éë„Éº„Åå„ÅÇ„ÇãÂ†¥Âêà„ÄÅ„Éö„Éº„Ç∏ÈÄÅ„Çä„Çí„Å§„Åë„ÇãÂ†¥Âêà„ÅØswiper„ÇíË≠òÂà•„Åô„Çã„Åü„ÇÅ„ÅÆID„ÅåÂøÖË¶Å
+        el: `#${swiperEl.id} .swiper-pagination`, // ÂêÑ„Çπ„É©„Ç§„ÉÄ„Éº„ÅÆpagination„ÇíÊåáÂÆö
+        clickable: true, // „Éâ„ÉÉ„Éà„Çí„ÇØ„É™„ÉÉ„ÇØÂèØËÉΩ„Å´„Åô„Çã
+      }
+    });
+  });
+}
+
+
+// „Çπ„É©„Ç§„ÉâÂπÖ„ÇíÊï¥Êï∞„Å´Ë®≠ÂÆö„Åô„ÇãÈñ¢Êï∞
+// ÁΩ´Á∑ö„Éá„Ç∂„Ç§„É≥„ÅÆÂ†¥Âêà„ÄÅ„É™„Çµ„Ç§„Ç∫ÊôÇ„ÄÅÊ®™ÂπÖ„Å´Á´ØÊï∞„Åå„ÅÇ„Çã„Å®„Çπ„É©„Ç§„ÉâÂπÖ„ÅÆ„Éú„Éº„ÉÄ„Éº„ÅåË°®Á§∫„Åï„Çå„Å™„ÅÑ„Åì„Å®„Åå„ÅÇ„Çã
+function setSlideWidthsToInteger() {
+  const slides = document.querySelectorAll('.swiper-slide');
+  slides.forEach(slide => {
+    const width = Math.floor(slide.offsetWidth);
+    slide.style.width = `${width}px`;
+  });
+}
+
+// ranking_list
+if (document.querySelectorAll('.js-swiper-settings-ranking-top').length > 0) {
+  const swiperSettingsRankingTop = {
+    slidesPerGroup: 5, //5Êûö„Åö„Å§„Çπ„É©„Ç§„Éâ
+    slidesPerView: 5,
+    // spaceBetween: 10,
+    spaceBetween: 7,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    loop: true,
+    pagination: {
+      el: ".swiper-pagination",
+      type: "fraction",
+    },
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      1701: {
+        slidesPerGroup: 5,
+        slidesPerView: 5,
+      },
+      1501: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      1216: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+      },
+      1001: {
+        slidesPerGroup: 2,
+        slidesPerView: 2,
+      },
+      821: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+        spaceBetween: 10,
+        // freeMode: true,
+        // pagination: false,
+        scrollbar: {
+          el: '.swiper-scrollbar',
+          hide: false,
+        },
+      },
+      769: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+        spaceBetween: 10,
+      },
+      661: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+        spaceBetween: 10,
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2, // „É¨„Ç§„Ç¢„Ç¶„ÉàÁöÑ„Å´„Åì„Çå„ÅØ2ÂÄã‰∏¶„Å≥
+        spaceBetween: 10,
+      },
+    }
+  };
+
+  document.querySelectorAll('.js-swiper-settings-ranking-top').forEach((swiperEl, index) => {
+    // „Çπ„É©„Ç§„Éâ„ÅÆÁ∑èÊï∞„ÇíÂèñÂæó
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+    // Swiper„ÅÆË®≠ÂÆö
+    const swiperInstance = new Swiper(swiperEl, {
+      ...swiperSettingsRankingTop,
+      navigation: {
+        nextEl: `#${swiperEl.id} .swiper-button-next`,
+        prevEl: `#${swiperEl.id} .swiper-button-prev`,
+      },
+      pagination: {
+        el: `#${swiperEl.id} .swiper-pagination`,
+        type: 'fraction',
+      },
+      loop: slideCount > swiperSettingsRankingTop.slidesPerView, // „Çπ„É©„Ç§„Éâ„ÅÆÊï∞„Ååloop„ÅÆÂøÖË¶ÅÊï∞„Çà„ÇäÂ§ö„ÅÑÂ†¥Âêà„Å´true
+    });
+  });
+}
+
+
+// product_list checked
+if (document.querySelectorAll('.swiper.p-swiper-checked-product').length > 0) {
+  const swiperCheckedProduct = new Swiper('.swiper.p-swiper-checked-product', {
+    slidesPerView: 3.7,
+    spaceBetween: 25,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '.swiper.p-swiper-checked-product .swiper-button-next',
+      prevEl: '.swiper.p-swiper-checked-product .swiper-button-prev',
+    },
+    loop: false,
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      1501: { slidesPerView: 3.5 },
+      1216: { slidesPerView: 2.5 },
+      1: { slidesPerView: 2.3 },
+    }
+  });
+
+}
+
+// product diff
+if (document.querySelectorAll('.swiper.p-swiper-product-diff__tbody').length > 0) {
+  // Swiper„ÅÆÂàùÊúüÂåñ
+
+  const swiperProductDiffOptions = {
+    slidesPerView: 5.5,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    freeMode: {
+      enabled: false,
+      momentumRatio: 0.3,
+      momentumVelocityRatio: 0.35,
+    },
+    navigation: {
+      nextEl: '.swiper.p-swiper-product-diff__tbody .swiper-button-next',
+      prevEl: '.swiper.p-swiper-product-diff__tbody .swiper-button-prev',
+    },
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      1501: { slidesPerView: 5.5 },
+      1216: { slidesPerView: 4.5 },
+      1001: { slidesPerView: 3.5 },
+      661: { slidesPerView: 2.5 },
+      1: { slidesPerView: 2.3 },
+    }
+  }
+
+
+
+  let swiperProductDiff = new Swiper('.swiper.p-swiper-product-diff__tbody', swiperProductDiffOptions);
+
+  // Swiper„ÅÆ„Çπ„É©„Ç§„Éâ„ÅåÂ§âÊõ¥„Åï„Çå„Åü„Å®„Åç„ÅÆÂá¶ÁêÜ
+  swiperProductDiff.on('slideChange', function () {
+    const $nextButton = document.querySelector('.swiper.p-swiper-product-diff__tbody .swiper-button-next');
+    const $swiperProductDiffElement = document.querySelector('.swiper.p-swiper-product-diff__tbody');
+    // swiperÂè≥Á´Ø„ÅÆ„Ç∞„É©„Éá„Éº„Ç∑„Éß„É≥ÊúâÁÑ°
+    if ($nextButton.classList.contains('swiper-button-disabled')) {
+      $swiperProductDiffElement.classList.add('no-gradient');
+    } else {
+      $swiperProductDiffElement.classList.remove('no-gradient');
+    }
+  });
+
+  // È´ò„Åï„ÇíÊèÉ„Åà„ÇãÈñ¢Êï∞
+  function setEqualHeight() {
+    // „Éö„Éº„Ç∏„ÅÆ load „Ç§„Éô„É≥„Éà„Å® resize „Ç§„Éô„É≥„Éà„Å´Èñ¢Êï∞„Çí„Éê„Ç§„É≥„Éâ
+    window.addEventListener('load', handleHeightAlignment);
+    window.addEventListener('resize', handleHeightAlignment);
+
+    function handleHeightAlignment() {
+      // ‰∏ÄÊó¶Êó¢Â≠ò„ÅÆÈ´ò„ÅïË®≠ÂÆö„Çí„ÇØ„É™„Ç¢
+      document.querySelectorAll('.p-diff__td:not(.p-diff-spec__head), .p-swiper-product-diff__thead div:not(.p-diff-spec__head)').forEach(function (element) {
+        element.style.height = '';
+      });
+
+      // ÂêÑ .swiper-slide ÂÜÖ„ÅÆ .p-diff__td „ÅÆÈ´ò„Åï„ÇíÊèÉ„Åà„Çã
+      document.querySelectorAll('.swiper-slide').forEach(function (slide) {
+        slide.querySelectorAll('.p-diff__td').forEach(function (divElement, index) {
+          if (divElement.classList.contains('p-diff-spec__head')) return; // È´ò„ÅïË™øÊï¥ÂØæË±°Â§ñ
+
+          var allDivsWithSameIndex = document.querySelectorAll(`.swiper-slide .p-diff__td:nth-child(${index + 1})`);
+          var maxHeight = 0;
+
+          allDivsWithSameIndex.forEach(function (siblingDiv) {
+            if (!siblingDiv.classList.contains('p-diff-spec__head')) {
+              maxHeight = Math.max(maxHeight, siblingDiv.offsetHeight);
+            }
+          });
+
+          allDivsWithSameIndex.forEach(function (siblingDiv) {
+            if (!siblingDiv.classList.contains('p-diff-spec__head')) {
+              siblingDiv.style.height = `${maxHeight + 1}px`; // 1pxË£úÊ≠£
+            }
+          });
+        });
+      });
+
+      // .p-swiper-product-diff__thead „ÅÆÂ≠êË¶ÅÁ¥†„ÅÆÈ´ò„Åï„ÇíÊèÉ„Åà„Çã
+      document.querySelectorAll('.p-swiper-product-diff__thead').forEach(function (thead) {
+        thead.querySelectorAll('div').forEach(function (divElement, index) {
+          if (divElement.classList.contains('p-diff-spec__head')) return; // È´ò„ÅïË™øÊï¥ÂØæË±°Â§ñ
+
+          var allDivsWithSameIndex = document.querySelectorAll(`.p-swiper-product-diff__thead div:nth-child(${index + 1}), .swiper-slide .p-diff__td:nth-child(${index + 1})`);
+          var maxHeight = 0;
+
+          allDivsWithSameIndex.forEach(function (siblingDiv) {
+            if (!siblingDiv.classList.contains('p-diff-spec__head')) {
+              maxHeight = Math.max(maxHeight, siblingDiv.clientHeight);
+            }
+          });
+
+          allDivsWithSameIndex.forEach(function (siblingDiv) {
+            if (!siblingDiv.classList.contains('p-diff-spec__head')) {
+              siblingDiv.style.height = `${maxHeight + 1}px`; // 1pxË£úÊ≠£
+            }
+          });
+        });
+      });
+    }
+
+  }
+
+  // È´ò„Åï„ÇíÊèÉ„Åà„ÇãÈñ¢Êï∞„ÇíÂÆüË°å
+  setEqualHeight();
+
+  document.addEventListener('DOMContentLoaded', function () {
+
+    // order„Çí‰ªò‰∏é
+    document.querySelectorAll('.swiper.p-swiper-product-diff__tbody .swiper-slide').forEach(function (element, index) {
+      element.style.order = index + 1;
+    });
+
+    // ÁßªÂãï„Éú„Çø„É≥„ÅÆÁä∂ÊÖã„ÇíÊõ¥Êñ∞„Åô„ÇãÈñ¢Êï∞
+    function updateButtonStates() {
+      document.querySelectorAll('.swiper.p-swiper-product-diff__tbody .swiper-slide').forEach(function (element) {
+        const order = parseInt(element.style.order);
+        const moveLeftButton = element.querySelector('.js-btn-diff-move-left');
+        const moveRightButton = element.querySelector('.js-btn-diff-move-right');
+
+        if (order === 1) {
+          moveLeftButton.classList.add('is-disabled');
+        } else {
+          moveLeftButton.classList.remove('is-disabled');
+        }
+
+        const maxOrder = document.querySelectorAll('.swiper.p-swiper-product-diff__tbody .swiper-slide').length;
+        if (order === maxOrder) {
+          moveRightButton.classList.add('is-disabled');
+        } else {
+          moveRightButton.classList.remove('is-disabled');
+        }
+      });
+    }
+
+    // Âàó„ÇíÂâäÈô§Âæå„ÅÆ„Éä„Éì„Ç≤„Éº„Ç∑„Éß„É≥„Éú„Çø„É≥„ÅÆË°®Á§∫„ÅÆÊúâÁÑ°
+    function updateNavigationButtons() {
+      const slidesPerView = swiperProductDiff.params.slidesPerView;
+      // Ë°®Á§∫„Åï„Çå„Å¶„ÅÑ„ÇãDOMË¶ÅÁ¥†„ÅÆ„Çπ„É©„Ç§„ÉâÊï∞„ÇíÂèñÂæó
+      const visibleSlideCount = document.querySelectorAll('.swiper-slide').length;
+
+      // „Çπ„É©„Ç§„ÉâÊï∞„ÅåslidesPerView„Çà„ÇäÂ§ö„Åë„Çå„Å∞„Éä„Éì„Ç≤„Éº„Ç∑„Éß„É≥„Éú„Çø„É≥„ÇíË°®Á§∫
+      if (slidesPerView >= 3.5) {
+        if (visibleSlideCount > slidesPerView) {
+          document.querySelector('.swiper-button-next').style.display = 'block';
+          document.querySelector('.swiper-button-prev').style.display = 'block';
+        } else {
+          document.querySelector('.swiper-button-next').style.display = 'none';
+          document.querySelector('.swiper-button-prev').style.display = 'none';
+        }
+      } else {
+        document.querySelector('.swiper-button-next').style.display = 'none';
+        document.querySelector('.swiper-button-prev').style.display = 'none';
+      }
+    }
+
+    // È†ÜÁï™„ÇíÂÜçÂâ≤„ÇäÂΩì„Å¶„Åô„ÇãÈñ¢Êï∞
+    function reorderSlides() {
+      const slides = document.querySelectorAll('.swiper.p-swiper-product-diff__tbody .swiper-slide');
+      slides.forEach((slide, index) => {
+        slide.style.order = index + 1;
+      });
+      updateButtonStates();
+    }
+
+
+    // Âè≥„Å∏ÁßªÂãï
+    document.querySelectorAll('.js-btn-diff-move-right').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const element = button.closest('.swiper.p-swiper-product-diff__tbody .swiper-slide');
+        const currentOrder = parseInt(element.style.order);
+        const siblings = document.querySelectorAll('.swiper-slide');
+
+        siblings.forEach(function (sibling) {
+          const siblingOrder = parseInt(sibling.style.order);
+          if (siblingOrder === currentOrder + 1) {
+            sibling.style.order = siblingOrder - 1;
+          }
+        });
+
+        element.style.order = currentOrder + 1;
+        updateButtonStates();
+      });
+    });
+
+    // Â∑¶„Å∏ÁßªÂãï
+    document.querySelectorAll('.js-btn-diff-move-left').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const element = button.closest('.swiper.p-swiper-product-diff__tbody .swiper-slide');
+        const currentOrder = parseInt(element.style.order);
+        const siblings = document.querySelectorAll('.swiper-slide');
+
+        siblings.forEach(function (sibling) {
+          const siblingOrder = parseInt(sibling.style.order);
+          if (siblingOrder === currentOrder - 1) {
+            sibling.style.order = siblingOrder + 1;
+          }
+        });
+
+        element.style.order = currentOrder - 1;
+        updateButtonStates();
+      });
+    });
+
+    // ÂâäÈô§
+    document.querySelectorAll('.js-btn-diff-delete').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const element = button.closest('.swiper.p-swiper-product-diff__tbody .swiper-slide');
+        // Ë°®Á§∫„Åï„Çå„Å¶„ÅÑ„ÇãDOMË¶ÅÁ¥†„ÅÆ„Çπ„É©„Ç§„ÉâÊï∞„ÇíÂèñÂæó
+        const visibleSlideCount = document.querySelectorAll('.swiper.p-swiper-product-diff__tbody .swiper-slide').length;
+
+        if (visibleSlideCount <= 2) {
+          alert(' ÂïÜÂìÅÊØîËºÉ„Å´„ÅØÂïÜÂìÅ„ÇíÔºí„Å§‰ª•‰∏äÈÅ∏Êäû„Åô„ÇãÂøÖË¶Å„Åå„ÅÇ„Çä„Åæ„Åô„ÄÇ');
+          return;
+        }
+
+        // ÂâäÈô§„Åó„Å§„Å•„Åë„Å¶hidden„Ç®„É™„Ç¢„Å´ÊΩú„Å£„Å¶„Ç≥„É≥„Éà„É≠„Éº„É´‰∏çËÉΩ„Å´„Å™„Çã„ÅÆ„ÇíÂõûÈÅø
+        if (visibleSlideCount <= 4) {
+          // Swiper„ÇíÁ†¥Ê£Ñ„Åó„Å¶ÂÜçÂàùÊúüÂåñ
+          swiperProductDiff.destroy(true, true);
+          swiperProductDiff = new Swiper('.swiper.p-swiper-product-diff__tbody', swiperProductDiffOptions);
+          // console.log('ÂÜçÊßãÁØâ');
+        }
+
+        element.remove();
+        reorderSlides();
+        updateButtonStates();
+        updateNavigationButtons();
+
+      });
+    });
+
+    // ÂàùÂõû„ÅÆ„Éú„Çø„É≥Áä∂ÊÖã„ÅÆÊõ¥Êñ∞
+    updateButtonStates();
+  });
+
+
+  // „Çπ„É©„Ç§„ÉâÂπÖ„ÇíÊï¥Êï∞„Å´
+  setSlideWidthsToInteger();
+  swiperProductDiff.on('resize', setSlideWidthsToInteger);
+
+
+} // if end
+
+
+function adjustTableOrInitSwiper() {
+  if (document.querySelectorAll('.swiper.p-swiper-recommend-diff').length > 0) {
+
+    // Swiper„ÅÆÂàùÊúüÂåñ
+    const swiperTest = new Swiper('.swiper.p-swiper-recommend-diff', {
+      resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+      freeMode: {
+        enabled: false,
+        momentumRatio: 0.3,
+        momentumVelocityRatio: 0.35,
+      },
+      navigation: {
+        nextEl: '.swiper.p-swiper-recommend-diff .swiper-button-next',
+        prevEl: '.swiper.p-swiper-recommend-diff .swiper-button-prev',
+      },
+      breakpoints: { // min„ÅßË®≠ÂÆö
+        1501: { slidesPerView: 4 },
+        1216: { slidesPerView: 3 },
+        1001: { slidesPerView: 2 },
+        767: { slidesPerView: 1 },
+      }
+    });
+
+
+    // È´ò„Åï„ÇíÊèÉ„Åà„ÇãÈñ¢Êï∞
+    function setEqualHeight() {
+      // „Éö„Éº„Ç∏„ÅÆ load „Ç§„Éô„É≥„Éà„Å® resize „Ç§„Éô„É≥„Éà„Å´Èñ¢Êï∞„Çí„Éê„Ç§„É≥„Éâ
+      window.addEventListener('load', handleHeightAlignment);
+      window.addEventListener('resize', handleHeightAlignment);
+
+      function handleHeightAlignment() {
+        // ‰∏ÄÊó¶Êó¢Â≠ò„ÅÆÈ´ò„ÅïË®≠ÂÆö„Çí„ÇØ„É™„Ç¢
+        document.querySelectorAll('.p-diff__td, .thead .th').forEach(function (element) {
+          element.style.height = '';
+        });
+
+        // ÂêÑ .swiper-slide „Å´ÂØæ„Åó„Å¶Âá¶ÁêÜ„ÇíË°å„ÅÜ
+        document.querySelectorAll('.swiper-slide').forEach(function (slide) {
+          // ÂêÑ .swiper-slide ÂÜÖ„ÅÆ .p-diff__td Ë¶ÅÁ¥†„Å´ÂØæ„Åó„Å¶Âá¶ÁêÜ„ÇíË°å„ÅÜ
+          slide.querySelectorAll('.p-diff__td').forEach(function (divElement, index) {
+            // Âêå„Åò„Ç§„É≥„Éá„ÉÉ„ÇØ„Çπ„ÅÆË¶ÅÁ¥†„ÇíÂèñÂæó
+            var allDivsWithSameIndex = document.querySelectorAll('.swiper-slide .p-diff__td:nth-child(' + (index + 1) + ')');
+            var maxHeight = 0;
+
+            // Âêå„Åò„Ç§„É≥„Éá„ÉÉ„ÇØ„Çπ„ÅÆË¶ÅÁ¥†„ÅÆÈ´ò„Åï„ÇíÊØîËºÉ„Åó„Å¶ÊúÄÂ§ß„ÅÆÈ´ò„Åï„ÇíÂèñÂæó
+            allDivsWithSameIndex.forEach(function (siblingDiv) {
+              var height = siblingDiv.offsetHeight;
+              if (height > maxHeight) {
+                maxHeight = height;
+              }
+            });
+
+            // ÊúÄÂ§ß„ÅÆÈ´ò„Åï„ÇíÊåÅ„Å§ div Ë¶ÅÁ¥†„Å´ height Â±ûÊÄß„ÇíËøΩÂä†
+            allDivsWithSameIndex.forEach(function (siblingDiv) {
+              siblingDiv.style.height = maxHeight; // „Éú„Çø„É≥„ÅÆ‰ΩçÁΩÆ„Åå„Åö„Çå„Çã„ÅÆ„Åß1pxË£úÊ≠£
+            });
+          });
+        });
+
+        // .thead „ÅÆÂ≠êË¶ÅÁ¥†„Å´ÂØæ„Åó„Å¶„ÇÇÂêå„ÅòÂá¶ÁêÜ„ÇíË°å„ÅÜ
+        document.querySelectorAll('.thead').forEach(function (thead) {
+          thead.querySelectorAll('.th').forEach(function (thElement, index) {
+            // Âêå„Åò„Ç§„É≥„Éá„ÉÉ„ÇØ„Çπ„ÅÆË¶ÅÁ¥†„ÇíÂèñÂæó
+            var allDivsWithSameIndex = document.querySelectorAll('.thead .th:nth-child(' + (index + 1) + '), .swiper-slide .p-diff__td:nth-child(' + (index + 1) + ')');
+            var maxHeight = 0;
+
+            // Âêå„Åò„Ç§„É≥„Éá„ÉÉ„ÇØ„Çπ„ÅÆË¶ÅÁ¥†„ÅÆÈ´ò„Åï„ÇíÊØîËºÉ„Åó„Å¶ÊúÄÂ§ß„ÅÆÈ´ò„Åï„ÇíÂèñÂæó
+            allDivsWithSameIndex.forEach(function (siblingDiv) {
+              var height = siblingDiv.clientHeight;
+              if (height > maxHeight) {
+                maxHeight = height;
+              }
+            });
+
+            // ÊúÄÂ§ß„ÅÆÈ´ò„Åï„ÇíÊåÅ„Å§ div Ë¶ÅÁ¥†„Å´ height Â±ûÊÄß„ÇíËøΩÂä†
+            allDivsWithSameIndex.forEach(function (siblingDiv) {
+              siblingDiv.style.height = maxHeight + 1 + 'px'; // „Éú„Çø„É≥„ÅÆ‰ΩçÁΩÆ„Åå„Åö„Çå„Çã„ÅÆ„Åß1pxË£úÊ≠£
+            });
+          });
+        });
+      }
+    }
+
+    // È´ò„Åï„ÇíÊèÉ„Åà„ÇãÈñ¢Êï∞„ÇíÂÆüË°å
+    setEqualHeight();
+
+  }
+}
+
+
+document.addEventListener('DOMContentLoaded', adjustTableOrInitSwiper);
+window.addEventListener('resize', adjustTableOrInitSwiper);
+
+
+
+// product detail modal thumnail col8 
+if (document.querySelectorAll('#p-swiper-product-modal-thumbnail').length > 0) {
+
+  const swiperProductDiff = new Swiper('#p-swiper-product-modal-thumbnail.swiper', {
+    slidesPerView: 8,
+    spaceBetween: 10,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '#p-swiper-product-modal-thumbnail .swiper-button-next',
+      prevEl: '#p-swiper-product-modal-thumbnail .swiper-button-prev',
+    },
+    pagination: {
+      el: '#p-swiper-product-modal-thumbnail .swiper-pagination',
+      type: 'fraction',
+    },
+    // loop: true,
+    watchOverflow: true,
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      1501: {
+        slidesPerView: 8,
+      },
+      1216: {
+        slidesPerView: 8,
+      },
+    }
+  });
+
+}
+
+// product detail col7
+if (document.querySelectorAll('.js-swiper-settings-col7').length > 0) {
+
+  const swiperSettingsCol7 = {
+    slidesPerGroup: 7,
+    slidesPerView: 7,
+    spaceBetween: 28,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    // loop: true,
+    // loopAdditionalSlides: 7,
+    watchOverflow: true,
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      1501: {
+        slidesPerGroup: 7,
+        slidesPerView: 7,
+        // loopAdditionalSlides: 7,
+      },
+      1216: {
+        slidesPerGroup: 6,
+        slidesPerView: 6,
+        // loopAdditionalSlides: 6,
+      },
+      1001: {
+        slidesPerGroup: 5,
+        slidesPerView: 5,
+        // loopAdditionalSlides: 5,
+      },
+      661: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+        // loopAdditionalSlides: 4,
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2.3,
+        // loopAdditionalSlides: 1,
+        spaceBetween: 10,
+      },
+    }
+  };
+
+  document.querySelectorAll('.js-swiper-settings-col7').forEach((swiperEl, index) => {
+    // „Çπ„É©„Ç§„Éâ„ÅÆÁ∑èÊï∞„ÇíÂèñÂæó
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+    // Swiper„ÅÆË®≠ÂÆö
+    const swiperInstance = new Swiper(swiperEl, {
+      ...swiperSettingsCol7,
+      navigation: {
+        nextEl: `#${swiperEl.id} .swiper-button-next`,
+        prevEl: `#${swiperEl.id} .swiper-button-prev`,
+      },
+      pagination: {
+        el: `#${swiperEl.id} .swiper-pagination`,
+        type: 'fraction',
+      },
+      loop: slideCount > swiperSettingsCol7.slidesPerView, // „Çπ„É©„Ç§„Éâ„ÅÆÊï∞„Ååloop„ÅÆÂøÖË¶ÅÊï∞„Çà„ÇäÂ§ö„ÅÑÂ†¥Âêà„Å´true
+    });
+  });
+}
+
+
+// common col6 top„Éö„Éº„Ç∏Áî®
+if (document.querySelectorAll('.js-swiper-settings-col6').length > 0) {
+  const swiperSettingsCol6 = {
+    initialSlide: 0,
+    slidesPerGroup: 6,
+    slidesPerView: 6,
+    resistanceRatio: 0,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    loop: false,
+    watchOverflow: true, //„Çπ„É©„Ç§„ÉâÊï∞„ÅåË∂≥„Çä„Å™„ÅÑÂ†¥Âêà„ÅØ„Çπ„É©„Ç§„ÉÄ„Éº„ÇíÁÑ°Âäπ„Å´„Åô„Çã
+    breakpoints: {
+      1500: {
+        slidesPerGroup: 6,
+        slidesPerView: 6,
+      },
+      1216: {
+        slidesPerGroup: 5,
+        slidesPerView: 5,
+      },
+      1001: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      661: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+        pagination: {
+          el: '.swiper-pagination',
+          type: 'bullets',
+          clickable: true,
+        },
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2.3,
+        spaceBetween: 10,
+      },
+    }
+  };
+  // „Äêtop„Éö„Éº„Ç∏Áî®„Äë
+  if (document.querySelectorAll('.view--pc.page--top').length > 0) {
+    const swiperTargets = [
+      '#p-swiper-top-recommend',
+      '#p-swiper-recently-viewed'
+    ];
+
+    let counts = [];
+
+    // ÂêÑ„Çª„É¨„ÇØ„Çø„ÉºÊØé„Å´slideÊï∞„ÇíÂèñÂæó
+    swiperTargets.forEach(selector => {
+      const targetElement = document.querySelector(selector);
+      if (!targetElement) {
+        counts.push(0); // Ë¶ÅÁ¥†„ÅåË¶ã„Å§„Åã„Çâ„Å™„Åë„Çå„Å∞„Ç´„Ç¶„É≥„Éà„ÅØ 0 „Å®„Åô„Çã
+        return;
+      }
+      const swiperSlides = targetElement.querySelectorAll('.swiper-slide');
+      counts.push(swiperSlides.length);
+    });
+
+    const totalSlideCount = counts.reduce((a, b) => a + b, 0);
+    // console.log("ÂêÑ„Çª„É¨„ÇØ„Çø„Éº„ÅÆ„Çπ„É©„Ç§„ÉâÊï∞:", counts);
+    // console.log("ÂêàË®à„Çπ„É©„Ç§„ÉâÊï∞:", totalSlideCount);
+
+    // ÂêàË®à„ÅßÂàÜÂ≤ê
+    if (totalSlideCount >= 7) {
+      // console.log("ÂêàË®à„Åå7‰ª•‰∏ä");
+      // swiperÈÅ©Áî®
+    } else { // ÂêàË®à„Åå6‰ª•‰∏ã„ÅÆÂ†¥Âêà
+      // console.log("ÂêàË®à„Åå6‰ª•‰∏ã„ÅÆÂ†¥Âêà„ÅÆÂá¶ÁêÜ");
+      swiperTargets.forEach(selector => {
+        const targetElement = document.querySelector(selector);
+        if (!targetElement) return;
+
+        const container = targetElement.closest('.p-swiper-top-recommends__container');
+        if (container) {
+          container.classList.add('has-no-swiper');
+        }
+      });
+      // „Åù„Çå„Åû„Çå„ÅÆ„Çπ„É©„Ç§„ÉâÊï∞„Å´Âøú„Åò„ÅüÂàÜÂ≤ê
+      if (counts[0] <= 3 && counts[1] <= 3) {
+        const targetElements = swiperTargets.map(selector => document.querySelector(selector));
+        targetElements.forEach(element => {
+          element?.querySelector('.swiper-wrapper')?.classList.add('is-col3');
+        });
+      } else if (counts[0] === 4 || counts[1] === 4) {
+        // „Å©„Å°„Çâ„Åã„Åå4„ÅÆÂ†¥Âêà„ÄÅ4„ÅÆÊñπ„Å´ is-col4„ÄÅ„ÇÇ„ÅÜ‰∏ÄÊñπ„Å´ is-col2 „ÇíËøΩÂä†
+        const targetElements = swiperTargets.map(selector => document.querySelector(selector));
+        const idx = counts.indexOf(4); // 4 „ÅåË¶ã„Å§„Åã„Å£„ÅüË¶ÅÁ¥†„ÅÆ„Ç§„É≥„Éá„ÉÉ„ÇØ„Çπ
+        targetElements[idx]?.querySelector('.swiper-wrapper')?.classList.add('is-col4');
+        targetElements[1 - idx]?.querySelector('.swiper-wrapper')?.classList.add('is-col2');
+      } else if (counts[0] === 5 || counts[1] === 5) {
+        // „Å©„Å°„Çâ„Åã„Åå5„ÅÆÂ†¥Âêà„ÄÅ5„ÅÆÊñπ„Å´ is-col5„ÄÅ„ÇÇ„ÅÜ‰∏ÄÊñπ„Å´ is-col1 „ÇíËøΩÂä†
+        const targetElements = swiperTargets.map(selector => document.querySelector(selector));
+        const idx = counts.indexOf(5); // 5 „ÅåË¶ã„Å§„Åã„Å£„ÅüË¶ÅÁ¥†„ÅÆ„Ç§„É≥„Éá„ÉÉ„ÇØ„Çπ
+        targetElements[idx]?.querySelector('.swiper-wrapper')?.classList.add('is-col5');
+        targetElements[1 - idx]?.querySelector('.swiper-wrapper')?.classList.add('is-col1');
+      }
+    }
+  }
+
+  //Ë¶™Ë¶ÅÁ¥†„Å´ has-no-swiper „ÇØ„É©„Çπ„ÇíÊåÅ„Åü„Å™„ÅÑ„ÇÇ„ÅÆ„Å†„Åë„ÇíÂèñÂæó
+  const swiperContainers = Array.from(document.querySelectorAll('.js-swiper-settings-col6'))
+    .filter(container => !container.closest('.has-no-swiper'));
+
+
+  // ÂêÑSwiper„Ç≥„É≥„ÉÜ„Éä„ÅÆID„Å´ÂØæÂøú„Åô„Çã„Éö„Éº„Ç∏„Éç„Éº„Ç∑„Éß„É≥„Çø„Ç§„Éó„ÇíÂÆöÁæ©
+  const paginationTypes = {
+    'p-swiper-top-recommend': 'bullets',
+    'p-swiper-recently-viewed': 'bullets',
+    // 'example-swiper-container-2': 'fraction', // ÂàÜÊï∞ÂΩ¢Âºè
+  };
+
+
+  swiperContainers.forEach((swiperEl) => {
+    // „Çπ„É©„Ç§„Éâ„ÅÆÁ∑èÊï∞„ÇíÂèñÂæó
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+    // data-space-between „ÅÆÂÄ§„ÇíÂèñÂæó
+    const spaceBetween = swiperEl.dataset.spaceBetween ? parseInt(swiperEl.dataset.spaceBetween, 10) : 28;
+
+    // Swiper„Ç≥„É≥„ÉÜ„Éä„ÅÆID„ÇíÂèñÂæó
+    const swiperId = swiperEl.id;
+
+    // ID„Å´ÂØæÂøú„Åô„Çã„Éö„Éº„Ç∏„Éç„Éº„Ç∑„Éß„É≥„Çø„Ç§„Éó„ÇíÂèñÂæóÔºà„Éá„Éï„Ç©„É´„Éà„ÅØ'bullets'Ôºâ
+    const paginationType = paginationTypes[swiperId] || 'bullets';
+
+    // Swiper„ÅÆË®≠ÂÆö
+    new Swiper(swiperEl, {
+      ...swiperSettingsCol6,
+      spaceBetween: spaceBetween,
+      navigation: {
+        nextEl: `#${swiperId} .swiper-button-next`,
+        prevEl: `#${swiperId} .swiper-button-prev`,
+      },
+      pagination: {
+        el: `#${swiperId} .swiper-pagination`,
+        type: paginationType,
+        clickable: paginationType === 'bullets', // 'bullets'„Çø„Ç§„Éó„ÅÆÂ†¥Âêà„ÅÆ„Åø„ÇØ„É™„ÉÉ„ÇØÂèØËÉΩ„Å´„Åô„Çã
+      },
+      loop: slideCount > swiperSettingsCol6.slidesPerView,
+    });
+  });
+
+}
+
+
+
+
+
+
+// col6
+if (document.querySelectorAll('#p-swiper-others-bought').length > 0) {
+
+  const swiperSettingsOthersBought = new Swiper('#p-swiper-others-bought.swiper', {
+    slidesPerGroup: 6,
+    slidesPerView: 6,
+    spaceBetween: 28,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '#p-swiper-others-bought .swiper-button-next',
+      prevEl: '#p-swiper-others-bought .swiper-button-prev',
+    },
+    watchOverflow: true, //„Çπ„É©„Ç§„ÉâÊï∞„ÅåË∂≥„Çä„Å™„ÅÑÂ†¥Âêà„ÅØ„Çπ„É©„Ç§„ÉÄ„Éº„ÇíÁÑ°Âäπ„Å´„Åô„Çã
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      1501: {
+        slidesPerGroup: 6,
+        slidesPerView: 6,
+      },
+      1216: {
+        slidesPerGroup: 5,
+        slidesPerView: 5,
+      },
+      1001: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      661: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2.3,
+        spaceBetween: 10,
+      },
+    }
+  });
+
+}
+
+
+// common col5
+if (document.querySelectorAll('.js-swiper-settings-col5').length > 0) {
+  const swiperSettingsCol5 = {
+    initialSlide: 0,
+    slidesPerGroup: 6,
+    slidesPerView: 6,
+    resistanceRatio: 0,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    loop: false,
+    watchOverflow: true, //„Çπ„É©„Ç§„ÉâÊï∞„ÅåË∂≥„Çä„Å™„ÅÑÂ†¥Âêà„ÅØ„Çπ„É©„Ç§„ÉÄ„Éº„ÇíÁÑ°Âäπ„Å´„Åô„Çã
+    breakpoints: {
+      1216: {
+        slidesPerGroup: 5,
+        slidesPerView: 5,
+      },
+      1001: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      661: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+        pagination: {
+          el: '.swiper-pagination',
+          type: 'bullets',
+          clickable: true,
+        },
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2.3,
+        spaceBetween: 10,
+      },
+    }
+  };
+
+  //Ë¶™Ë¶ÅÁ¥†„Å´ has-no-swiper „ÇØ„É©„Çπ„ÇíÊåÅ„Åü„Å™„ÅÑ„ÇÇ„ÅÆ„Å†„Åë„ÇíÂèñÂæó
+  const swiperContainers = Array.from(document.querySelectorAll('.js-swiper-settings-col5'))
+    .filter(container => !container.closest('.has-no-swiper'));
+
+
+  // ÂêÑSwiper„Ç≥„É≥„ÉÜ„Éä„ÅÆID„Å´ÂØæÂøú„Åô„Çã„Éö„Éº„Ç∏„Éç„Éº„Ç∑„Éß„É≥„Çø„Ç§„Éó„ÇíÂÆöÁæ©
+  const paginationTypes = {
+    'p-swiper-top-recommend': 'bullets',
+    'p-swiper-recently-viewed': 'bullets',
+    // 'example-swiper-container-2': 'fraction', // ÂàÜÊï∞ÂΩ¢Âºè
+  };
+
+
+  swiperContainers.forEach((swiperEl) => {
+    // „Çπ„É©„Ç§„Éâ„ÅÆÁ∑èÊï∞„ÇíÂèñÂæó
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+    // data-space-between „ÅÆÂÄ§„ÇíÂèñÂæó
+    const spaceBetween = swiperEl.dataset.spaceBetween ? parseInt(swiperEl.dataset.spaceBetween, 10) : 28;
+
+    // Swiper„Ç≥„É≥„ÉÜ„Éä„ÅÆID„ÇíÂèñÂæó
+    const swiperId = swiperEl.id;
+
+    // ID„Å´ÂØæÂøú„Åô„Çã„Éö„Éº„Ç∏„Éç„Éº„Ç∑„Éß„É≥„Çø„Ç§„Éó„ÇíÂèñÂæóÔºà„Éá„Éï„Ç©„É´„Éà„ÅØ'bullets'Ôºâ
+    const paginationType = paginationTypes[swiperId] || 'bullets';
+
+    // Swiper„ÅÆË®≠ÂÆö
+    new Swiper(swiperEl, {
+      ...swiperSettingsCol5,
+      spaceBetween: spaceBetween,
+      navigation: {
+        nextEl: `#${swiperId} .swiper-button-next`,
+        prevEl: `#${swiperId} .swiper-button-prev`,
+      },
+      pagination: {
+        el: `#${swiperId} .swiper-pagination`,
+        type: paginationType,
+        clickable: paginationType === 'bullets', // 'bullets'„Çø„Ç§„Éó„ÅÆÂ†¥Âêà„ÅÆ„Åø„ÇØ„É™„ÉÉ„ÇØÂèØËÉΩ„Å´„Åô„Çã
+      },
+      loop: slideCount > swiperSettingsCol5.slidesPerView,
+    });
+  });
+
+}
+
+
+// col4
+if (document.querySelectorAll('#p-swiper-special-gift').length > 0 &&
+  !(document.body.classList.contains('view--pc') && document.body.classList.contains('page--product-detail'))) {
+
+  const swiperSettingsCol4 = new Swiper('#p-swiper-special-gift.swiper', {
+    slidesPerGroup: 4,
+    slidesPerView: 4,
+    spaceBetween: 40,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '#p-swiper-special-gift .swiper-button-next',
+      prevEl: '#p-swiper-special-gift .swiper-button-prev',
+    },
+    pagination: {
+      el: '#p-swiper-special-gift .swiper-pagination',
+      type: 'fraction',
+    },
+    loop: false,
+    watchOverflow: true,
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      1501: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      1216: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      1001: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+      },
+      661: {
+        slidesPerGroup: 2,
+        slidesPerView: 2,
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2.3,
+        spaceBetween: 15,
+      },
+    }
+  });
+
+}
+
+// col4
+if (document.querySelectorAll('.view--pc.page--product-detail #p-swiper-special-gift').length > 0) {
+
+  const swiperSettingsCol4 = new Swiper('#p-swiper-special-gift.swiper', {
+    slidesPerGroup: 4,
+    slidesPerView: 4,
+    spaceBetween: 40,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '#p-swiper-special-gift .swiper-button-next',
+      prevEl: '#p-swiper-special-gift .swiper-button-prev',
+    },
+    pagination: {
+      el: '#p-swiper-special-gift .swiper-pagination',
+      type: 'fraction',
+    },
+    loop: false,
+    watchOverflow: true, //„Çπ„É©„Ç§„ÉâÊï∞„ÅåË∂≥„Çä„Å™„ÅÑÂ†¥Âêà„ÅØ„Çπ„É©„Ç§„ÉÄ„Éº„ÇíÁÑ°Âäπ„Å´„Åô„Çã
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      1501: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+        spaceBetween: 40,
+      },
+      1216: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+        spaceBetween: 40,
+      },
+      // 1001: {
+      //   slidesPerGroup: 3,
+      //   slidesPerView: 3,
+      // },
+      // 661: {
+      //   slidesPerGroup: 2,
+      //   slidesPerView: 2,
+      // },
+      // 1: {
+      //   slidesPerGroup: 2,
+      //   slidesPerView: 2.25,
+      //   spaceBetween: 15,
+      // },
+    }
+  });
+
+}
+
+// col3
+if (document.querySelectorAll('#p-swiper-top-card-col3').length > 0) {
+
+  // Swiper„ÅÆÂü∫Êú¨Ë®≠ÂÆö
+  const swiperSettingsCol3 = {
+    slidesPerGroup: 1,
+    slidesPerView: 3,
+    spaceBetween: 25,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    watchOverflow: true,
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      // ÂøÖË¶Å„Å´Âøú„Åò„Å¶ËøΩÂä†
+    }
+  };
+
+  document.querySelectorAll('#p-swiper-top-card-col3').forEach((swiperEl, index) => {
+    // „Çπ„É©„Ç§„Éâ„ÅÆÁ∑èÊï∞„ÇíÂèñÂæó
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+
+    // Ëá™ÂãïÂÜçÁîü„Ç™„Éó„Ç∑„Éß„É≥ÔºàÂêÑË¶ÅÁ¥†„Åî„Å®„Å´Âà§ÂÆöÔºâ
+    const swiperOptionsAutoplay = swiperEl.classList.contains('is-autoplay') ? {
+      autoplay: {
+        delay: 4000,
+      },
+      speed: 500,
+    } : {};
+
+    // Swiper„ÅÆË®≠ÂÆö
+    const swiperInstance = new Swiper(swiperEl, {
+      ...swiperSettingsCol3,
+      ...swiperOptionsAutoplay, // autoplayË®≠ÂÆö„ÇíËøΩÂä†
+      loop: slideCount > swiperSettingsCol3.slidesPerView, // „Çπ„É©„Ç§„ÉâÊï∞„ÅåÂ§ö„ÅÑÂ†¥Âêà„ÅÆ„Åø„É´„Éº„Éó
+      navigation: {
+        nextEl: swiperEl.querySelector('.swiper-button-next'), // ÂêÑ„Çπ„É©„Ç§„ÉÄ„Éº„Å´ÂØæ„Åó„Å¶Ê≠£„Åó„ÅÑ„Éú„Çø„É≥„Çí‰ΩøÁî®
+        prevEl: swiperEl.querySelector('.swiper-button-prev'),
+      },
+      pagination: {
+        el: swiperEl.querySelector('.swiper-pagination'), // ÂêÑ„Çπ„É©„Ç§„ÉÄ„Éº„ÅÆpagination„ÇíÊåáÂÆö
+        type: 'fraction',
+      }
+    });
+  });
+}
+
+// col2
+if (document.querySelectorAll('.js-swiper-settings-col2').length > 0) {
+
+  const swiperSettingsCol2 = new Swiper('.js-swiper-settings-col2.swiper', {
+    slidesPerGroup: 2,
+    slidesPerView: 2,
+    spaceBetween: 10,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '.js-swiper-settings-col2 .swiper-button-next',
+      prevEl: '.js-swiper-settings-col2 .swiper-button-prev',
+    },
+    pagination: {
+      el: '.js-swiper-settings-col2 .swiper-pagination',
+    },
+    loop: true,
+    watchOverflow: true,
+  });
+
+}
+
+// common col2 ID„ÅÇ„Çä
+// if (document.querySelectorAll('.js-swiper-settings-col2').length > 0) {
+
+//   const swiperSettingsCol2 = {
+//     slidesPerGroup: 2,
+//     slidesPerView: 2,
+//     spaceBetween: 28,
+//     resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+//     navigation: {
+//       nextEl: '.swiper-button-next',
+//       prevEl: '.swiper-button-prev',
+//     },
+//     watchOverflow: true,
+//     pagination: {
+//       el: '.swiper-pagination',
+//       clickable: true, // „Éâ„ÉÉ„Éà„Çí„ÇØ„É™„ÉÉ„ÇØÂèØËÉΩ„Å´„Åô„Çã
+//     },
+//     breakpoints: { // min„ÅßË®≠ÂÆö
+//       1: {
+//         slidesPerGroup: 2,
+//         slidesPerView: 2,
+//         // loopAdditionalSlides: 1,
+//         spaceBetween: 10,
+//       },
+//     }
+//   };
+
+//   document.querySelectorAll('.js-swiper-settings-col2').forEach((swiperEl, index) => {
+//     // „Çπ„É©„Ç§„Éâ„ÅÆÁ∑èÊï∞„ÇíÂèñÂæó
+//     const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+//     // Swiper„ÅÆË®≠ÂÆö
+//     const swiperInstance = new Swiper(swiperEl, {
+//       ...swiperSettingsCol2,
+//       navigation: {
+//         nextEl: `#${swiperEl.id} .swiper-button-next`,
+//         prevEl: `#${swiperEl.id} .swiper-button-prev`,
+//       },
+//       pagination: {
+//         el: `#${swiperEl.id} .swiper-pagination`,
+//       },
+//       loop: slideCount > swiperSettingsCol2.slidesPerView, // „Çπ„É©„Ç§„Éâ„ÅÆÊï∞„Ååloop„ÅÆÂøÖË¶ÅÊï∞„Çà„ÇäÂ§ö„ÅÑÂ†¥Âêà„Å´true
+//     });
+//   });
+// }
+
+// col1 common
+if (document.querySelectorAll('.js-swiper-settings-col1').length > 0) {
+
+  // Swiper„ÅÆÂü∫Êú¨Ë®≠ÂÆö
+  const swiperSettingsCol1 = {
+    slidesPerGroup: 1,
+    slidesPerView: 1,
+    spaceBetween: 0,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    watchOverflow: true,
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      // ÂøÖË¶Å„Å´Âøú„Åò„Å¶ËøΩÂä†
+    }
+  };
+
+  document.querySelectorAll('.js-swiper-settings-col1').forEach((swiperEl, index) => {
+    // „Çπ„É©„Ç§„Éâ„ÅÆÁ∑èÊï∞„ÇíÂèñÂæó
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+
+    // Ëá™ÂãïÂÜçÁîü„Ç™„Éó„Ç∑„Éß„É≥ÔºàÂêÑË¶ÅÁ¥†„Åî„Å®„Å´Âà§ÂÆöÔºâ
+    const swiperOptionsAutoplay = swiperEl.classList.contains('is-autoplay') ? {
+      autoplay: {
+        delay: 4000,
+      },
+      speed: 500,
+    } : {};
+
+    // Swiper„ÅÆË®≠ÂÆö
+    const swiperInstance = new Swiper(swiperEl, {
+      ...swiperSettingsCol1,
+      ...swiperOptionsAutoplay, // autoplayË®≠ÂÆö„ÇíËøΩÂä†
+      loop: slideCount > swiperSettingsCol1.slidesPerView, // „Çπ„É©„Ç§„ÉâÊï∞„ÅåÂ§ö„ÅÑÂ†¥Âêà„ÅÆ„Åø„É´„Éº„Éó
+      navigation: {
+        nextEl: swiperEl.querySelector('.swiper-button-next'), // ÂêÑ„Çπ„É©„Ç§„ÉÄ„Éº„Å´ÂØæ„Åó„Å¶Ê≠£„Åó„ÅÑ„Éú„Çø„É≥„Çí‰ΩøÁî®
+        prevEl: swiperEl.querySelector('.swiper-button-prev'),
+      },
+      pagination: {
+        el: `#${swiperEl.id} .swiper-pagination`, // ÂêÑ„Çπ„É©„Ç§„ÉÄ„Éº„ÅÆpagination„ÇíÊåáÂÆö
+      }
+    });
+  });
+}
+
+
+        x< x ˇˇ     20260112105101-8l[< ¡¸èG   https://stg2-www.sofmap.com/static/js/swiper_settings.js?v=202603181907      8û  'use strict';
+
+/* =========================================
+  Swiper settings
+========================================= */
+
+// top page
+if (document.querySelectorAll('.swiper.p-swiper-top-kv-banner').length > 0) {
+  const swiperCheckedProduct = new Swiper('.swiper.p-swiper-top-kv-banner', {
+    slidesPerView: 'auto',
+    loopAdditionalSlides: 1,
+    centeredSlides: true,   // „Çπ„É©„Ç§„Éâ„Çí‰∏≠Â§Æ„Å´ÈÖçÁΩÆ
+    // preloadImages: false,
+    // lazy: {
+    //   loadPrevNext: true,
+    // },
+    // initialSlide: 0,        // ÊúÄÂàù„ÅÆ„Çπ„É©„Ç§„ÉâÔºà1ÊûöÁõÆÔºâ„Çí‰∏≠Â§Æ„Å´„Åô„Çã
+    loop: true,            // ÂøÖË¶Å„Å´Âøú„Åò„Å¶„É´„Éº„Éó„ÇíÊúâÂäπ„Å´„Åô„Çã
+    autoplay: {
+      delay: 4000,
+    },
+    speed: 1000,
+    // spaceBetween: 12,
+    // resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '.swiper.p-swiper-top-kv-banner .swiper-button-next',
+      prevEl: '.swiper.p-swiper-top-kv-banner .swiper-button-prev',
+    },
+    pagination: {
+      el: '.swiper.p-swiper-top-kv-banner .swiper-pagination',
+      clickable: true, // „Éâ„ÉÉ„Éà„Çí„ÇØ„É™„ÉÉ„ÇØÂèØËÉΩ„Å´„Åô„Çã
+    },
+    breakpoints: {
+      660: {
+        spaceBetween: 12,
+      },
+      0: {
+        spaceBetween: 5,
+      },
+    },
+  });
+}
+
+// p-swiper-top-kv-banner-sp
+if (document.querySelectorAll('.swiper.p-swiper-top-kv-banner-sp').length > 0) {
+  const swiperProductDiff = new Swiper('.swiper.p-swiper-top-kv-banner-sp.swiper', {
+    slidesPerGroup: 1,
+    // slidesPerView: 1,
+    spaceBetween: 0,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '.swiper.p-swiper-top-kv-banner-sp .swiper-button-next',
+      prevEl: '.swiper.p-swiper-top-kv-banner-sp .swiper-button-prev',
+    },
+    loop: true,
+    watchOverflow: true,
+    autoplay: {
+      delay: 4000,
+    },
+    speed: 1000,
+  })
+}
+
+// p-swiper-top-ranking-sp
+if (document.querySelectorAll('.p-swiper-top-ranking-sp').length > 0) {
+  const swiperProductDiff = new Swiper('.p-swiper-top-ranking-sp.swiper', {
+    slidesPerGroup: 1,
+    // slidesPerView: 1.5,
+    spaceBetween: 0,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    // navigation: {
+    //   nextEl: '.p-swiper-top-ranking-sp .swiper-button-next',
+    //   prevEl: '.p-swiper-top-ranking-sp .swiper-button-prev',
+    // },
+    pagination: {
+      el: '.p-swiper-top-ranking-sp .swiper-pagination',
+    },
+    loop: true,
+    watchOverflow: true,
+  })
+}
+
+
+// col1half common
+if (document.querySelectorAll('.js-swiper-settings-col1half').length > 0) {
+
+  // Swiper„ÅÆÂü∫Êú¨Ë®≠ÂÆö
+  const swiperSettingsCol1Half = {
+    centeredSlides: true,   // „Çπ„É©„Ç§„Éâ„Çí‰∏≠Â§Æ„Å´ÈÖçÁΩÆ
+    initialSlide: 0,      // ÊúÄÂàù„ÅÆ„Çπ„É©„Ç§„ÉâÔºà1ÊûöÁõÆÔºâ„Çí‰∏≠Â§Æ„Å´„Åô„Çã
+    slidesPerGroup: 1,
+    slidesPerView: 1.5,
+    preloadImages: false,
+    lazy: {
+      loadPrevNext: true,
+    },
+    spaceBetween: 10,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    loop: true,
+    watchOverflow: true,
+    navigation: {
+      nextEl: '.js-swiper-settings-col1half .swiper-button-next',
+      prevEl: '.js-swiper-settings-col1half .swiper-button-prev',
+    },
+    pagination: {
+      el: '.js-swiper-settings-col1half .swiper-pagination',
+    },
+    autoplay: {
+      delay: 4000,
+    },
+    speed: 1000,
+  };
+
+  document.querySelectorAll('.js-swiper-settings-col1half').forEach((swiperEl, index) => {
+    // „Çπ„É©„Ç§„Éâ„ÅÆÁ∑èÊï∞„ÇíÂèñÂæó
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+
+    // Ëá™ÂãïÂÜçÁîü„Ç™„Éó„Ç∑„Éß„É≥ÔºàÂêÑË¶ÅÁ¥†„Åî„Å®„Å´Âà§ÂÆöÔºâ
+    const swiperOptionsAutoplay = swiperEl.classList.contains('is-autoplay') ? {
+      autoplay: {
+        delay: 4000,
+      },
+      speed: 500,
+    } : {};
+
+    // Swiper„ÅÆË®≠ÂÆö
+    const swiperInstance = new Swiper(swiperEl, {
+      ...swiperSettingsCol1Half,
+      ...swiperOptionsAutoplay, // autoplayË®≠ÂÆö„ÇíËøΩÂä†
+      loop: slideCount > swiperSettingsCol1Half.slidesPerView, // „Çπ„É©„Ç§„ÉâÊï∞„ÅåÂ§ö„ÅÑÂ†¥Âêà„ÅÆ„Åø„É´„Éº„Éó
+      navigation: {
+        nextEl: swiperEl.querySelector('.swiper-button-next'), // ÂêÑ„Çπ„É©„Ç§„ÉÄ„Éº„Å´ÂØæ„Åó„Å¶Ê≠£„Åó„ÅÑ„Éú„Çø„É≥„Çí‰ΩøÁî®
+        prevEl: swiperEl.querySelector('.swiper-button-prev'),
+      },
+      pagination: { // 1„Éö„Éº„Ç∏„Å´Ë§áÊï∞ÂÖ±ÈÄö„Çπ„ÉØ„Ç§„Éë„Éº„Åå„ÅÇ„ÇãÂ†¥Âêà„ÄÅ„Éö„Éº„Ç∏ÈÄÅ„Çä„Çí„Å§„Åë„ÇãÂ†¥Âêà„ÅØswiper„ÇíË≠òÂà•„Åô„Çã„Åü„ÇÅ„ÅÆID„ÅåÂøÖË¶Å
+        el: `#${swiperEl.id} .swiper-pagination`, // ÂêÑ„Çπ„É©„Ç§„ÉÄ„Éº„ÅÆpagination„ÇíÊåáÂÆö
+        clickable: true, // „Éâ„ÉÉ„Éà„Çí„ÇØ„É™„ÉÉ„ÇØÂèØËÉΩ„Å´„Åô„Çã
+      }
+    });
+  });
+}
+
+
+// „Çπ„É©„Ç§„ÉâÂπÖ„ÇíÊï¥Êï∞„Å´Ë®≠ÂÆö„Åô„ÇãÈñ¢Êï∞
+// ÁΩ´Á∑ö„Éá„Ç∂„Ç§„É≥„ÅÆÂ†¥Âêà„ÄÅ„É™„Çµ„Ç§„Ç∫ÊôÇ„ÄÅÊ®™ÂπÖ„Å´Á´ØÊï∞„Åå„ÅÇ„Çã„Å®„Çπ„É©„Ç§„ÉâÂπÖ„ÅÆ„Éú„Éº„ÉÄ„Éº„ÅåË°®Á§∫„Åï„Çå„Å™„ÅÑ„Åì„Å®„Åå„ÅÇ„Çã
+function setSlideWidthsToInteger() {
+  const slides = document.querySelectorAll('.swiper-slide');
+  slides.forEach(slide => {
+    const width = Math.floor(slide.offsetWidth);
+    slide.style.width = `${width}px`;
+  });
+}
+
+// ranking_list
+if (document.querySelectorAll('.js-swiper-settings-ranking-top').length > 0) {
+  const swiperSettingsRankingTop = {
+    slidesPerGroup: 5, //5Êûö„Åö„Å§„Çπ„É©„Ç§„Éâ
+    slidesPerView: 5,
+    // spaceBetween: 10,
+    spaceBetween: 7,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    loop: true,
+    pagination: {
+      el: ".swiper-pagination",
+      type: "fraction",
+    },
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      1701: {
+        slidesPerGroup: 5,
+        slidesPerView: 5,
+      },
+      1501: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      1216: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+      },
+      1001: {
+        slidesPerGroup: 2,
+        slidesPerView: 2,
+      },
+      821: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+        spaceBetween: 10,
+        // freeMode: true,
+        // pagination: false,
+        scrollbar: {
+          el: '.swiper-scrollbar',
+          hide: false,
+        },
+      },
+      769: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+        spaceBetween: 10,
+      },
+      661: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+        spaceBetween: 10,
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2, // „É¨„Ç§„Ç¢„Ç¶„ÉàÁöÑ„Å´„Åì„Çå„ÅØ2ÂÄã‰∏¶„Å≥
+        spaceBetween: 10,
+      },
+    }
+  };
+
+  document.querySelectorAll('.js-swiper-settings-ranking-top').forEach((swiperEl, index) => {
+    // „Çπ„É©„Ç§„Éâ„ÅÆÁ∑èÊï∞„ÇíÂèñÂæó
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+    // Swiper„ÅÆË®≠ÂÆö
+    const swiperInstance = new Swiper(swiperEl, {
+      ...swiperSettingsRankingTop,
+      navigation: {
+        nextEl: `#${swiperEl.id} .swiper-button-next`,
+        prevEl: `#${swiperEl.id} .swiper-button-prev`,
+      },
+      pagination: {
+        el: `#${swiperEl.id} .swiper-pagination`,
+        type: 'fraction',
+      },
+      loop: slideCount > swiperSettingsRankingTop.slidesPerView, // „Çπ„É©„Ç§„Éâ„ÅÆÊï∞„Ååloop„ÅÆÂøÖË¶ÅÊï∞„Çà„ÇäÂ§ö„ÅÑÂ†¥Âêà„Å´true
+    });
+  });
+}
+
+
+// product_list checked
+if (document.querySelectorAll('.swiper.p-swiper-checked-product').length > 0) {
+  const swiperCheckedProduct = new Swiper('.swiper.p-swiper-checked-product', {
+    slidesPerView: 3.7,
+    spaceBetween: 25,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '.swiper.p-swiper-checked-product .swiper-button-next',
+      prevEl: '.swiper.p-swiper-checked-product .swiper-button-prev',
+    },
+    loop: false,
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      1501: { slidesPerView: 3.5 },
+      1216: { slidesPerView: 2.5 },
+      1: { slidesPerView: 2.3 },
+    }
+  });
+
+}
+
+// product diff
+if (document.querySelectorAll('.swiper.p-swiper-product-diff__tbody').length > 0) {
+  // Swiper„ÅÆÂàùÊúüÂåñ
+
+  const swiperProductDiffOptions = {
+    slidesPerView: 5.5,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    freeMode: {
+      enabled: false,
+      momentumRatio: 0.3,
+      momentumVelocityRatio: 0.35,
+    },
+    navigation: {
+      nextEl: '.swiper.p-swiper-product-diff__tbody .swiper-button-next',
+      prevEl: '.swiper.p-swiper-product-diff__tbody .swiper-button-prev',
+    },
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      1501: { slidesPerView: 5.5 },
+      1216: { slidesPerView: 4.5 },
+      1001: { slidesPerView: 3.5 },
+      661: { slidesPerView: 2.5 },
+      1: { slidesPerView: 2.3 },
+    }
+  }
+
+
+
+  let swiperProductDiff = new Swiper('.swiper.p-swiper-product-diff__tbody', swiperProductDiffOptions);
+
+  // Swiper„ÅÆ„Çπ„É©„Ç§„Éâ„ÅåÂ§âÊõ¥„Åï„Çå„Åü„Å®„Åç„ÅÆÂá¶ÁêÜ
+  swiperProductDiff.on('slideChange', function () {
+    const $nextButton = document.querySelector('.swiper.p-swiper-product-diff__tbody .swiper-button-next');
+    const $swiperProductDiffElement = document.querySelector('.swiper.p-swiper-product-diff__tbody');
+    // swiperÂè≥Á´Ø„ÅÆ„Ç∞„É©„Éá„Éº„Ç∑„Éß„É≥ÊúâÁÑ°
+    if ($nextButton.classList.contains('swiper-button-disabled')) {
+      $swiperProductDiffElement.classList.add('no-gradient');
+    } else {
+      $swiperProductDiffElement.classList.remove('no-gradient');
+    }
+  });
+
+  // È´ò„Åï„ÇíÊèÉ„Åà„ÇãÈñ¢Êï∞
+  function setEqualHeight() {
+    // „Éö„Éº„Ç∏„ÅÆ load „Ç§„Éô„É≥„Éà„Å® resize „Ç§„Éô„É≥„Éà„Å´Èñ¢Êï∞„Çí„Éê„Ç§„É≥„Éâ
+    window.addEventListener('load', handleHeightAlignment);
+    window.addEventListener('resize', handleHeightAlignment);
+
+    function handleHeightAlignment() {
+      // ‰∏ÄÊó¶Êó¢Â≠ò„ÅÆÈ´ò„ÅïË®≠ÂÆö„Çí„ÇØ„É™„Ç¢
+      document.querySelectorAll('.p-diff__td:not(.p-diff-spec__head), .p-swiper-product-diff__thead div:not(.p-diff-spec__head)').forEach(function (element) {
+        element.style.height = '';
+      });
+
+      // ÂêÑ .swiper-slide ÂÜÖ„ÅÆ .p-diff__td „ÅÆÈ´ò„Åï„ÇíÊèÉ„Åà„Çã
+      document.querySelectorAll('.swiper-slide').forEach(function (slide) {
+        slide.querySelectorAll('.p-diff__td').forEach(function (divElement, index) {
+          if (divElement.classList.contains('p-diff-spec__head')) return; // È´ò„ÅïË™øÊï¥ÂØæË±°Â§ñ
+
+          var allDivsWithSameIndex = document.querySelectorAll(`.swiper-slide .p-diff__td:nth-child(${index + 1})`);
+          var maxHeight = 0;
+
+          allDivsWithSameIndex.forEach(function (siblingDiv) {
+            if (!siblingDiv.classList.contains('p-diff-spec__head')) {
+              maxHeight = Math.max(maxHeight, siblingDiv.offsetHeight);
+            }
+          });
+
+          allDivsWithSameIndex.forEach(function (siblingDiv) {
+            if (!siblingDiv.classList.contains('p-diff-spec__head')) {
+              siblingDiv.style.height = `${maxHeight + 1}px`; // 1pxË£úÊ≠£
+            }
+          });
+        });
+      });
+
+      // .p-swiper-product-diff__thead „ÅÆÂ≠êË¶ÅÁ¥†„ÅÆÈ´ò„Åï„ÇíÊèÉ„Åà„Çã
+      document.querySelectorAll('.p-swiper-product-diff__thead').forEach(function (thead) {
+        thead.querySelectorAll('div').forEach(function (divElement, index) {
+          if (divElement.classList.contains('p-diff-spec__head')) return; // È´ò„ÅïË™øÊï¥ÂØæË±°Â§ñ
+
+          var allDivsWithSameIndex = document.querySelectorAll(`.p-swiper-product-diff__thead div:nth-child(${index + 1}), .swiper-slide .p-diff__td:nth-child(${index + 1})`);
+          var maxHeight = 0;
+
+          allDivsWithSameIndex.forEach(function (siblingDiv) {
+            if (!siblingDiv.classList.contains('p-diff-spec__head')) {
+              maxHeight = Math.max(maxHeight, siblingDiv.clientHeight);
+            }
+          });
+
+          allDivsWithSameIndex.forEach(function (siblingDiv) {
+            if (!siblingDiv.classList.contains('p-diff-spec__head')) {
+              siblingDiv.style.height = `${maxHeight + 1}px`; // 1pxË£úÊ≠£
+            }
+          });
+        });
+      });
+    }
+
+  }
+
+  // È´ò„Åï„ÇíÊèÉ„Åà„ÇãÈñ¢Êï∞„ÇíÂÆüË°å
+  setEqualHeight();
+
+  document.addEventListener('DOMContentLoaded', function () {
+
+    // order„Çí‰ªò‰∏é
+    document.querySelectorAll('.swiper.p-swiper-product-diff__tbody .swiper-slide').forEach(function (element, index) {
+      element.style.order = index + 1;
+    });
+
+    // ÁßªÂãï„Éú„Çø„É≥„ÅÆÁä∂ÊÖã„ÇíÊõ¥Êñ∞„Åô„ÇãÈñ¢Êï∞
+    function updateButtonStates() {
+      document.querySelectorAll('.swiper.p-swiper-product-diff__tbody .swiper-slide').forEach(function (element) {
+        const order = parseInt(element.style.order);
+        const moveLeftButton = element.querySelector('.js-btn-diff-move-left');
+        const moveRightButton = element.querySelector('.js-btn-diff-move-right');
+
+        if (order === 1) {
+          moveLeftButton.classList.add('is-disabled');
+        } else {
+          moveLeftButton.classList.remove('is-disabled');
+        }
+
+        const maxOrder = document.querySelectorAll('.swiper.p-swiper-product-diff__tbody .swiper-slide').length;
+        if (order === maxOrder) {
+          moveRightButton.classList.add('is-disabled');
+        } else {
+          moveRightButton.classList.remove('is-disabled');
+        }
+      });
+    }
+
+    // Âàó„ÇíÂâäÈô§Âæå„ÅÆ„Éä„Éì„Ç≤„Éº„Ç∑„Éß„É≥„Éú„Çø„É≥„ÅÆË°®Á§∫„ÅÆÊúâÁÑ°
+    function updateNavigationButtons() {
+      const slidesPerView = swiperProductDiff.params.slidesPerView;
+      // Ë°®Á§∫„Åï„Çå„Å¶„ÅÑ„ÇãDOMË¶ÅÁ¥†„ÅÆ„Çπ„É©„Ç§„ÉâÊï∞„ÇíÂèñÂæó
+      const visibleSlideCount = document.querySelectorAll('.swiper-slide').length;
+
+      // „Çπ„É©„Ç§„ÉâÊï∞„ÅåslidesPerView„Çà„ÇäÂ§ö„Åë„Çå„Å∞„Éä„Éì„Ç≤„Éº„Ç∑„Éß„É≥„Éú„Çø„É≥„ÇíË°®Á§∫
+      if (slidesPerView >= 3.5) {
+        if (visibleSlideCount > slidesPerView) {
+          document.querySelector('.swiper-button-next').style.display = 'block';
+          document.querySelector('.swiper-button-prev').style.display = 'block';
+        } else {
+          document.querySelector('.swiper-button-next').style.display = 'none';
+          document.querySelector('.swiper-button-prev').style.display = 'none';
+        }
+      } else {
+        document.querySelector('.swiper-button-next').style.display = 'none';
+        document.querySelector('.swiper-button-prev').style.display = 'none';
+      }
+    }
+
+    // È†ÜÁï™„ÇíÂÜçÂâ≤„ÇäÂΩì„Å¶„Åô„ÇãÈñ¢Êï∞
+    function reorderSlides() {
+      const slides = document.querySelectorAll('.swiper.p-swiper-product-diff__tbody .swiper-slide');
+      slides.forEach((slide, index) => {
+        slide.style.order = index + 1;
+      });
+      updateButtonStates();
+    }
+
+
+    // Âè≥„Å∏ÁßªÂãï
+    document.querySelectorAll('.js-btn-diff-move-right').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const element = button.closest('.swiper.p-swiper-product-diff__tbody .swiper-slide');
+        const currentOrder = parseInt(element.style.order);
+        const siblings = document.querySelectorAll('.swiper-slide');
+
+        siblings.forEach(function (sibling) {
+          const siblingOrder = parseInt(sibling.style.order);
+          if (siblingOrder === currentOrder + 1) {
+            sibling.style.order = siblingOrder - 1;
+          }
+        });
+
+        element.style.order = currentOrder + 1;
+        updateButtonStates();
+      });
+    });
+
+    // Â∑¶„Å∏ÁßªÂãï
+    document.querySelectorAll('.js-btn-diff-move-left').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const element = button.closest('.swiper.p-swiper-product-diff__tbody .swiper-slide');
+        const currentOrder = parseInt(element.style.order);
+        const siblings = document.querySelectorAll('.swiper-slide');
+
+        siblings.forEach(function (sibling) {
+          const siblingOrder = parseInt(sibling.style.order);
+          if (siblingOrder === currentOrder - 1) {
+            sibling.style.order = siblingOrder + 1;
+          }
+        });
+
+        element.style.order = currentOrder - 1;
+        updateButtonStates();
+      });
+    });
+
+    // ÂâäÈô§
+    document.querySelectorAll('.js-btn-diff-delete').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const element = button.closest('.swiper.p-swiper-product-diff__tbody .swiper-slide');
+        // Ë°®Á§∫„Åï„Çå„Å¶„ÅÑ„ÇãDOMË¶ÅÁ¥†„ÅÆ„Çπ„É©„Ç§„ÉâÊï∞„ÇíÂèñÂæó
+        const visibleSlideCount = document.querySelectorAll('.swiper.p-swiper-product-diff__tbody .swiper-slide').length;
+
+        if (visibleSlideCount <= 2) {
+          alert(' ÂïÜÂìÅÊØîËºÉ„Å´„ÅØÂïÜÂìÅ„ÇíÔºí„Å§‰ª•‰∏äÈÅ∏Êäû„Åô„ÇãÂøÖË¶Å„Åå„ÅÇ„Çä„Åæ„Åô„ÄÇ');
+          return;
+        }
+
+        // ÂâäÈô§„Åó„Å§„Å•„Åë„Å¶hidden„Ç®„É™„Ç¢„Å´ÊΩú„Å£„Å¶„Ç≥„É≥„Éà„É≠„Éº„É´‰∏çËÉΩ„Å´„Å™„Çã„ÅÆ„ÇíÂõûÈÅø
+        if (visibleSlideCount <= 4) {
+          // Swiper„ÇíÁ†¥Ê£Ñ„Åó„Å¶ÂÜçÂàùÊúüÂåñ
+          swiperProductDiff.destroy(true, true);
+          swiperProductDiff = new Swiper('.swiper.p-swiper-product-diff__tbody', swiperProductDiffOptions);
+          // console.log('ÂÜçÊßãÁØâ');
+        }
+
+        element.remove();
+        reorderSlides();
+        updateButtonStates();
+        updateNavigationButtons();
+
+      });
+    });
+
+    // ÂàùÂõû„ÅÆ„Éú„Çø„É≥Áä∂ÊÖã„ÅÆÊõ¥Êñ∞
+    updateButtonStates();
+  });
+
+
+  // „Çπ„É©„Ç§„ÉâÂπÖ„ÇíÊï¥Êï∞„Å´
+  setSlideWidthsToInteger();
+  swiperProductDiff.on('resize', setSlideWidthsToInteger);
+
+
+} // if end
+
+
+function adjustTableOrInitSwiper() {
+  if (document.querySelectorAll('.swiper.p-swiper-recommend-diff').length > 0) {
+
+    // Swiper„ÅÆÂàùÊúüÂåñ
+    const swiperTest = new Swiper('.swiper.p-swiper-recommend-diff', {
+      resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+      freeMode: {
+        enabled: false,
+        momentumRatio: 0.3,
+        momentumVelocityRatio: 0.35,
+      },
+      navigation: {
+        nextEl: '.swiper.p-swiper-recommend-diff .swiper-button-next',
+        prevEl: '.swiper.p-swiper-recommend-diff .swiper-button-prev',
+      },
+      breakpoints: { // min„ÅßË®≠ÂÆö
+        1501: { slidesPerView: 4 },
+        1216: { slidesPerView: 3 },
+        1001: { slidesPerView: 2 },
+        767: { slidesPerView: 1 },
+      }
+    });
+
+
+    // È´ò„Åï„ÇíÊèÉ„Åà„ÇãÈñ¢Êï∞
+    function setEqualHeight() {
+      // „Éö„Éº„Ç∏„ÅÆ load „Ç§„Éô„É≥„Éà„Å® resize „Ç§„Éô„É≥„Éà„Å´Èñ¢Êï∞„Çí„Éê„Ç§„É≥„Éâ
+      window.addEventListener('load', handleHeightAlignment);
+      window.addEventListener('resize', handleHeightAlignment);
+
+      function handleHeightAlignment() {
+        // ‰∏ÄÊó¶Êó¢Â≠ò„ÅÆÈ´ò„ÅïË®≠ÂÆö„Çí„ÇØ„É™„Ç¢
+        document.querySelectorAll('.p-diff__td, .thead .th').forEach(function (element) {
+          element.style.height = '';
+        });
+
+        // ÂêÑ .swiper-slide „Å´ÂØæ„Åó„Å¶Âá¶ÁêÜ„ÇíË°å„ÅÜ
+        document.querySelectorAll('.swiper-slide').forEach(function (slide) {
+          // ÂêÑ .swiper-slide ÂÜÖ„ÅÆ .p-diff__td Ë¶ÅÁ¥†„Å´ÂØæ„Åó„Å¶Âá¶ÁêÜ„ÇíË°å„ÅÜ
+          slide.querySelectorAll('.p-diff__td').forEach(function (divElement, index) {
+            // Âêå„Åò„Ç§„É≥„Éá„ÉÉ„ÇØ„Çπ„ÅÆË¶ÅÁ¥†„ÇíÂèñÂæó
+            var allDivsWithSameIndex = document.querySelectorAll('.swiper-slide .p-diff__td:nth-child(' + (index + 1) + ')');
+            var maxHeight = 0;
+
+            // Âêå„Åò„Ç§„É≥„Éá„ÉÉ„ÇØ„Çπ„ÅÆË¶ÅÁ¥†„ÅÆÈ´ò„Åï„ÇíÊØîËºÉ„Åó„Å¶ÊúÄÂ§ß„ÅÆÈ´ò„Åï„ÇíÂèñÂæó
+            allDivsWithSameIndex.forEach(function (siblingDiv) {
+              var height = siblingDiv.offsetHeight;
+              if (height > maxHeight) {
+                maxHeight = height;
+              }
+            });
+
+            // ÊúÄÂ§ß„ÅÆÈ´ò„Åï„ÇíÊåÅ„Å§ div Ë¶ÅÁ¥†„Å´ height Â±ûÊÄß„ÇíËøΩÂä†
+            allDivsWithSameIndex.forEach(function (siblingDiv) {
+              siblingDiv.style.height = maxHeight; // „Éú„Çø„É≥„ÅÆ‰ΩçÁΩÆ„Åå„Åö„Çå„Çã„ÅÆ„Åß1pxË£úÊ≠£
+            });
+          });
+        });
+
+        // .thead „ÅÆÂ≠êË¶ÅÁ¥†„Å´ÂØæ„Åó„Å¶„ÇÇÂêå„ÅòÂá¶ÁêÜ„ÇíË°å„ÅÜ
+        document.querySelectorAll('.thead').forEach(function (thead) {
+          thead.querySelectorAll('.th').forEach(function (thElement, index) {
+            // Âêå„Åò„Ç§„É≥„Éá„ÉÉ„ÇØ„Çπ„ÅÆË¶ÅÁ¥†„ÇíÂèñÂæó
+            var allDivsWithSameIndex = document.querySelectorAll('.thead .th:nth-child(' + (index + 1) + '), .swiper-slide .p-diff__td:nth-child(' + (index + 1) + ')');
+            var maxHeight = 0;
+
+            // Âêå„Åò„Ç§„É≥„Éá„ÉÉ„ÇØ„Çπ„ÅÆË¶ÅÁ¥†„ÅÆÈ´ò„Åï„ÇíÊØîËºÉ„Åó„Å¶ÊúÄÂ§ß„ÅÆÈ´ò„Åï„ÇíÂèñÂæó
+            allDivsWithSameIndex.forEach(function (siblingDiv) {
+              var height = siblingDiv.clientHeight;
+              if (height > maxHeight) {
+                maxHeight = height;
+              }
+            });
+
+            // ÊúÄÂ§ß„ÅÆÈ´ò„Åï„ÇíÊåÅ„Å§ div Ë¶ÅÁ¥†„Å´ height Â±ûÊÄß„ÇíËøΩÂä†
+            allDivsWithSameIndex.forEach(function (siblingDiv) {
+              siblingDiv.style.height = maxHeight + 1 + 'px'; // „Éú„Çø„É≥„ÅÆ‰ΩçÁΩÆ„Åå„Åö„Çå„Çã„ÅÆ„Åß1pxË£úÊ≠£
+            });
+          });
+        });
+      }
+    }
+
+    // È´ò„Åï„ÇíÊèÉ„Åà„ÇãÈñ¢Êï∞„ÇíÂÆüË°å
+    setEqualHeight();
+
+  }
+}
+
+
+document.addEventListener('DOMContentLoaded', adjustTableOrInitSwiper);
+window.addEventListener('resize', adjustTableOrInitSwiper);
+
+
+
+// product detail modal thumnail col8 
+if (document.querySelectorAll('#p-swiper-product-modal-thumbnail').length > 0) {
+
+  const swiperProductDiff = new Swiper('#p-swiper-product-modal-thumbnail.swiper', {
+    slidesPerView: 8,
+    spaceBetween: 10,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '#p-swiper-product-modal-thumbnail .swiper-button-next',
+      prevEl: '#p-swiper-product-modal-thumbnail .swiper-button-prev',
+    },
+    pagination: {
+      el: '#p-swiper-product-modal-thumbnail .swiper-pagination',
+      type: 'fraction',
+    },
+    // loop: true,
+    watchOverflow: true,
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      1501: {
+        slidesPerView: 8,
+      },
+      1216: {
+        slidesPerView: 8,
+      },
+    }
+  });
+
+}
+
+// product detail col7
+if (document.querySelectorAll('.js-swiper-settings-col7').length > 0) {
+
+  const swiperSettingsCol7 = {
+    slidesPerGroup: 7,
+    slidesPerView: 7,
+    spaceBetween: 28,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    // loop: true,
+    // loopAdditionalSlides: 7,
+    watchOverflow: true,
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      1501: {
+        slidesPerGroup: 7,
+        slidesPerView: 7,
+        // loopAdditionalSlides: 7,
+      },
+      1216: {
+        slidesPerGroup: 6,
+        slidesPerView: 6,
+        // loopAdditionalSlides: 6,
+      },
+      1001: {
+        slidesPerGroup: 5,
+        slidesPerView: 5,
+        // loopAdditionalSlides: 5,
+      },
+      661: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+        // loopAdditionalSlides: 4,
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2.3,
+        // loopAdditionalSlides: 1,
+        spaceBetween: 10,
+      },
+    }
+  };
+
+  document.querySelectorAll('.js-swiper-settings-col7').forEach((swiperEl, index) => {
+    // „Çπ„É©„Ç§„Éâ„ÅÆÁ∑èÊï∞„ÇíÂèñÂæó
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+    // Swiper„ÅÆË®≠ÂÆö
+    const swiperInstance = new Swiper(swiperEl, {
+      ...swiperSettingsCol7,
+      navigation: {
+        nextEl: `#${swiperEl.id} .swiper-button-next`,
+        prevEl: `#${swiperEl.id} .swiper-button-prev`,
+      },
+      pagination: {
+        el: `#${swiperEl.id} .swiper-pagination`,
+        type: 'fraction',
+      },
+      loop: slideCount > swiperSettingsCol7.slidesPerView, // „Çπ„É©„Ç§„Éâ„ÅÆÊï∞„Ååloop„ÅÆÂøÖË¶ÅÊï∞„Çà„ÇäÂ§ö„ÅÑÂ†¥Âêà„Å´true
+    });
+  });
+}
+
+
+// common col6 top„Éö„Éº„Ç∏Áî®
+if (document.querySelectorAll('.js-swiper-settings-col6').length > 0) {
+  const swiperSettingsCol6 = {
+    initialSlide: 0,
+    slidesPerGroup: 6,
+    slidesPerView: 6,
+    resistanceRatio: 0,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    loop: false,
+    watchOverflow: true, //„Çπ„É©„Ç§„ÉâÊï∞„ÅåË∂≥„Çä„Å™„ÅÑÂ†¥Âêà„ÅØ„Çπ„É©„Ç§„ÉÄ„Éº„ÇíÁÑ°Âäπ„Å´„Åô„Çã
+    breakpoints: {
+      1500: {
+        slidesPerGroup: 6,
+        slidesPerView: 6,
+      },
+      1216: {
+        slidesPerGroup: 5,
+        slidesPerView: 5,
+      },
+      1001: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      661: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+        pagination: {
+          el: '.swiper-pagination',
+          type: 'bullets',
+          clickable: true,
+        },
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2.3,
+        spaceBetween: 10,
+      },
+    }
+  };
+  // „Äêtop„Éö„Éº„Ç∏Áî®„Äë
+  if (document.querySelectorAll('.view--pc.page--top').length > 0) {
+    const swiperTargets = [
+      '#p-swiper-top-recommend',
+      '#p-swiper-recently-viewed'
+    ];
+
+    let counts = [];
+
+    // ÂêÑ„Çª„É¨„ÇØ„Çø„ÉºÊØé„Å´slideÊï∞„ÇíÂèñÂæó
+    swiperTargets.forEach(selector => {
+      const targetElement = document.querySelector(selector);
+      if (!targetElement) {
+        counts.push(0); // Ë¶ÅÁ¥†„ÅåË¶ã„Å§„Åã„Çâ„Å™„Åë„Çå„Å∞„Ç´„Ç¶„É≥„Éà„ÅØ 0 „Å®„Åô„Çã
+        return;
+      }
+      const swiperSlides = targetElement.querySelectorAll('.swiper-slide');
+      counts.push(swiperSlides.length);
+    });
+
+    const totalSlideCount = counts.reduce((a, b) => a + b, 0);
+    // console.log("ÂêÑ„Çª„É¨„ÇØ„Çø„Éº„ÅÆ„Çπ„É©„Ç§„ÉâÊï∞:", counts);
+    // console.log("ÂêàË®à„Çπ„É©„Ç§„ÉâÊï∞:", totalSlideCount);
+
+    // ÂêàË®à„ÅßÂàÜÂ≤ê
+    if (totalSlideCount >= 7) {
+      // console.log("ÂêàË®à„Åå7‰ª•‰∏ä");
+      // swiperÈÅ©Áî®
+    } else { // ÂêàË®à„Åå6‰ª•‰∏ã„ÅÆÂ†¥Âêà
+      // console.log("ÂêàË®à„Åå6‰ª•‰∏ã„ÅÆÂ†¥Âêà„ÅÆÂá¶ÁêÜ");
+      swiperTargets.forEach(selector => {
+        const targetElement = document.querySelector(selector);
+        if (!targetElement) return;
+
+        const container = targetElement.closest('.p-swiper-top-recommends__container');
+        if (container) {
+          container.classList.add('has-no-swiper');
+        }
+      });
+      // „Åù„Çå„Åû„Çå„ÅÆ„Çπ„É©„Ç§„ÉâÊï∞„Å´Âøú„Åò„ÅüÂàÜÂ≤ê
+      if (counts[0] <= 3 && counts[1] <= 3) {
+        const targetElements = swiperTargets.map(selector => document.querySelector(selector));
+        targetElements.forEach(element => {
+          element?.querySelector('.swiper-wrapper')?.classList.add('is-col3');
+        });
+      } else if (counts[0] === 4 || counts[1] === 4) {
+        // „Å©„Å°„Çâ„Åã„Åå4„ÅÆÂ†¥Âêà„ÄÅ4„ÅÆÊñπ„Å´ is-col4„ÄÅ„ÇÇ„ÅÜ‰∏ÄÊñπ„Å´ is-col2 „ÇíËøΩÂä†
+        const targetElements = swiperTargets.map(selector => document.querySelector(selector));
+        const idx = counts.indexOf(4); // 4 „ÅåË¶ã„Å§„Åã„Å£„ÅüË¶ÅÁ¥†„ÅÆ„Ç§„É≥„Éá„ÉÉ„ÇØ„Çπ
+        targetElements[idx]?.querySelector('.swiper-wrapper')?.classList.add('is-col4');
+        targetElements[1 - idx]?.querySelector('.swiper-wrapper')?.classList.add('is-col2');
+      } else if (counts[0] === 5 || counts[1] === 5) {
+        // „Å©„Å°„Çâ„Åã„Åå5„ÅÆÂ†¥Âêà„ÄÅ5„ÅÆÊñπ„Å´ is-col5„ÄÅ„ÇÇ„ÅÜ‰∏ÄÊñπ„Å´ is-col1 „ÇíËøΩÂä†
+        const targetElements = swiperTargets.map(selector => document.querySelector(selector));
+        const idx = counts.indexOf(5); // 5 „ÅåË¶ã„Å§„Åã„Å£„ÅüË¶ÅÁ¥†„ÅÆ„Ç§„É≥„Éá„ÉÉ„ÇØ„Çπ
+        targetElements[idx]?.querySelector('.swiper-wrapper')?.classList.add('is-col5');
+        targetElements[1 - idx]?.querySelector('.swiper-wrapper')?.classList.add('is-col1');
+      }
+    }
+  }
+
+  //Ë¶™Ë¶ÅÁ¥†„Å´ has-no-swiper „ÇØ„É©„Çπ„ÇíÊåÅ„Åü„Å™„ÅÑ„ÇÇ„ÅÆ„Å†„Åë„ÇíÂèñÂæó
+  const swiperContainers = Array.from(document.querySelectorAll('.js-swiper-settings-col6'))
+    .filter(container => !container.closest('.has-no-swiper'));
+
+
+  // ÂêÑSwiper„Ç≥„É≥„ÉÜ„Éä„ÅÆID„Å´ÂØæÂøú„Åô„Çã„Éö„Éº„Ç∏„Éç„Éº„Ç∑„Éß„É≥„Çø„Ç§„Éó„ÇíÂÆöÁæ©
+  const paginationTypes = {
+    'p-swiper-top-recommend': 'bullets',
+    'p-swiper-recently-viewed': 'bullets',
+    // 'example-swiper-container-2': 'fraction', // ÂàÜÊï∞ÂΩ¢Âºè
+  };
+
+
+  swiperContainers.forEach((swiperEl) => {
+    // „Çπ„É©„Ç§„Éâ„ÅÆÁ∑èÊï∞„ÇíÂèñÂæó
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+    // data-space-between „ÅÆÂÄ§„ÇíÂèñÂæó
+    const spaceBetween = swiperEl.dataset.spaceBetween ? parseInt(swiperEl.dataset.spaceBetween, 10) : 28;
+
+    // Swiper„Ç≥„É≥„ÉÜ„Éä„ÅÆID„ÇíÂèñÂæó
+    const swiperId = swiperEl.id;
+
+    // ID„Å´ÂØæÂøú„Åô„Çã„Éö„Éº„Ç∏„Éç„Éº„Ç∑„Éß„É≥„Çø„Ç§„Éó„ÇíÂèñÂæóÔºà„Éá„Éï„Ç©„É´„Éà„ÅØ'bullets'Ôºâ
+    const paginationType = paginationTypes[swiperId] || 'bullets';
+
+    // Swiper„ÅÆË®≠ÂÆö
+    new Swiper(swiperEl, {
+      ...swiperSettingsCol6,
+      spaceBetween: spaceBetween,
+      navigation: {
+        nextEl: `#${swiperId} .swiper-button-next`,
+        prevEl: `#${swiperId} .swiper-button-prev`,
+      },
+      pagination: {
+        el: `#${swiperId} .swiper-pagination`,
+        type: paginationType,
+        clickable: paginationType === 'bullets', // 'bullets'„Çø„Ç§„Éó„ÅÆÂ†¥Âêà„ÅÆ„Åø„ÇØ„É™„ÉÉ„ÇØÂèØËÉΩ„Å´„Åô„Çã
+      },
+      loop: slideCount > swiperSettingsCol6.slidesPerView,
+    });
+  });
+
+}
+
+
+
+
+
+
+// col6
+if (document.querySelectorAll('#p-swiper-others-bought').length > 0) {
+
+  const swiperSettingsOthersBought = new Swiper('#p-swiper-others-bought.swiper', {
+    slidesPerGroup: 6,
+    slidesPerView: 6,
+    spaceBetween: 28,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '#p-swiper-others-bought .swiper-button-next',
+      prevEl: '#p-swiper-others-bought .swiper-button-prev',
+    },
+    watchOverflow: true, //„Çπ„É©„Ç§„ÉâÊï∞„ÅåË∂≥„Çä„Å™„ÅÑÂ†¥Âêà„ÅØ„Çπ„É©„Ç§„ÉÄ„Éº„ÇíÁÑ°Âäπ„Å´„Åô„Çã
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      1501: {
+        slidesPerGroup: 6,
+        slidesPerView: 6,
+      },
+      1216: {
+        slidesPerGroup: 5,
+        slidesPerView: 5,
+      },
+      1001: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      661: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2.3,
+        spaceBetween: 10,
+      },
+    }
+  });
+
+}
+
+
+// common col5
+if (document.querySelectorAll('.js-swiper-settings-col5').length > 0) {
+  const swiperSettingsCol5 = {
+    initialSlide: 0,
+    slidesPerGroup: 6,
+    slidesPerView: 6,
+    resistanceRatio: 0,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    loop: false,
+    watchOverflow: true, //„Çπ„É©„Ç§„ÉâÊï∞„ÅåË∂≥„Çä„Å™„ÅÑÂ†¥Âêà„ÅØ„Çπ„É©„Ç§„ÉÄ„Éº„ÇíÁÑ°Âäπ„Å´„Åô„Çã
+    breakpoints: {
+      1216: {
+        slidesPerGroup: 5,
+        slidesPerView: 5,
+      },
+      1001: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      661: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+        pagination: {
+          el: '.swiper-pagination',
+          type: 'bullets',
+          clickable: true,
+        },
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2.3,
+        spaceBetween: 10,
+      },
+    }
+  };
+
+  //Ë¶™Ë¶ÅÁ¥†„Å´ has-no-swiper „ÇØ„É©„Çπ„ÇíÊåÅ„Åü„Å™„ÅÑ„ÇÇ„ÅÆ„Å†„Åë„ÇíÂèñÂæó
+  const swiperContainers = Array.from(document.querySelectorAll('.js-swiper-settings-col5'))
+    .filter(container => !container.closest('.has-no-swiper'));
+
+
+  // ÂêÑSwiper„Ç≥„É≥„ÉÜ„Éä„ÅÆID„Å´ÂØæÂøú„Åô„Çã„Éö„Éº„Ç∏„Éç„Éº„Ç∑„Éß„É≥„Çø„Ç§„Éó„ÇíÂÆöÁæ©
+  const paginationTypes = {
+    'p-swiper-top-recommend': 'bullets',
+    'p-swiper-recently-viewed': 'bullets',
+    // 'example-swiper-container-2': 'fraction', // ÂàÜÊï∞ÂΩ¢Âºè
+  };
+
+
+  swiperContainers.forEach((swiperEl) => {
+    // „Çπ„É©„Ç§„Éâ„ÅÆÁ∑èÊï∞„ÇíÂèñÂæó
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+    // data-space-between „ÅÆÂÄ§„ÇíÂèñÂæó
+    const spaceBetween = swiperEl.dataset.spaceBetween ? parseInt(swiperEl.dataset.spaceBetween, 10) : 28;
+
+    // Swiper„Ç≥„É≥„ÉÜ„Éä„ÅÆID„ÇíÂèñÂæó
+    const swiperId = swiperEl.id;
+
+    // ID„Å´ÂØæÂøú„Åô„Çã„Éö„Éº„Ç∏„Éç„Éº„Ç∑„Éß„É≥„Çø„Ç§„Éó„ÇíÂèñÂæóÔºà„Éá„Éï„Ç©„É´„Éà„ÅØ'bullets'Ôºâ
+    const paginationType = paginationTypes[swiperId] || 'bullets';
+
+    // Swiper„ÅÆË®≠ÂÆö
+    new Swiper(swiperEl, {
+      ...swiperSettingsCol5,
+      spaceBetween: spaceBetween,
+      navigation: {
+        nextEl: `#${swiperId} .swiper-button-next`,
+        prevEl: `#${swiperId} .swiper-button-prev`,
+      },
+      pagination: {
+        el: `#${swiperId} .swiper-pagination`,
+        type: paginationType,
+        clickable: paginationType === 'bullets', // 'bullets'„Çø„Ç§„Éó„ÅÆÂ†¥Âêà„ÅÆ„Åø„ÇØ„É™„ÉÉ„ÇØÂèØËÉΩ„Å´„Åô„Çã
+      },
+      loop: slideCount > swiperSettingsCol5.slidesPerView,
+    });
+  });
+
+}
+
+
+// col4
+if (document.querySelectorAll('#p-swiper-special-gift').length > 0 &&
+  !(document.body.classList.contains('view--pc') && document.body.classList.contains('page--product-detail'))) {
+
+  const swiperSettingsCol4 = new Swiper('#p-swiper-special-gift.swiper', {
+    slidesPerGroup: 4,
+    slidesPerView: 4,
+    spaceBetween: 40,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '#p-swiper-special-gift .swiper-button-next',
+      prevEl: '#p-swiper-special-gift .swiper-button-prev',
+    },
+    pagination: {
+      el: '#p-swiper-special-gift .swiper-pagination',
+      type: 'fraction',
+    },
+    loop: false,
+    watchOverflow: true,
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      1501: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      1216: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      1001: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+      },
+      661: {
+        slidesPerGroup: 2,
+        slidesPerView: 2,
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2.3,
+        spaceBetween: 15,
+      },
+    }
+  });
+
+}
+
+// col4
+if (document.querySelectorAll('.view--pc.page--product-detail #p-swiper-special-gift').length > 0) {
+
+  const swiperSettingsCol4 = new Swiper('#p-swiper-special-gift.swiper', {
+    slidesPerGroup: 4,
+    slidesPerView: 4,
+    spaceBetween: 40,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '#p-swiper-special-gift .swiper-button-next',
+      prevEl: '#p-swiper-special-gift .swiper-button-prev',
+    },
+    pagination: {
+      el: '#p-swiper-special-gift .swiper-pagination',
+      type: 'fraction',
+    },
+    loop: false,
+    watchOverflow: true, //„Çπ„É©„Ç§„ÉâÊï∞„ÅåË∂≥„Çä„Å™„ÅÑÂ†¥Âêà„ÅØ„Çπ„É©„Ç§„ÉÄ„Éº„ÇíÁÑ°Âäπ„Å´„Åô„Çã
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      1501: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+        spaceBetween: 40,
+      },
+      1216: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+        spaceBetween: 40,
+      },
+      // 1001: {
+      //   slidesPerGroup: 3,
+      //   slidesPerView: 3,
+      // },
+      // 661: {
+      //   slidesPerGroup: 2,
+      //   slidesPerView: 2,
+      // },
+      // 1: {
+      //   slidesPerGroup: 2,
+      //   slidesPerView: 2.25,
+      //   spaceBetween: 15,
+      // },
+    }
+  });
+
+}
+
+// col3
+if (document.querySelectorAll('#p-swiper-top-card-col3').length > 0) {
+
+  // Swiper„ÅÆÂü∫Êú¨Ë®≠ÂÆö
+  const swiperSettingsCol3 = {
+    slidesPerGroup: 1,
+    slidesPerView: 3,
+    spaceBetween: 25,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    watchOverflow: true,
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      // ÂøÖË¶Å„Å´Âøú„Åò„Å¶ËøΩÂä†
+    }
+  };
+
+  document.querySelectorAll('#p-swiper-top-card-col3').forEach((swiperEl, index) => {
+    // „Çπ„É©„Ç§„Éâ„ÅÆÁ∑èÊï∞„ÇíÂèñÂæó
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+
+    // Ëá™ÂãïÂÜçÁîü„Ç™„Éó„Ç∑„Éß„É≥ÔºàÂêÑË¶ÅÁ¥†„Åî„Å®„Å´Âà§ÂÆöÔºâ
+    const swiperOptionsAutoplay = swiperEl.classList.contains('is-autoplay') ? {
+      autoplay: {
+        delay: 4000,
+      },
+      speed: 500,
+    } : {};
+
+    // Swiper„ÅÆË®≠ÂÆö
+    const swiperInstance = new Swiper(swiperEl, {
+      ...swiperSettingsCol3,
+      ...swiperOptionsAutoplay, // autoplayË®≠ÂÆö„ÇíËøΩÂä†
+      loop: slideCount > swiperSettingsCol3.slidesPerView, // „Çπ„É©„Ç§„ÉâÊï∞„ÅåÂ§ö„ÅÑÂ†¥Âêà„ÅÆ„Åø„É´„Éº„Éó
+      navigation: {
+        nextEl: swiperEl.querySelector('.swiper-button-next'), // ÂêÑ„Çπ„É©„Ç§„ÉÄ„Éº„Å´ÂØæ„Åó„Å¶Ê≠£„Åó„ÅÑ„Éú„Çø„É≥„Çí‰ΩøÁî®
+        prevEl: swiperEl.querySelector('.swiper-button-prev'),
+      },
+      pagination: {
+        el: swiperEl.querySelector('.swiper-pagination'), // ÂêÑ„Çπ„É©„Ç§„ÉÄ„Éº„ÅÆpagination„ÇíÊåáÂÆö
+        type: 'fraction',
+      }
+    });
+  });
+}
+
+// col2
+if (document.querySelectorAll('.js-swiper-settings-col2').length > 0) {
+
+  const swiperSettingsCol2 = new Swiper('.js-swiper-settings-col2.swiper', {
+    slidesPerGroup: 2,
+    slidesPerView: 2,
+    spaceBetween: 10,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    navigation: {
+      nextEl: '.js-swiper-settings-col2 .swiper-button-next',
+      prevEl: '.js-swiper-settings-col2 .swiper-button-prev',
+    },
+    pagination: {
+      el: '.js-swiper-settings-col2 .swiper-pagination',
+    },
+    loop: true,
+    watchOverflow: true,
+  });
+
+}
+
+// common col2 ID„ÅÇ„Çä
+// if (document.querySelectorAll('.js-swiper-settings-col2').length > 0) {
+
+//   const swiperSettingsCol2 = {
+//     slidesPerGroup: 2,
+//     slidesPerView: 2,
+//     spaceBetween: 28,
+//     resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+//     navigation: {
+//       nextEl: '.swiper-button-next',
+//       prevEl: '.swiper-button-prev',
+//     },
+//     watchOverflow: true,
+//     pagination: {
+//       el: '.swiper-pagination',
+//       clickable: true, // „Éâ„ÉÉ„Éà„Çí„ÇØ„É™„ÉÉ„ÇØÂèØËÉΩ„Å´„Åô„Çã
+//     },
+//     breakpoints: { // min„ÅßË®≠ÂÆö
+//       1: {
+//         slidesPerGroup: 2,
+//         slidesPerView: 2,
+//         // loopAdditionalSlides: 1,
+//         spaceBetween: 10,
+//       },
+//     }
+//   };
+
+//   document.querySelectorAll('.js-swiper-settings-col2').forEach((swiperEl, index) => {
+//     // „Çπ„É©„Ç§„Éâ„ÅÆÁ∑èÊï∞„ÇíÂèñÂæó
+//     const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+//     // Swiper„ÅÆË®≠ÂÆö
+//     const swiperInstance = new Swiper(swiperEl, {
+//       ...swiperSettingsCol2,
+//       navigation: {
+//         nextEl: `#${swiperEl.id} .swiper-button-next`,
+//         prevEl: `#${swiperEl.id} .swiper-button-prev`,
+//       },
+//       pagination: {
+//         el: `#${swiperEl.id} .swiper-pagination`,
+//       },
+//       loop: slideCount > swiperSettingsCol2.slidesPerView, // „Çπ„É©„Ç§„Éâ„ÅÆÊï∞„Ååloop„ÅÆÂøÖË¶ÅÊï∞„Çà„ÇäÂ§ö„ÅÑÂ†¥Âêà„Å´true
+//     });
+//   });
+// }
+
+// col1 common
+if (document.querySelectorAll('.js-swiper-settings-col1').length > 0) {
+
+  // Swiper„ÅÆÂü∫Êú¨Ë®≠ÂÆö
+  const swiperSettingsCol1 = {
+    slidesPerGroup: 1,
+    slidesPerView: 1,
+    spaceBetween: 0,
+    resistanceRatio: 0, // „Éê„Ç¶„É≥„Çπ‰∏çÂèØ
+    watchOverflow: true,
+    breakpoints: { // min„ÅßË®≠ÂÆö
+      // ÂøÖË¶Å„Å´Âøú„Åò„Å¶ËøΩÂä†
+    }
+  };
+
+  document.querySelectorAll('.js-swiper-settings-col1').forEach((swiperEl, index) => {
+    // „Çπ„É©„Ç§„Éâ„ÅÆÁ∑èÊï∞„ÇíÂèñÂæó
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+
+    // Ëá™ÂãïÂÜçÁîü„Ç™„Éó„Ç∑„Éß„É≥ÔºàÂêÑË¶ÅÁ¥†„Åî„Å®„Å´Âà§ÂÆöÔºâ
+    const swiperOptionsAutoplay = swiperEl.classList.contains('is-autoplay') ? {
+      autoplay: {
+        delay: 4000,
+      },
+      speed: 500,
+    } : {};
+
+    // Swiper„ÅÆË®≠ÂÆö
+    const swiperInstance = new Swiper(swiperEl, {
+      ...swiperSettingsCol1,
+      ...swiperOptionsAutoplay, // autoplayË®≠ÂÆö„ÇíËøΩÂä†
+      loop: slideCount > swiperSettingsCol1.slidesPerView, // „Çπ„É©„Ç§„ÉâÊï∞„ÅåÂ§ö„ÅÑÂ†¥Âêà„ÅÆ„Åø„É´„Éº„Éó
+      navigation: {
+        nextEl: swiperEl.querySelector('.swiper-button-next'), // ÂêÑ„Çπ„É©„Ç§„ÉÄ„Éº„Å´ÂØæ„Åó„Å¶Ê≠£„Åó„ÅÑ„Éú„Çø„É≥„Çí‰ΩøÁî®
+        prevEl: swiperEl.querySelector('.swiper-button-prev'),
+      },
+      pagination: {
+        el: `#${swiperEl.id} .swiper-pagination`, // ÂêÑ„Çπ„É©„Ç§„ÉÄ„Éº„ÅÆpagination„ÇíÊåáÂÆö
+      }
+    });
+  });
+}
+
+
+”ò¿ŸÚ   Â         ∏OÄ      document   #•ç      querySelectorAll    „2i      .swiper.p-swiper-top-kv-banner     ÈØ≠=      swiperCheckedProduct   {‚öô      Swiper     ƒ
+ëé      slidesPerView      z¡≤S      auto   é◊›÷      loopAdditionalSlides   •—ﬂ      centeredSlides	     e™»`      loop
+   I†y€      autoplay   ãC±¿      delay      y4§       speed      th
+      navigation     :@⁄T      nextEl     
+.`+2      .swiper.p-swiper-top-kv-banner .swiper-button-next     kä06      prevEl     D:˙Ï2      .swiper.p-swiper-top-kv-banner .swiper-button-prev     !'Å
+      pagination     ç—òù1      .swiper.p-swiper-top-kv-banner .swiper-pagination      Ó1Ä	      clickable      ì#ï      breakpoints    ~Ô]      spaceBetween   ‰†;!      .swiper.p-swiper-top-kv-banner-sp      C{>È      swiperProductDiff      Cj∂Ñ(      .swiper.p-swiper-top-kv-banner-sp.swiper   'hc,      slidesPerGroup     ÔÈ£      resistanceRatio    <°`≠5      .swiper.p-swiper-top-kv-banner-sp .swiper-button-next      §€œÑ5      .swiper.p-swiper-top-kv-banner-sp .swiper-button-prev      ¸îñ≠      watchOverflow       :ˆêÒ      .p-swiper-top-ranking-sp!   –Ìç      .p-swiper-top-ranking-sp.swiper"    ÔT≥+      .p-swiper-top-ranking-sp .swiper-pagination#    πwÉ‘      .js-swiper-settings-col1half$   HWH$      swiperSettingsCol1Half%     >prb      initialSlide&   ÖΩ      preloadImages'      ì|=      lazy(   «“∫õ      loadPrevNext)   éÌ(0      .js-swiper-settings-col1half .swiper-button-next*   JúÑ©0      .js-swiper-settings-col1half .swiper-button-prev+   ÏÄ/      .js-swiper-settings-col1half .swiper-pagination,    ∫ˆë√      swiperEl-   `∏
+      slideCount.     …Ë       .swiper-slide/      |Ù√Ÿ      swiperOptionsAutoplay0       Ÿ∂z	      classList1      µœê^      contains2   {s˙•      is-autoplay3    ˝Gx%      swiperInstance4     ÿ1:Ú      querySelector5      ·£ﬂÈ      .swiper-button-next6    ¿íØÍ      .swiper-button-prev7    ¬4AJ       .swiper-pagination8    ‰∑ÏH      setSlideWidthsToInteger9    W≈:∑      slides:     ˇõ…‰      slide;      ÎƒJ˚      width<      `-Ñó      floor=      ≥Z÷¶      offsetWidth>    :õ¿⁄      .js-swiper-settings-ranking-top?    ôª™7      swiperSettingsRankingTop@   Ù0∫…      .swiper-paginationF     )9(	      scrollbarG      ?›°      .swiper-scrollbarH      üvÙ}      hideK   A∑˚y       .swiper-button-nextL   ˚gíæ       .swiper-button-prevM   Œì€ª       .swiper.p-swiper-checked-productN   ç∑G@4      .swiper.p-swiper-checked-product .swiper-button-nextO   —éõö4      .swiper.p-swiper-checked-product .swiper-button-prevP   ÆÅ<$      .swiper.p-swiper-product-diff__tbodyQ   ÷ΩΩ      swiperProductDiffOptionsR   ]˜∏’      freeModeS   hË?D      enabledT    éÏˆt      momentumRatioU      ¶CÛV      momentumVelocityRatioV      dz∆˝8      .swiper.p-swiper-product-diff__tbody .swiper-button-nextW   QwGÊ8      .swiper.p-swiper-product-diff__tbody .swiper-button-prevX   æ )L      slideChangeY    zº˚      $nextButtonZ    ”ßz      $swiperProductDiffElement[      6ó∆o      swiper-button-disabled\     + //      no-gradient]    *N∑∆      remove^     ú7›Ù      setEqualHeight_     ¯2áâ      window`      rO      addEventListenera   2áU)      loadb   ÅÉ˜      handleHeightAlignmentc      ?/$_      resized     ◊dëÅ^      .p-diff__td:not(.p-diff-spec__head), .p-swiper-product-diff__thead div:not(.p-diff-spec__head)e     ∑…≈      heightf     ¨¶LÑ      .p-diff__tdg    øê„´
+      divElementh     F·º      p-diff-spec__headi      ·Un      allDivsWithSameIndexj   Y∂{V$      .swiper-slide .p-diff__td:nth-child(k   Ç⁄Œá	      maxHeightl      Äw*á
+      siblingDivm     Kk.      maxn    Bãwå      offsetHeighto   }
+q      .p-swiper-product-diff__theadp      >°¯Q      theadq      ú≥ÊŸ      divr    Ω	<!,      .p-swiper-product-diff__thead div:nth-child(s   –VîH'      ), .swiper-slide .p-diff__td:nth-child(t    À˙∏      clientHeightu   KjH      DOMContentLoadedv   µ,∏2      .swiper.p-swiper-product-diff__tbody .swiper-slidew     vÕÜ      orderx      «⁄bπ      updateButtonStatesy     ÂJ&≈      moveLeftButtonz     . d9      .js-btn-diff-move-left{     9q”      moveRightButton|    XH)u      .js-btn-diff-move-right}    ›<˝Å      is-disabled~    W'>∑      maxOrder   u—÷ƒ      updateNavigationButtonsÄ    ÀÀ&<      paramsÅ     Fê^X      visibleSlideCountÇ      e}ü      displayÉ    ü‡˚Å      blockÑ      ,Ω      noneÖ   íÈ      reorderSlidesÜ      ˙U~      buttoná     ü™‚X      clickà      /ﬂ‰ï      closestâ    ‚ ©      currentOrderä   Ã–òs      siblingsã   jl¯      siblingå    º1!      siblingOrderç   \v>f      .js-btn-diff-deleteé    “Ô¢Z      alertè      |ÖÛ(        FU¡T‘kèk0o0FU¡Tí0ˇd0ÂN
+NxêûbY0ã0≈_ÅâL0B0ä0~0Y00ê   ŒÛ˝      destroyë    ä¬«ø      adjustTableOrInitSwiperí    Uê-?      .swiper.p-swiper-recommend-diffì    )ù3
+      swiperTestî     ¸03      .swiper.p-swiper-recommend-diff .swiper-button-nextï    ´°ó3      .swiper.p-swiper-recommend-diff .swiper-button-prevó    ¨Ài…      .p-diff__td, .thead .thò    ”2vˆ      .theadô     ¡;wA      .thö    Ÿ0™÷	      thElementõ      ≠öE      .thead .th:nth-child(ú      )äÉ!      #p-swiper-product-modal-thumbnailù      úö›:(      #p-swiper-product-modal-thumbnail.swiperû   uï)5      #p-swiper-product-modal-thumbnail .swiper-button-nextü      ø∑5      #p-swiper-product-modal-thumbnail .swiper-button-prev†      ´Xﬂ{4      #p-swiper-product-modal-thumbnail .swiper-pagination°   ´Ò˝˘      .js-swiper-settings-col7¢   Ã·≈E      swiperSettingsCol7£     Úw∆[      .js-swiper-settings-col6§   Ö[˝„      swiperSettingsCol6¶     ñåR      bulletsß    ùçSZ      .view--pc.page--top®    ,˜/      swiperTargets©      HA	â      #p-swiper-top-recommend™    ãE¯B      #p-swiper-recently-viewed´      9Ÿ´      counts¨      _l$      selector≠   áN+      targetElementÆ      Ñu2      pushØ   W      swiperSlides∞   Ò´˙2      totalSlideCount±    ?ª
+      reduce≤     -‚
+Ë	      container≥      vıÈ#      .p-swiper-top-recommends__container¥    (n ß      has-no-swiperµ      Çªjx      targetElements∂     9Ã      map∑    GYË      .swiper-wrapper∏    ¡	R      is-col3π    “≥Lg      idx∫    ⁄Eú¡      indexOfª    ^ji      is-col4º    êÃ≥      is-col2Ω    ‰P      is-col5æ    3˝ré      is-col1ø    ±§&‡      swiperContainers¿   >	≈      filter¡     …å„x      .has-no-swiper¬     ´¿ñø      paginationTypes√    LÍ\      p-swiper-top-recommendƒ     –Ü      p-swiper-recently-viewed≈   ^]ò      dataset∆    I#J∆      swiperId«   u_Ü      paginationType»     ‡!M7      #p-swiper-others-bought…    ∂SÓ      swiperSettingsOthersBought      &I≠      #p-swiper-others-bought.swiperÀ     ?ç˙w+      #p-swiper-others-bought .swiper-button-nextÃ    éÑ*x+      #p-swiper-others-bought .swiper-button-prevÕ    9˛éΩ      .js-swiper-settings-col5Œ   >’4Ç      swiperSettingsCol5œ     ¯¯      #p-swiper-special-gift–     òh;      body—   7qæã      view--pc“   º±/      page--product-detail”   ˜Nl       swiperSettingsCol4‘     ÆCT      #p-swiper-special-gift.swiper’      Øøì¡*      #p-swiper-special-gift .swiper-button-next÷     dN*      #p-swiper-special-gift .swiper-button-prev◊     ¬6	&)      #p-swiper-special-gift .swiper-paginationÿ      _¨dB5      .view--pc.page--product-detail #p-swiper-special-giftŸ      ÈNÎ˛      #p-swiper-top-card-col3⁄    Ë˙ÁÃ      swiperSettingsCol3€     ÷^§‘      .js-swiper-settings-col2‹   °tk      swiperSettingsCol2›     wäzS      .js-swiper-settings-col2.swiperﬁ    ˙‡ci,      .js-swiper-settings-col2 .swiper-button-nextﬂ   „‚9,      .js-swiper-settings-col2 .swiper-button-prev‡   è2˝+      .js-swiper-settings-col2 .swiper-pagination·    Âl6      .js-swiper-settings-col1‚   ZÓV	      swiperSettingsCol1„     õX¸      setSlideWidthsToInteger/<Â      ÔSÆÊ&      setEqualHeight/handleHeightAlignment/<Ê     B‘S(      setEqualHeight/handleHeightAlignment/</<Á    ◊Î*      setEqualHeight/handleHeightAlignment/</</<Ë     ËØï      updateButtonStates/<È   ∏zê¬      reorderSlides/<Ï    ì_5«>      adjustTableOrInitSwiper/setEqualHeight/handleHeightAlignment/<Ì     ≥Ë$ê@      adjustTableOrInitSwiper/setEqualHeight/handleHeightAlignment/</<Ó   SbàB      adjustTableOrInitSwiper/setEqualHeight/handleHeightAlignment/</</<Ô      j¯p      totalSlideCount<   û      targetElements<Ò     fÜ2      swiperContainers<     :   	  d   :           å   Ô%,â                                                                                                                                        !                 "                 #                 $      
+          %                 &                 '                 (                )                 *                 +                                                                                                                                                                                                                                                                   	                 
+      !                 !                                  $                %                 %                                  (                                 *                 +                 ,                 *                 .                 *                 0                 1                 *                 *                4                 5                6                 7                 *                9                 :                ;                 <                 *                >                 ?                                                    B           ,      C                                  E               F           -      G                 F           .      F           /      J                 F                L           0      L           1      F                O           2      F                Q           3      E           4      E           5      T                                                    W           6      W           7      Y                                                                      ]           8      ^                                                    a           9      b                 ≥Oåc         8  êë  ê                             9               :               ;                              ^  ì                b                               u                :              g  ’   i  k  P            l  e               l               p              ö  ’   i  k  P            l  e               l                                                             $  P             ,  ’                -  /  3                ?  P             ,  ’                -  3                               P^  Q  P              b                               u                :              g  ’   i  k  P             l               l               p              g  ’   i  k  P             l               l                               Y  Z                 x  P  PÖ  P                             u                w  y  {  ~                                 Å                               9               :  ’                u   ’                Ü  P                             u   â  Pä               ã               å               Ü  P                             u   â  Pä               ã               å               Ü  P                             u   Å                               ¢  P             ,  ’                -  3               §  Pø  ¬  P            ´  P®  ∞               ¨               ≠  Ø               a  b               ¨               ≠  ≤               µ               ¨               u                µ  π               ¨               µ  π               ¨               ≤               ,               -    ∆  «               …               Œ  Pø  ¬  P             ≤               ,               -    ∆  «               ”               ”                ⁄  P             ,  ’                -  /  3               ‹                ‚  P             ,  ’                -  /  3  Ø¬0∞IÙ$KEÆ˙ö           R               S  T  U     
+                                                     	   -           	  
+                    †   Ä¯ˇ                       ï                         Ä¯ˇ              Ä¯ˇ   (             	    
+                              †   Ä¯ˇ                	       	    ï "     F       %      &  '      	        
+           (            )    *     	    ï +            †   Ä¯ˇ   
+     
+                        
+           
+    ï      (              	                 5    6         ï @  ﬂ  û                       Ä¯ˇ      Ä¯ˇ             Ä¯ˇ      Ä¯ˇ             Ä¯ˇ      Ä¯ˇ             Ä¯ˇ      Ä¯ˇ             F           ï G  H     '          Ä¯ˇ      Ä¯ˇ  
+    Ä¯ˇ   '         Ä¯ˇ      Ä¯ˇ  
+    Ä¯ˇ   '         Ä¯ˇ      Ä¯ˇ  
+    Ä¯ˇ   
+          
+    ï ﬂ                 	             N    O                        @                @          ffffff@            R              S  T  333333”?U  ffffff÷?        V    W                        @                @                @                @          ffffff@   #                           û    ü         ï †  ﬂ  û                       Ä¯ˇ              Ä¯ˇ   #                           5    6                      Ä¯ˇ      Ä¯ˇ             Ä¯ˇ      Ä¯ˇ             Ä¯ˇ      Ä¯ˇ             Ä¯ˇ      Ä¯ˇ   '          Ä¯ˇ  ffffff@  
+    Ä¯ˇ   
+          
+    ï ﬂ     (    %          	                 5    6                      Ä¯ˇ      Ä¯ˇ             Ä¯ˇ      Ä¯ˇ             Ä¯ˇ      Ä¯ˇ                   ï @  ﬂ  ¶       '         Ä¯ˇ  ffffff@  
+    Ä¯ˇ           ©      ™         √  ¶  ƒ  ¶     
+               ï ﬂ       #                         À    Ã                      Ä¯ˇ      Ä¯ˇ             Ä¯ˇ      Ä¯ˇ             Ä¯ˇ      Ä¯ˇ             Ä¯ˇ      Ä¯ˇ   '          Ä¯ˇ  ffffff@  
+    Ä¯ˇ   (   %          	                 5    6                      Ä¯ˇ      Ä¯ˇ             Ä¯ˇ      Ä¯ˇ                   ï @  ﬂ  ¶       '         Ä¯ˇ  ffffff@  
+    Ä¯ˇ      √  ¶  ƒ  ¶     
+               ï ﬂ    	   -               	                ’    ÷         ï ◊  ﬂ  û                       Ä¯ˇ      Ä¯ˇ             Ä¯ˇ      Ä¯ˇ             Ä¯ˇ      Ä¯ˇ             Ä¯ˇ      Ä¯ˇ   '          Ä¯ˇ  ffffff@      Ä¯ˇ	   -               	                ’    ÷         ï ◊  ﬂ  û              '         Ä¯ˇ      Ä¯ˇ  (    Ä¯ˇ   '         Ä¯ˇ      Ä¯ˇ  (    Ä¯ˇ                             
+   
+                        
+           
+    ï ﬂ     (                	               ﬁ    ﬂ     	    ï ‡                                 
+   
+                        
+               ï á&’™ç!´!:   ,     5⁄&‹  1               ‚      ﬂ   æ   ÊL   È   u L    úâ   ô   ≥¥   ‰æ   Ç   <	   
+   >   >   >   >   <   >   Ë>   <   >   <   >   <   î<   A<   A>   Ë  É ¥   ‰’ô   æ   ÊL   È   u L    úg   ô   ≥¥   ‰æ   Ç   <   >   >   >    <!   >   >   >"   <#   >   Ë>   Ë  É ¥   ‰’ô#   æ   ÊL   È$   u L    úU   ô)   ≥¥   ‰æ   Ç&   <'   >   >   >    <(   >   >   >"   Ë  É ¥   ‰’ô1   æ   ÊL   È)   u L    úÆ   ô7   ”*   <+   >   >,   >   
+      ¯?>   >-   <.   >/   
+>   >    >   >"   <0   >   <1   >   <2   >   Ë>   ∂   ‰æ   ÊL   È)   u ÊL3   Èo4   y ‰‘ôK   æ   ÊL   È5   u L    ú„   ôQ   ”6   <7   >   >   >   >    <8   >   >   <9   >   <:   •<;   A›<<   A¿<=   AÈ<>   A5<?   >   >   
+>   <@   >A   A<B   Aï<C   A<D   A>   ∂   ‰æ   ÊL   È5   u ÊL3   ÈoE   y ‰‘ôk   æ   ÊL   ÈF   u L    ú{   ôq   ≥¥   ‰æ   ÇF   <H   
+öôôôôô@>   >   >    <I   >   >   <J   ›<K   A¿<L   A<M   A>   Ë  É ¥   ‰’ô|   æ   ÊL   ÈN   u L    ú  ôÇ   ”O   ≥¥   ‰oP   ¥   ‰<Q   
+      @>   >    <R   >S   <T   >   <U   ›<V   A¿<W   AÈ<X   Aï<Y   A<Z   A>   ∂   ‰æ   ÇN   ƒ   Ë  É ∂   ‰ƒ   ÊL[   È\   o]   y ‰¡    y  ‰æ   ÊL^   È_   o`   y ‰æa    y  ‰ƒ   ÊL[   Èb   æa   y ‰‘ôú   æ   ÊL^   È_   æc   y ‰æd   ÊL^   Èb   æc   y ‰æ   ÊL   Èe   u L    úw   ô™   ≥¥   ‰æ   Çg   <h   >   
+>   >    <i   >   <j   >   >"   <k   ›<l   A¿<m   A>   Ë  É ¥   ‰’ôµ   æ   ÊL   Èn   u L    úü   ôª   ”o   <p   >   >   >   >    <q   >   >"   <r   ›<s   A¿<t   AÈ<u   Aï<v   A<w   A>   ∂   ‰æ   ÊL   Èn   u ÊL3   Èox   y ‰‘ôÕ   æ   ÊL   Èy   u L    ú<  ô”   ”z   ≥¥   ‰<{   >,   >   >   >    <|   >   >   >"   <}   ‹<~   A¿<   AÈ<Ä   Aï<Å   >   >   <Ç   >   A<É   A>   ∂   ‰æ   ÊL   ÈÑ   u L    ú(  ôÈ   ”Ö   ≥¥  ¥  ‰<Ü   ¥  ‰j    ∂   ‰¡  ÊL3   Èoá   y ‰ƒ   ÊLà   Èoâ   u ¥  ‰¡  "ú   ôÚ   õµ  ôÚ   ¡  ÊL3   Èoä   y ‰ƒ   M!û   ô¯   ‰ƒ   M!ô˙   úB   ô˚   ≥¥  ‰¡  ÊLå   Èoç   u ¥  ‰¡  ÊL3   Èoé   y ‰’õ6  ô  ƒ   Mü   ô  ‰ƒ   Mô  úÚ   ô  ≥¥  ¥  ‰¡  ÊLå   Èoê   u ¥  ‰ƒ   ÊLë   Èu ¥  ‰¡  ¡  M4ù=   ô  ÊLí   Èì   u 4ù#   ô  Lî   ÊLï   Èñ   y õ   ô  ‰ ô  ‰¡  ¡  )M4ù=   ô  ÊLí   Èì   u 4ù#   ô  Lî   ÊLï   Èó   y õ   ô  ‰ ô  ‰’õ  ô  ƒ   Mü   ô  ‰ƒ   Mô  úÌ   ô  ≥¥  ¥  ‰¡  ÊLå   Èoô   u ¥  ‰ƒ   ÊLë   Èu ¥  ‰¡  ¡  M4ù=   ô&  ÊLí   Èì   u 4ù#   ô)  Lî   ÊLï   Èö   y õ   ô,  ‰ ô,  ‰¡  ¡  )M4ù=   ô/  ÊLí   Èì   u 4ù#   ô2  Lî   ÊLï   Èõ   y õ   ô5  ‰ ô5  ‰’ô5  ‘ô5  æú   ÊLù   Èæ   ÊL   Èy   u u ÊLû   Èoü   u ¥   ‰<†   ∂   ‰¡   ÊL3   Èo°   y ‰‘ôA  æ   ÊL   È¢   u L    úç   ôG  ≥¥   ‰æ   Ç§   <•   >   >   >   >    <¶   >   >"   <ß   ›<®   A¿<©   AÈ<™   Aï<´   A<¨   A>   Ë  É ¥   ‰’ôU  æ   ÊL   È≠   u L    úÎ   ô[  ”Æ   ≥¥   ‰<Ø   >,   >   >   >    <∞   >   >   >"   <±   ¿<≤   AÈ<≥   Aï<¥   >   >   <µ   >   A<∂   A>   ∂   ‰æú   ÊLù   Èæ   ÊL   È≠   u u ÊLû   Èo∑   u ¥   ‰<∏   ∂   ‰¡   ÊL3   Èoπ   y ‰‘ôv  æ   ÊL   È∫   u L    ûX   ô|  ‰æ   Lª   Lî   ÊLº   ÈΩ   u û)   ôÇ  ‰æ   Lª   Lî   ÊLº   Èæ   u ôá  ôà  úù   ôâ  ≥¥   ‰æ   Ç¿   <¡   >   >   (>   >    <¬   >   <√   >   >   >"   <ƒ   ›<≈   A¿<∆   AÈ<«   Aï<»   A<…   A>   Ë  É ¥   ‰’ôô  æ   ÊL   È    u L    úÑ   ôü  ≥¥   ‰æ   Ç¿   <Ã   >   >   (>   >    <Õ   >   <Œ   >   >   >"   <œ   ›<–   A¿<—   A>   Ë  É ¥   ‰’ô¨  æ   ÊL   È“   u L    úi   ô≤  ””   <‘   >   >   >   >    >"   ;’   >   ∂   ‰æ   ÊL   È“   u ÊL3   Èo÷   y ‰‘ôø  æ   ÊL   È◊   u L    úh   ô≈  ≥¥   ‰æ   ÇŸ   <⁄   >   >   
+>   >    <€   >   <‹   >   >   >"   Ë  É ¥   ‰’ôœ  æ   ÊL   È›   u L    úg   ô’  ”ﬁ   <ﬂ   >   >   >   >    >"   ;‡   >   ∂   ‰æ   ÊL   È›   u ÊL3   Èo·   y ‰‘ô‚  ßE`ë 	Pî ?& `-%*&F&JHJJ %I$ê@ N,`ë 	Pî B&`7%F0&&J6&&J;L-N@`ë 	Pî 9&`.%FD&FJJM&JANT`ë 	Pî =EW"`%&&&.&J`'&&&JhJkJnNq`ë 	P
+9ˇˇˇ¯PJÄ  ö`ë 	Pî @%$`%' '& & %    (	'	'	 	KÄ  ∆IÄ  ÀIÄ  –í@Ä  ÿ`ë 	P
+<ˇˇˇ¯PJÄ  Ì`ë 	Pî A& `/%.'& &%))ê@Ä  Ó NÄ `ë 	Pî Eï $`%.&JÄ  %))))í@Ä `3	ˇˇˇÕ `ë $ˇˇˇÓPDÄ e` `ë .ˇˇˇ€PDÄ Î`*`ë ˇˇˇÛP:Ä L`ë .ˇˇˇ€P`ë "ˇˇˇÂPDÄ R`ë 	Pî B `7%''& JÄ a&% í@Ä TNÄ o`ë 	Pî 9 `%'''&JÄ |&%IÄ ÉIÄ àIÄ çIÄ íí@Ä õ`ë 	P
+5ˇˇˇ¯PJÄ ∞`ë 	Pî 9+`%&''& &&%   (	'	'	KÄ “í@Ä ⁄`ë 	Pî 4/`JÄ ‡` `ˇˇˇ¯PDÄ Ì`ˇˇˇ˘PHÄ Ú	`õ `ˇˇˇ¯PDÄ `Æ "& `ˇˇˇ¸P(	`ˇˇˇ¯P `Æ $  `ˇˇˇ¸P(`P(	`† "Pü Pï 	`ù Pü P† `Æ $  `ˇˇˇ¸P(`P(	`† "Pü Pï 	`ù Pü P°@Ä `ë 	PˇˇˇÚP*ˇˇˇ˘P `KÄ #`ˇˇˇ¯PJÄ H`ë 	Pî 8 &`-%'''& &%    ê@Ä J&NÄ q`ë 	Pî 9+`%&''& &&%  (	'	'	KÄ èí@Ä ò`ë 	PˇˇˇÚP*ˇˇˇ˘P `KÄ §`ˇˇˇ¯PJÄ ≈`ë 	Pï õ P© 0Pò # `,%'''&  &&%    ê@Ä »NÄ Û`ë 	Pî V `,%'''&  &&%IÄ 
+í@Ä ıNÄ "`ë 	Pî 8 `%&''&&ê@Ä 0`ë 	P
+4ˇˇˇ¯PJÄ N`ë 	Pî 9 `.%'''&  &JÄ PNÄ ê`ë 	Pî 9 `%&&&&&ê@Ä û`ë 	P
+5ˇˇˇ¯P:Ä ªPÄ,     *      ˇˇˇˇ   ”   ]   ˇˇˇˇ%   Z  K   ˇˇˇˇ*   ‘  ü   ˇˇˇˇ6   ¢  ‘   ˇˇˇˇG   †  q   ˇˇˇˇO   @  ˜   ˇˇˇˇf   ï  m   ˇˇˇˇo   1  ê   ˇˇˇˇz     -  ˇˇˇˇÖ   ®    	   ã   R  3   
+   è   Ω  „   
+   ò   ÿ	  „   
+   £   G  É   ˇˇˇˇÆ   ˘  ‹   ˇˇˇˇø   \  ì   ˇˇˇˇÀ     z   ˇˇˇˇ”   ¬  Z   ˇˇˇˇÿ   F  ^   ˇˇˇˇﬁ   ”  X   ˇˇˇˇ¿  Œ>k∞  >                &      ≥¥   ¥  ¥  ‰ø  ÊL   È   u L   ¥   ‰ø  L   ÊL   È   u ú.   ô   ;   ;	   †>
+   >   Ù>   õ   ô   ;   ô   ¥  ‰æ   Çø  :Êƒ   ∏   »    ÍÍy ‰Ê¡  »    ÍÍy ‰¡   ƒ   L    >   ;   ø  ÊL   È   u >   ø  ÊL   È   u >   >   ;      ø  L   3(   (>   >   >   Ë  É ¥  ‰’ß N`	PM#`î Pí %	M	íO`
+"ô ì ê %	P(	PM%	ï 	OIPÄÄ¿         =  ˇˇˇˇÑ   ZÍÿt   5                        ≥¥   ‰æ   ÊL   È   u ¥   ‰¡   ÊL   Èo   y ‰’ß &`ë 	P(`ˇˇˇ¯P5PÄÄÄÑ          4   ˇˇˇˇà   ¸∑†Bx   =                       ≥¥   ‰æ   ÊL   Èø  L   u ¥   ‰ø  L   ¡   3   (O   ‰’ß 	&`ˇˇˇ˙P(`í Pà          <   ˇˇˇˇD  wKv4  ÿ          
+             ≥¥   ¥  ‰ø  ÊL   È   u L   ¥   ‰æ   Çø  :Êƒ   ∏   »    ÍÍy ‰;      ø  L	   3(
+   (>      ø  L	   3(   (>   >   ;      ø  L	   3(   (>      >   >   ¡   ƒ   L    >   Ë  É ¥  ‰’ß J`	PM`
+"ô %	ï 	ö@
+%	ï 	Oî@IPD         ◊   ˇˇˇˇ  €`«ËÙ   °                        ≥¥   ¥  ‰æ   ÊL   È   u ¥   ‰æ   ÊL   È   u ¥  ‰¡   L   ÊL   È   u ú(   ô
+   ¡  L   ÊL	   È
+   y ‰õ#   ô   ¡  L   ÊL   È
+   y ‰ô   ’ß *`ë 	P('`ë 	PH	`ï P-`ï $P `ï $PJ	PÄÄÄ         †   ˇˇˇˇ|   ÊLx |   =                         o   –   ‰æ   ÊL   È   ¡   y ‰æ   ÊL   È   ¡   y ‰ßJ`ë  ˇˇˇÁP$`ë "ˇˇˇÂPD8PÄƒ   ÿk˝ƒ   m                          æ   ÊL   È   u ÊL   Èo   y ‰æ   ÊL   È   u ÊL   Èo   y ‰æ   ÊL   È   u ÊL   Èo	   y ‰ß@`ë 	P
+{ˇˇˇ¯PD`ë 	P
+*ˇˇˇ¯PD`ë 	P
+:ˇˇˇ¯PD1PÄÄ<   ÷[ïí<                            ø  L      O   ‰ß 	`ì PX   ?E`øX   #                         ø  ÊL   È   u ÊL   Èo   y ‰ß 	`P
+(ˇˇˇ¯PDPÄÄ‹   Q≈çÕ‹   ~                        ø  L   ÊL   È   u ú   ô    §ô   æ   ÊL   È   ø (3(   (u –   ‰—   ‰¡   ÊL   Èo	   y ‰¡   ÊL   Èo
+   yy<Ü√ ‰ß `î P`A	F&`'ˇˇˇ»P(`G`ˇˇˇ¯PD`ˇˇˇ¯PD	PÄÄÄÑ   îRûJÑ   I                         ø  L   ÊL   È   u ù,   ô   æ   ÊL   Èƒ   ø  L   u —   ‰ô   ß `î P-`ˇˇˇÒPNPÄÄx   X0|x   C                         ø  L   ÊL   È   u ù&   ô   ø  L   ƒ   (3   (O   ‰ô   ß `î P-`ô@PÄÄÄX   ≥‡ àX   #                         ø  ÊL   È   u ÊL   Èo   y ‰ß 	`P
+ ˇˇˇ¯PDPÄÄË   Äﬁ)Ë   ã                        ø  L   ÊL   È   u ú   ô    §ô   æ   ÊL   È   ø (3(   (ø (3(   (u –   ‰—   ‰¡   ÊL	   Èo
+   y ‰¡   ÊL	   Èo   y ‰ß `î P`A	F&`/3ˇˇˇçP(`G`ˇˇˇ¯PD`ˇˇˇ¯PD	PÑ   îRûJÑ   I                         ø  L   ÊL   È   u ù,   ô   æ   ÊL   Èƒ   ø  L   u —   ‰ô   ß `î P-`ˇˇˇÒPNPÄÄx   X0|x   C                         ø  L   ÊL   È   u ù&   ô   ø  L   ƒ   (3   (O   ‰ô   ß `î P-`ô@PÄÄÄ(  Û	Ï(  º                          o   —   ‰o   —   ‰o   —   ‰æ   ÊL   È   u ÊL   Èo   y ‰æ   ÊL   È	   u ÊL   Èo
+   y ‰æ   ÊL   È   u ÊL   Èo   y ‰æ   ÊL   È   u ÊL   Èo   y ‰ƒ    y  ‰ß°@`ë 	P
+Oˇˇˇ¯PD=`ë 	P
+4ˇˇˇ¯PDP`ë 	P
+3ˇˇˇ¯PDc`ë 	P
+0ˇˇˇ¯PD`*PÄÄÄ<   3ï6<                            ø  L   ø (O   ‰ß `ì P\   ¨g”\   %                          æ   ÊL   È   u ÊL   Èo   y ‰ß `ë 	P
+Oˇˇˇ¯PDPÄÄÄ§  cª&î  !                      ≥¥   ¥  ¥  ¥  ‰æ    ø  L   L   u ¥   ‰ø  ÊL   È   u ¥  ‰ø  ÊL   È   u ¥  ‰¡   ú(   ô	   ¡  L   ÊL	   È
+   y ‰õ#   ô   ¡  L   ÊL   È
+   y ‰ô   æ   ÊL   È   u L   ¥  ‰¡   ¡  ú(   ô   ¡  L   ÊL	   È
+   y ‰õ#   ô   ¡  L   ÊL   È
+   y ‰ô   ’ß 
+í `	ˇˇˇˇP( `P(!`PH`ë `ï P `ï PI`ë 	P-`
+/`ï P `ï PJP§            ˇˇˇˇË  %l¢ÿ  d                (       ≥¥   ¥  ‰ƒ  ∏  L   L   ¥   ‰æ   ÊL   È   u L   ¥  ‰¡   
+      @"ú¡   ô   ¡  ¡    úW   ô
+   æ   ÊL   È	   u L
+      O   ‰æ   ÊL   È   u L
+      O   ‰õR   ô   æ   ÊL   È	   u L
+      O   ‰æ   ÊL   È   u L
+      O   ‰ô   õR   ô   æ   ÊL   È	   u L
+      O   ‰æ   ÊL   È   u L
+      O   ‰ô(   ’ß *`ô@!`ë 	PM`ò `/`ë 	Pì `ë 	Pù `ë 	Pì `ë 	P¢0 	`ë 	Pì 	`ë 	Pô@PË         c  ˇˇˇˇê   •õEåÄ   ?                        ≥¥   ‰æ   ÊL   È   u ¥   ‰¡   ÊL   Èo   y ‰ƒ    y  ‰’ß &`ë 	P(`ˇˇˇ¯PD`+PÄê          >   ˇˇˇˇ<   æËê	<                            ø  L   ø (O   ‰ß 	`ì PX   ø'ÙX   $   	                     ¿  —   ‰ƒ   ÊL   È   o   y ‰ß)`ë !ˇˇˇÊPDPÄÄÄ¸   m·EÏ   î                        ”   ≥¥   ¥  ‰ƒ  ÊL   È   u ¥   ‰æ    ¡   L   L   u ∂   ‰æ   ÊL   È	   u ¥  ‰¡  ÊL
+   Èo   y ‰¡   L   ƒ   (O   ‰ƒ   y  ‰‘ß /`ë P(`	ˇˇˇˇP)`ë 	PH	`ˇˇˇ¯PD	`ñ 	`+PÄ¸         é   ˇˇˇˇ®   'A∞ò   W                 
+      ≥¥   ‰æ    ø  L   L   u ¥   ‰¡   ƒ   ∏   (ú   ô   ø  L   ¡   )O   ‰ô
+   ’ß 
+& `	ˇˇˇˇP(`ó `ö@	PÄ®          V   ˇˇˇˇX   ø'ÙX   $   	                     ¿  —   ‰ƒ   ÊL   È   o   y ‰ß)`ë !ˇˇˇÊPDPÄÄÄ¸   ◊5(-Ï   î                        ”   ≥¥   ¥  ‰ƒ  ÊL   È   u ¥   ‰æ    ¡   L   L   u ∂   ‰æ   ÊL   È	   u ¥  ‰¡  ÊL
+   Èo   y ‰¡   L   ƒ   )O   ‰ƒ   y  ‰‘ß /`ë P(`	ˇˇˇˇP)`ë 	PH	`ˇˇˇ¯PD	`ñ 	`+PÄ¸         é   ˇˇˇˇ®   ;¢≤ò   W                 
+      ≥¥   ‰æ    ø  L   L   u ¥   ‰¡   ƒ   ∏   )ú   ô   ø  L   ¡   (O   ‰ô
+   ’ß 
+& `	ˇˇˇˇP(`ó `ö@	PÄ®          V   ˇˇˇˇX    8:dX   $   	                     ¿  —   ‰ƒ   ÊL   È   o   y ‰ß)`ë !ˇˇˇÊPDPÄÄÄ|  R	ó\  Ë                        ≥¥   ¥  ‰ƒ   ÊL   È   u ¥   ‰æ   ÊL   È   u L   ¥  ‰¡  !ú   ô   æ       y ‰ ¶’ßô
+   ¡  !úC   ô   ƒ  ∏  ÊL	   Èy ‰æ
+   Ç   ƒ  ∏  Ë  É —  ‰ô   ¡   ÊL   Èy  ‰ƒ   y  ‰ƒ   y  ‰ƒ   y  ‰’ß *`ë PH#`ë 	PM`ë `P$`AH`ë@`ì P$`GˇˇˇÕPN	`P$	`*	`*	`KPÄ|         Á   ˇˇˇˇ    d          t  n¸*çd  ˛          
+       #       æ   ÊL   È   u L    ú›   ô   ≥¥   ¥  ‰o   ¥   ‰æ   Ç   ;   >	   ;
+   >   
+333333”?>   
+ffffff÷?>   >   ;      >      >   >   ;   ›;   >   A¿;   >   AÈ;   >   Aˇ;   >   A>   Ë  É ¥  ‰¡    y  ‰’ô#   ß `ë 	Pî @î@`.%&%	&	.	ì@%	*	O%	(	(	(	ê@HT`?WPt     %   ”   ˇˇˇˇ|   ü,»|   =                         o   –   ‰æ   ÊL   È   ¡   y ‰æ   ÊL   È   ¡   y ‰ßJ`ë  ˇˇˇÁP$`ë "ˇˇˇÂPD8PÄƒ   ¥¿∞ƒ   m                          æ   ÊL   È   u ÊL   Èo   y ‰æ   ÊL   È   u ÊL   Èo   y ‰æ   ÊL   È   u ÊL   Èo	   y ‰ß@	`ë 	P
+4ˇˇˇ¯PD	`ë 	P
+*ˇˇˇ¯PD	`ë 	P
+#ˇˇˇ¯PD2PÄÄ<   «É}¨<                            ø  L      O   ‰ß `ì 	PX   n4∏_X   #                         ø  ÊL   È   u ÊL   Èo   y ‰ß@`P
+(ˇˇˇ¯PD	PÄ§   ÓﬂKª§   U                        æ   ÊL   È   ø ((   (u –   ‰—   ‰¡   ÊL   Èo   y ‰¡   ÊL   Èo   y ‰ß@(`*ˇˇˇ≈P(`G`ˇˇˇ¯PD`ˇˇˇ¯PDPÄd   É˛~Úd   1                        ø  L   –   ‰¡   ƒ    ú   ô   ¡   —   ‰ô   ß `-`	ê `OPÄÄ<   †0ƒ<                            ø  L   ƒ   O   ‰ß `ì PX   õT_ X   #                         ø  ÊL   È   u ÊL   Èo   y ‰ß `P
+ ˇˇˇ¯PD	PÄÄ¥   øIÄ8¥   a                        æ   ÊL   È   ø ((   (ø ((   (u –   ‰—   ‰¡   ÊL   Èo   y ‰¡   ÊL   Èo   y ‰ß@(`:ˇˇˇöP(`G`ˇˇˇ¯PD`ˇˇˇ¯PDPÄÄÄd   É˛~Úd   1                        ø  L   –   ‰¡   ƒ    ú   ô   ¡   —   ‰ô   ß `-`	ê `OPÄÄD   \£?.D                            ø  L   ƒ   (   (O   ‰ß `õ PD  wKv4  ÿ          
+             ≥¥   ¥  ‰ø  ÊL   È   u L   ¥   ‰æ   Çø  :Êƒ   ∏   »    ÍÍy ‰;      ø  L	   3(
+   (>      ø  L	   3(   (>   >   ;      ø  L	   3(   (>      >   >   ¡   ƒ   L    >   Ë  É ¥  ‰’ß J`	PM`
+"ô %	ï 	ö@
+%	ï 	Oî@IPD         ◊   ˇˇˇˇ   Œ≤xÑ‡   Ü                       ≥¥   ¥  ‰æ   ÊL   Èø  u ¥   ‰¡   ù$   ô   ƒ   ∏   ÊL   Èy ‰ ¶’ßô   ¡   ÊL   È   u ¥  ‰ƒ   ∏   ÊL   È¡  L   y ‰’ß *`ˇˇˇÚP(`.	`í P$	`AH`ê P(`ë 	ˇˇˇ˚P%PÄ          Ö   ˇˇˇˇ    H          0   ˝Ωèµ0                            ø  ø (§ 
+`ÄÄ   ¿G–   ~                 
+      ≥¥   ¥  ‰æ   ÊL   Èø  u ¥   ‰¡   ù   ô    ¶’ßô   ¡   ÊL   È   u ¥  ‰¡  ú#   ô   ¡  L   ÊL   È   y ‰ô
+   ’ß *`ˇˇˇÚP(``AH`ê P(`.`ï PJPÄ          }   ˇˇˇˇ    2          D   :3B+D                            æ   ÊL   Èø  u § `ˇˇˇÚPÄÄÄÄ   ºkYÄ   O                         ø  4ù=   ô   ÊL   È   u 4ù#   ô   L   ÊL   È   y õ   ô   ‰ ô   ‰ß `ö Pü Pï 	PÄD   :3B+D                            æ   ÊL   Èø  u § `ˇˇˇÚPÄÄÄD   :3B+D                            æ   ÊL   Èø  u § `ˇˇˇÚPÄÄÄ@   `ä·l@                            ø  ÊL   È   u § `PÄÄÄÏ  läS≤‹  b                &      ≥¥   ¥  ¥  ¥  ‰ø  ÊL   È   u L   ¥   ‰ø  L   L   ú'   ô   æ    ø  L   L   
+u õ   ô
+   ô
+   ¥  ‰ø  L   ¥  ‰ƒ   ∏   ¡  Mü   ô   ‰	   ô   ¥  ‰æ
+   Çø  :Êƒ   ∏   »    ÍÍy ‰¡  >   ;      ¡  3(   (>      ¡  3(   (>   >   ;      ¡  3(   (>   ¡  >   ¡  	   >   >   ¡   ƒ   L    >   Ë  É ‰’ß í@`	PM`ù )ˇˇˇ˜Pô@`M
+`©@`
+"ô )%	ë 	ñ@%	ë 	)	î@î@EPÄÏ         a  ˇˇˇˇ@   `ä·l@                            ø  ÊL   È   u § `PÄÄÄÏ  läS≤‹  b                &      ≥¥   ¥  ¥  ¥  ‰ø  ÊL   È   u L   ¥   ‰ø  L   L   ú'   ô   æ    ø  L   L   
+u õ   ô
+   ô
+   ¥  ‰ø  L   ¥  ‰ƒ   ∏   ¡  Mü   ô   ‰	   ô   ¥  ‰æ
+   Çø  :Êƒ   ∏   »    ÍÍy ‰¡  >   ;      ¡  3(   (>      ¡  3(   (>   >   ;      ¡  3(   (>   ¡  >   ¡  	   >   >   ¡   ƒ   L    >   Ë  É ‰’ß í@`	PM`ù )ˇˇˇ˜Pô@`M
+`©@`
+"ô )%	ë 	ñ@%	ë 	)	î@î@EPÄÏ         a  ˇˇˇˇ¿  tV∞  ?                %      ≥¥   ¥  ¥  ‰ø  ÊL   È   u L   ¥   ‰ø  L   ÊL   È   u ú.   ô   ;   ;	   †>
+   >   Ù>   õ   ô   ;   ô   ¥  ‰æ   Çø  :Êƒ   ∏   »    ÍÍy ‰Ê¡  »    ÍÍy ‰¡   ƒ   L    >   ;   ø  ÊL   È   u >   ø  ÊL   È   u >   >   ;   ø  ÊL   È   u >      >   >   Ë  É ¥  ‰’ß N`	PM#`î Pí %	M	íO`
+"ô ì ê %	P(	PM%	P(	ì@IP¿         >  ˇˇˇˇ∏  Tˇ›6®  8                %      ≥¥   ¥  ¥  ‰ø  ÊL   È   u L   ¥   ‰ø  L   ÊL   È   u ú.   ô   ;   ;	   †>
+   >   Ù>   õ   ô   ;   ô   ¥  ‰æ   Çø  :Êƒ   ∏   »    ÍÍy ‰Ê¡  »    ÍÍy ‰¡   ƒ   L    >   ;   ø  ÊL   È   u >   ø  ÊL   È   u >   >   ;      ø  L   3(   (>   >   Ë  É ¥  ‰’ß N`	PM#`î Pí %	M	íO`
+"ô ì ê %	P(	PM%	û@IPÄÄ∏         7  ˇˇˇˇ3ıÿ  `  `(  <  =  ª  a ;    `  `     .  ù     p	  `ª  w   e    `n    `ª  e    `     j  )  ù   &  p'  p
+  `  f  ù   %  p  `t    `ª  a e    `     õ  s  )  ù   *  p+  p  `  ô  ù   )  p  `     ó  ù   #  p.  $  pò  (  p  `"  p_  `  a  c    `     í      `!  p     @    @S  T  U  R    @î    ï        @  @    @  @  @    `  `  .    0  1  2    @  @  
+      @  D     	    @4  5    6        @#  ç 7  ï       `  `  .      D   +  @#  ç K    L      ,  @7  ï û   ﬂ      	    `ª  w   e  "  `0  1  h  (  m  n  #  `0  1  h  ª  a e  !  `0  1  h       j  )  ù     p  p   `  f  ù   
+  p&  `0  1  h  (  m  t  '  `0  1  h  ª  a e  %  `0  1  h       r  s  )  ù     p  p$  `  q  ù     p  `     d  ù     p.  	  po    p  `  p_  `  a  c  (  `)  `   4  V  P  0  1  [     \  ]  ,  `-  `o  ª  w  4  z  |  0     }  ]       v    +  `     v  ù     p.  `/  `Ä         .    4  5  ª  É  Ç  6  Ñ  2  `ª  w  0  `1  `     v  ù     p3  `ª  w  7  `8  `o  ª  w  5  `6  `à  v  o  ª  w       .  ù     p4  ``  á    p<  `=  `o  ª  w  :  `;  `à  v  o  ª  w       .  ù     p9  ``  á    p?  `@  `à  v         é  è  ê    P  ]  >  ``  á    p*  `  p  p  p     v  ù     p|    pz    pç    pC  `D  `  .      D   J  @#  ç K    L      K  @7  ï û   ﬂ      	  G  `H  `   4  Æ    .    I  `J  `K  `   4  à  ≥  0     ¥  M  `   4  N  `4  ∑  0     ∏  P  `   4  R  `   4  S  `à  ¡  T  `U  `  .    ≈    o  ç ¶    D   W  @#  K    L      X  @7  ï ﬂ        	  X  `à  ¡  Y  `Z  `  .    ≈    o  ç ¶    D   j  @#  K    L      k  @7  ï ﬂ        	  ^  `_  `  .    0  1  2  }  @~  @  
+      @  D     	  Ä  @4  5    6      Å  @@  ï û   ﬂ    b  `c  `  .    0  1  2  á  @à  @  
+    â  @  D     	  ä  @4  5    6      ã  @#  ç 7  ï      `  p   p           `    @        	  	  @
+    
+  @    @    @  @  @      `    @        @    @     `!    @  @#    `  @%  &    @'    @  @  @ù     p>    `  @  @   @!  @"  @#  @$  @%  @&  @'  @F  (  @)  @*  @  pM    `-  @.  @/  @0  @1  @2  @P    `  p3  @4  @R  5  @6  @7  @8  @9  @:  @;  @ X    p`  u    p8  c  ë  _  ú  A  `ù  <  @=  @>  @?  @@  @A  @°  B  `B  @C  @D  @E  @F  @G  @H  @I  @,  p£  E  `L  @M  @N  @O  @P  @Q  @R  @S  @T  @ß  F  `U  @-  p±  .  p/  pL  `∂  0  p1  pO  `2  p∫  4  ∑  0     ª  º  Q  `3  pΩ  æ  $  £   ¿  4  pV  @5  p»  V  `   Y  @Z  @[  @\  @]  @^  @_  @`  @Õ  W  `a  @b  @c  @d  @e  @f  @g  @h  @6  pi  @7  pœ  –  1  —  “  [  `‘  l  @m  @n  @o  @p  @q  @r  @s  @t  @ÿ  \  `u  @v  @w  @x  @y  @z  @Ÿ  ]  `{  @|  @8  p€  `  `›  Ç  @É  @Ñ  @·  a  `Ö  @Ü  @9  pˇXÑ'  ‚              e               !       8               „      ! Ö              ! Ì                Á      ^        ›   
+   b        ú      Â        π      Â        Æ      Ê        †      Á        ß      Á        ÿ      Â        Ã      Ê        æ      Á        ≈      Á        f               (               	     x        ˘      Ë                     !     Ö             È      ! <               0               +               Q               E               @               b               U               I      ë        C      ^        9   
+   b              Ï               Ï              Ì              Ó              Ó        4      Ï        +   	   Ì        %      Ó        '      Ó        u             ! å             ! î     Ô      ! ï  	           ! û           ! °             ! ß           ! ™           ! ≠     Ò      ! ∞             ! À     Ò      ! Œ             ! È             !              ! ùH©¿      8û      8û                  \     \     r   E              —  Ô  —  í   !             d  Ã  d  Ã  î               ı  z  ı  z  Ÿ   H            –"  ª$  «"  ª$    0             ˘$  /  ‚$  /  +               ı%  /  ◊%  /  0  #             ¿&  ¯&  ∑&  ¯&  2  î            Ö'  Ÿ*  |'  Ÿ*  7  C          Ä œ'  Œ*  ∆'  Œ*  8  @            )  Õ)  	)  Õ)  >  1            *  ¡*  ˙)  ¡*  D  1            {+  /  r+  /  M  S          Ä Ω+  ˜.  ¥+  ˜.  N  8            ;-  ˆ-  2-  ˆ-  T  1            ,.  Í.  #.  Í.  Z  1          Ä é/  ﬂC  Ö/  ﬂC  h  :             0  S0  	0  S0  k  f            Æ0  È3  ì0  È3  p                1  ‡3  1  ‡3  q  h            \4  8  <4  8  Ü  %             c8  O9  M8  O9  õ               Â8  )9  Â8  )9  ù            Ä ¥9  -<  ´9  -<  •  K            9  $<  Á9  $<  ¶  1             ¸:  «;  Û:  «;  ´  #          Ä ë<  
+?  à<  
+?  ∏  J            Õ<  ?  ƒ<  ?  π  1             Ÿ=  §>  –=  §>  æ  #          Ä e?  ëC  \?  ëC  À  G            °?  àC  ò?  àC  Ã  1             òD  ΩR  xD  ΩR  Û  !             πG  pR  ¢G  pR                 ΩH  iR  üH  iR    %             EI  ÅI  <I  ÅI    O            J  N  ¸I  N    E          Ä ¶J  ıM  ùJ  ıM    B            -L  ﬁL  $L  ﬁL     3            dM  ÊM  [M  ÊM  (  3            âN  ^R  ÄN  ^R  /  >          Ä ÕN  QR  ƒN  QR  0  :            ~P  /Q  uP  /Q  6  3            µQ  BR  ¨Q  BR  >  3            ÚZ  k]  ÚZ  k]  ú  A            ∑b  d  ∑b  d  ‰              @d  Od  @d  Od  Ó  +            ›e  g  ›e  g  ¯              ≠g  Ÿg  ≠g  Ÿg    2            ¸g  ch  ¸g  ch                 /i  [i  /i  [i  	  2            :k  fk  :k  fk    2            Lm  }m  Lm  }m                πn  Ùr  πn  Ùr  $              o{  †{  o{  †{  ö              ‹|  Å  ‹|  Å  •              Uå  dê  Uå  dê  1  @            Aö  -û  Aö  -û  ü  A          5°›Y-yÁ\•ãÔ⁄      iªg?iªg?IM—iƒëà   p    O^partitionKey=%28https%2Csofmap.com%29,:https://stg2-www.sofmap.com/static/js/swiper_settings.js?v=202603181907 strongly-framed 1 security-info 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 request-method GET auth Basic response-head HTTP/2 200 
+date: Thu, 19 Mar 2026 01:53:12 GMT
+content-type: application/javascript
+content-length: 40507
+last-modified: Wed, 31 Dec 2025 08:30:42 GMT
+etag: "e76afc02f7adc1:0"
+x-powered-by: ASP.NET
+x-azure-ref: 20260319T015312Z-17967f5c6d9f8866hC1HKG04kn0000000510000000006f49
+x-cache: CONFIG_NOCACHE
+accept-ranges: bytes
+X-Firefox-Spdy: h2
+ original-response-headers date: Thu, 19 Mar 2026 01:53:12 GMT
+content-type: application/javascript
+content-length: 40507
+last-modified: Wed, 31 Dec 2025 08:30:42 GMT
+etag: "e76afc02f7adc1:0"
+x-powered-by: ASP.NET
+x-azure-ref: 20260319T015312Z-17967f5c6d9f8866hC1HKG04kn0000000510000000006f49
+x-cache: CONFIG_NOCACHE
+accept-ranges: bytes
+X-Firefox-Spdy: h2
+ ctid 2 net-response-time-onstart 325 net-response-time-onstop 355 alt-data 1;40507,javascript/moz-script-bytecode-20260112105101-8l alt-data-from-child 1  ⁄œ

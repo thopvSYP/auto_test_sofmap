@@ -1,0 +1,1259 @@
+﻿var _ua = (function(){
+    return {
+     ltIE6:typeof window.addEventListener == "undefined" && typeof document.documentElement.style.maxHeight == "undefined",
+     ltIE7:typeof window.addEventListener == "undefined" && typeof document.querySelectorAll == "undefined",
+     ltIE8:typeof window.addEventListener == "undefined" && typeof document.getElementsByClassName == "undefined",
+     ltIE9:document.uniqueID && typeof window.matchMedia == "undefined",
+     gtIE10:document.uniqueID && window.matchMedia,
+     Trident:document.uniqueID,
+     Gecko:'MozAppearance' in document.documentElement.style,
+     Presto:window.opera,
+     Blink:window.chrome,
+     Webkit:typeof window.chrome == "undefined" && 'WebkitAppearance' in document.documentElement.style,
+     Touch:typeof document.ontouchstart != "undefined",
+     Mobile:(typeof window.orientation != "undefined") || (navigator.userAgent.indexOf("Windows Phone") != -1),
+     ltAd4_4:typeof window.orientation != "undefined" && typeof(EventSource) == "undefined",
+     Pointer:window.navigator.pointerEnabled,
+     MSPoniter:window.navigator.msPointerEnabled
+    }
+   })();
+   
+   AS1.Searcher = {
+           options: {},
+           sliders: {},
+           sort_fields: {},
+           autoScrollFg: !1,
+           nextPageIndicatorOffset: -1,
+           loadingPage: 0,
+           loading: !1,
+           debug: !1,
+           showImportantMessageOnly: !0,
+           initialized: !1,
+           defaultLimit: 20,
+           defaultSort: "score desc",
+           loadingQueries: 0,
+           logClickEnabled: !0,
+           COOKIE_NAME: "searchid",
+           default_template: "default",
+           plural_response: {
+               free: null,
+               pay: null
+           },
+           total_page: 5,
+           html: {
+               query_label: ".query_label",
+               indicator: ".search_indicator",
+               message: "#search_message",
+               options: "#search_options",
+               slider: ".search_slider",
+               slider_label: ".search_slider_label",
+               tag: ".search_tag",
+               tag_text: null,
+               tag_remove_button: null,
+               select_sort: "#search_select_sort",
+               select_limit: "#search_select_limit",
+               page: ".search_page",
+               page_header: ".search_page_header",
+               total: ".search_total",
+               query: ".search_query_word",
+               start_index: ".search_start",
+               end_index: ".search_end",
+               page_links: ".search_page_links",
+               prev_page: ".search_prev_page",
+               next_page: ".search_next_page",
+               min_page: ".search_min_page",
+               max_page: ".search_max_page",
+               page_number: ".search_page_number",
+               prev_page_text: "&#171; 前のページへ",
+               next_page_text: "次のページへ &#187",
+               item: ".search_item",
+               scroll_next_page: "#search_scroll_next_page",
+               relation_word: ".relation_words",
+               suggest_item: ".suggest_items"
+           },
+           log: function() {
+               this.debug && console.debug(arguments)
+           },
+           searchFromForm: function(e, t, r) {
+               this.log("historyLoad: " + e.q);
+               var i = "&q=" + this._encodeQuery(e.q || "");
+               t && (i += "/qf=" + this._encodeQuery(t)), e.sort && (i += "/sort=" + this._encodeQuery(e.sort)), e.tp && (i += "/tp=" + this._encodeQuery(e.tp)), e.options && jQuery.each(e.options, function(t) {
+                   "" != e.options[t] && void 0 != e.options[t] && (i += "/opt_" + t + "=" + AS1.Searcher._encodeQuery(e.options[t]))
+               }), jQuery.historyLoad(i)
+           },
+           _encodeQuery: function(e) {
+               return AS1._encodeQuery(e)
+           },
+           searchFailed: function() {
+               jQuery(this.html.indicator).hide(), this.showMessage("検索に失敗しました。ページを再読み込みするか、別の条件で検索してください。", !0)
+           },
+           checkIfLoadingIsComplete: function() {
+               this.loadingQueries--, 0 === this.loadingQueries && this.loading && (this.log("failed to load?"), this.loading = !1, this.searchFailed())
+           },
+           suggestItemClick: function(e, t) {
+               var r = location.protocol;
+               void 0 == r && (r = "https:");
+               var i = {};
+               i.suggest_item_id = e, i.item_id = t, jQuery.ajax({
+                   url: AS1.server + "/" + AS1.service + "/suggest_item",
+                   dataType: "jsonp",
+                   data: i,
+                   jsonpCallback: "back",
+                   async: !0
+               });
+               for (var a = (new Date).getTime(), s = (new Date).getTime(); a + 500 > s;) s = (new Date).getTime()
+           },
+           logError: function(e) {
+               window.console && window.console.error && console.error(e), jQuery.getScript(AS1.server + "/" + AS1.service + "/search/error?" + jQuery.param({
+                   error: e
+               }))
+           },
+           logClick: function(e, t, r) {
+               var i = jQuery.extend(!0, {}, this.currentQuery),
+                   a = this._deleteQueries(i, this.logClickDeleteQueries);
+               this.jumpToHref = r, jQuery.getScript(AS1.server + "/" + AS1.service + "/search/click.json?callback=AS1.Searcher.jump&" + jQuery.param({
+                   rank: t,
+                   item_id: e
+               }) + "&" + a.encodeParams())
+           },
+           jump: function() {
+               var e = this;
+               setTimeout(function() {
+                   e.doJump()
+               }, 10)
+           },
+           doJump: function() {
+               if (this.jumpToHref) {
+                   var e = this.jumpToHref;
+                   this.jumpToHref = null, location.href = e
+               }
+           },
+           _deleteQueries: function(e, t) {
+               return AS1.Util._deleteQueries(e, t)
+           },
+           _currentTemplate: function() {
+               return AS1.Util.get_location_param("tp") || this.default_template
+           },
+           addDefaultQuery: function(e) {
+               return this.defaultQueries ? this._addQuery(e, this.defaultQueries) : e
+           },
+           addDefaultPluralQuery: function(e, t) {
+               return this.defaultPluralQueries ? this._addQuery(e, this.defaultPluralQueries) : this._addQuery(e, this.defaultPluralQueries[t])
+           },
+           _addQuery: function(e, t) {
+               return e.q && " " == e.q && (e.q = t.q), jQuery.extend(!0, {}, e, t)
+           },
+           search: function(e) {
+               if (this.loading) this.addQueueQuery(e), this.log("queued query");
+               else {
+                   this.removeTemplate(), jQuery(this.html.indicator).show(), this.loading = !0, this.showMessage("検索中です...", !1);
+                   this.loadingQueries++, this._request(e)
+               }
+           },
+           _request: function(e) {
+               this.plural_search ? jQuery.each(this.item_directive, function(t) {
+                   AS1.Searcher[t + "_query"] = AS1.Searcher.addDefaultPluralQuery(e, t), AS1.Searcher._requestASP(AS1.Searcher[t + "_query"], t + "_callback")
+               }) : AS1.Searcher._requestASP(this.addDefaultQuery(e), "callback")
+           },
+           _requestASP: function(e, t) {
+               (" " == e.q || void 0 == e.q) && (e.q = ""), jQuery.getScript(AS1.server + "/" + AS1.service + "/search.json?callback=AS1.Searcher." + t + "&" + e.encodeParams(), function() {
+                   setTimeout(function() {
+                       AS1.Searcher.checkIfLoadingIsComplete()
+                   }, 100)
+               })
+           },
+           addQueueQuery: function(e) {
+               this.plural_search ? this[e.tp + "QueuedQuery"] = e : this._queuedQuery = e
+           },
+           Formatdate: function(e) {
+               return e.getFullYear() + "/" + this.formatTwoDigits(e.getMonth() + 1) + "/" + this.formatTwoDigits(e.getDate())
+           },
+           formatTwoDigits: function(e) {
+               return 10 > e ? "0" + e : e.toString(10)
+           },
+           _htmlEscape: function(e) {
+               return this.htmlEscape(e)
+           },
+           htmlEscape: function(e) {
+               return e ? String(e).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") : ""
+           },
+           _renderHeaderContents: function(e, t, r) {
+               var i;
+               this.plural_search ? (i = jQuery(".search_" + e.query.tp + "_page_header"), jQuery(".search_" + e.query.tp + "_page_header").show()) : i = jQuery(this.html.page_header), i.length && (i.find(this.html.total).text(e.result.total), i.find(this.html.start_index).text(t + 1), i.find(this.html.end_index).text(t + r), jQuery(this.html.query).text(e.query.q)), jQuery(this.html.page_header).show()
+           },
+           _renderPages: function(e) {
+               pageArea = jQuery(".resultObj");
+               var t, r, i = this,
+                   a = [],
+                   s = this.total_page,
+                   n = Math.ceil(e.query.page - (s - 1) / 2),
+                   o = Math.ceil(e.query.page + (s - 1) / 2),
+                   u = 1;
+               for (0 >= n && (o += 1 - n, n += 1 - n), t = Math.ceil(e.result.total / e.query.limit), o >= t && (n = t - s + 1, 1 > n && (n = 1), o = t), r = n; o >= r; r++) a.push(r);
+               if (a.length > 1) {
+                   var l = {};
+                   l[this.html.page_number] = {
+                       "page <- pages": this.page_directive(e, {
+                           start_page: n,
+                           end_page: o,
+                           min_page: u,
+                           max_page: t
+                       })
+                   }, pageArea.find(this.html.page_links).each(function() {
+                       jQuery(this).find(i.html.page_number + ":gt(0)").remove(), jQuery(this).render({
+                           pages: a
+                       }, l), jQuery("html,body").animate({
+                           scrollTop: 0
+                       }, 0)
+                   }), e.query.page > 1 ? (pageArea.find(this.html.prev_page).show(), pageArea.find(this.html.prev_page).html('<a href="javascript:AS1.Searcher.selectPage(' + (e.query.page - 1) + ')" >' + this.html.prev_page_text + "</a>")) : (pageArea.find(this.html.prev_page).hide(), pageArea.find(this.html.prev_page).html(this.html.prev_page_text)), e.query.page < t ? (pageArea.find(this.html.next_page).show(), pageArea.find(this.html.next_page).html('<a href="javascript:AS1.Searcher.selectPage(' + (e.query.page + 1) + ')" >' + this.html.next_page_text + "</a>")) : (pageArea.find(this.html.next_page).hide(), pageArea.find(this.html.next_page).html(this.html.next_page_text)), pageArea.find(this.html.page_links).show(), this.autoScrollFg && (e.query.page < o ? setTimeout(function() {
+                       i.nextPageIndicatorOffset = jQuery(i.html.scroll_next_page).show().offset().top - 200
+                   }, 10) : (this.nextPageIndicatorOffset = -1, jQuery(this.html.scroll_next_page).hide()))
+               } else this.nextPageIndicatorOffset = -1, pageArea.find(this.html.page_links).hide(), this.autoScrollFg && jQuery(this.html.scroll_next_page).hide()
+           },
+           _renderOptionsTags: function(e) {
+               for (var t in this.options)
+                   if (this.options.hasOwnProperty(t)) {
+                       var r = this.options[t];
+                       if ("tag" == r.type) this._renderTags(e, t, r);
+                       else if ("slider" == r.type && e.result.ranges && e.result.ranges[t]) {
+                           var i = this.sliders[t];
+                           i.setFullRange(e.result.ranges[t]), i.loadQuery()
+                       }
+                   }
+           },
+           _renderTags: function(e, t, r) {
+               var i, a = r.selector,
+                   s = e.result.facet_fields[t],
+                   n = this.currentQuery.options[t];
+               if (s || (s = []), n) {
+                   var o = [];
+                   for (i = 0; i < s.length; i += 2) o.push(s[i]);
+                   jQuery.each(n, function() {
+                       var e = String(this),
+                           t = jQuery.inArray(e, o);
+                       0 > t && (s.push(e), s.push(0))
+                   })
+               }
+               if (s.length > 0) {
+                   var u = [];
+                   u = AS1.Util._generatePairs(s, r), u = AS1.Util.sortTags(u, this.options[t]);
+                   var l = this;
+                   jQuery(a).each(function() {
+                       jQuery(this).find(l.html.tag + ":gt(0)").remove();
+                       var e = null;
+                       for (i = 0; i < u.length; i++) {
+                           var s, n, o = null;
+                           e ? (s = e.clone(), e.after(s), e = s) : s = e = jQuery(this).find(l.html.tag), n = l.html.tag_text ? jQuery(s).find(l.html.tag_text) : s, l.html.tag_remove_button && (o = jQuery(s).find(l.html.tag_remove_button));
+                           var c = u[i],
+                               h = c[0],
+                               d = c[1],
+                               p = "_search_tag_name";
+                           h = AS1.Util._extractDisplayName(h, AS1.Searcher.options[t]);
+                           var y = '<span class="' + p + '"org_category_name="' + AS1.htmlEscape(c[0]) + '">' + AS1.htmlEscape(h) + "</span>";
+                           null !== d ? (r.hideCount || "#option_colorname" == a || (y += " (" + d + ")"), s.removeClass("_search_tag_all")) : s.addClass("_search_tag_all"), n.html(y), s.addClass("_search_tag");
+                           var g = AS1.Searcher.currentQuery.options[t];
+                           g && 0 <= jQuery.inArray(c[0], g) || (!g || 0 === g.length) && null == d ? (o && o.show(), s.addClass("selected")) : (o && o.hide(), s.removeClass("selected"))
+                       }
+                   }).show()
+               } else jQuery(a).hide()
+           },
+           renderSearchMessage: function(e) {
+               var t = this.suggestMessage(e.result.suggestions);
+               if (this.hide_message(e), e.result.items.length > 0) t && (jQuery(this.html.message).html(t).show(), this.hide_message(e));
+               else {
+                   jQuery(".search_tag").hide();
+                   var r = "";
+                   this.currentQuery.keywordOnly() || (r = "選択した条件");
+                   var i = "<div>" + r + "に一致する情報は見つかりませんでした。</div>" + t;
+                   this.plural_search ? jQuery("#search_" + e.query.tp + "_message").html(i).show() : this.showMessage(i, !0)
+               }
+           },
+           _renderCategoryTree: function(e) {},
+           _renderDinamicForm: function(e) {},
+           _suggest_items: function(e, t) {
+               var r, i = t.result.suggest_items,
+                   a = AS1.Searcher.suggest_items;
+               if (a && (jQuery.each(a, function() {
+                       jQuery(this.selector + ":gt(0)").remove(), jQuery(this.selector).hide()
+                   }), i)) {
+                   var s = {};
+                   if (!a) return !0;
+                   jQuery(a.selector).show(), s = AS1.Util._generatePureDirective(a.directive_root, a.directive, a.group), r = AS1.Util._generatePureData(i.slice(0, a.limit), a.group), jQuery(e).render(r, s)
+               }
+           },
+           _render_relation_contents: function(e, t) {
+               var r, i = t.result.relation_contents,
+                   a = AS1.Searcher.relation_contents;
+               a && (jQuery.each(a, function() {
+                   jQuery(this.selector + ":gt(0)").remove(), jQuery(this.selector).hide()
+               }), i && jQuery.each(i, function(t) {
+                   var i = {},
+                       s = a[t];
+                   return s ? (jQuery(s.selector).show(), i = AS1.Util._generatePureDirective(s.directive_root, s.directive, s.group), r = AS1.Util._generatePureData(this.slice(0, s.limit), s.group), void jQuery(e).render(r, i)) : !0
+               }))
+           },
+           _render_relation_words: function(e, t) {
+               var r, i = t.result.relation_words,
+                   a = AS1.Searcher.relation_words,
+                   s = {};
+               a && (jQuery(a.selector + ":gt(0)").remove(), i && (jQuery("#add_condition").show(), jQuery(a.selector).show(), s = AS1.Util._generatePureDirective(a.directive_root, a.directive, a.group), r = AS1.Util._generatePureData(jQuery.unique(i).slice(0, a.limit), a.group), jQuery(e).render(r, s)))
+           },
+           suggestMessage: function(e) {
+               var t = "";
+               return e && e.length > 0 && (t = "もしかして", t += ' <a href="javascript:AS1.Searcher.selectSuggestion(0)">' + AS1.Searcher.htmlEscape(e[0]) + "</a>"), t
+           },
+           hide_message: function(e) {
+               this.plural_search ? jQuery("#search_" + e.query.tp + "_message").hide() : jQuery(this.html.message).hide()
+           },
+           displayItems: function(e) {
+               var t;
+               return this["clone_" + e + "_html"].hide().clone().appendTo("." + e + "_items_obj"), t = jQuery("#search_" + e + "_items")
+           },
+           removeTemplate: function() {
+               jQuery.each(this.item_directive, function(e) {
+                   jQuery("#search_" + e + "_items").remove()
+               })
+           },
+           pluralQueueQuery: function(e) {
+               return this.plural_search && this[e.query.tp + "QueuedQuery"] ? !0 : !1
+           },
+           isQueuedQuery: function(e) {
+               return this.queuedQuery || this.pluralQueueQuery(e)
+           },
+           _queuedQuerySearch: function(e) {
+               var t;
+               this.pluralQueueQuery(e) ? (t = AS1.Searcher[e.query.tp + "QueuedQuery"], AS1.Searcher[e.query.tp + "QueuedQuery"] = null) : this.queuedQuery && (t = this.queuedQuery, this.queuedQuery = null), this.search(t)
+           },
+           _pageArea: function(e, t) {
+               var r;
+               return this.loadingPage > 0 ? (this.cumulativeTotal += t.result.items.length, r = this["clone_" + this.currentQuery.tp + "_html"].find(".search_page").clone().attr("id", "_search_items_page_" + this.loadingPage).insertAfter("#_search_items_page_" + (this.loadingPage - 1))) : (this.cumulativeTotal = t.result.items.length, this.itemList = {}, r = e.find(this.html.page), r.attr("id", "_search_items_page_0")), r
+           },
+           _doCallback: function(e) {
+               if (jQuery(".search_tag").show(), jQuery(this.html.page_header).hide(), jQuery(this.html.message).hide(), jQuery(this.html.indicator).hide(), this.loading = !1, this.currentQuery = new this.Query, this.currentQuery.loadParams(e.query), this.currentQuery.c = jQuery.cookie(this.COOKIE_NAME), this.currentQuery.tp = AS1.Searcher._currentTemplate(), jQuery("#search_" + e.query.tp + "_items").remove(), this.isQueuedQuery(e)) return void this._queuedQuerySearch(e);
+               var t = this,
+                   r = jQuery(this.displayItems(this.currentQuery.tp)),
+                   i = this._pageArea(r, e);
+               if (t.suggestions = e.result.suggestions, e.query.q || (e.query.q = ""), this.plural_search && (this.plural_response[e.query.tp] = e, this.plural_response.free && this.plural_response.pay)) {
+                   var a, s = this.plural_response.free.result.total,
+                       n = this.plural_response.pay.result.total;
+                   a = s > n ? "free" : "pay"
+               }
+               if (e.result.items.length > 0) {
+                   jQuery(this.html.item).show(), r.show();
+                   var o = (e.query.page - 1) * e.query.limit,
+                       u = e.result.items.length;
+                   this._renderHeaderContents(e, o, u), this.plural_search ? a && (this._renderPages(this.plural_response[a]), this.plural_response.free = null, this.plural_response.pay = null) : this._renderPages(e);
+                   for (var l = 0; u > l; l++) this.itemList[l + o] = e.result.items[l].id;
+                   var c = {},
+                       h = {},
+                       d = this.currentQuery,
+                       p = {},
+                       y = AS1.Util._addIDPureDirective(p);
+                   if (this.item_directive[d.tp].group) {
+                       var y = AS1.Util.groupPositionCounter();
+                       p = {
+                           "@id": function(e) {
+                               var t = o + e.pos + 3 * y.pos();
+                               return y.add(), "_search_item_" + t
+                           }
+                       }
+                   } else p = {
+                       "@id": function(e) {
+                           return "_search_item_" + (o + e.pos)
+                       }
+                   };
+                   jQuery.extend(p, this.item_directive[d.tp].directive), c = AS1.Util._generatePureDirective(AS1.Searcher.html.item, p, this.item_directive[d.tp].group), h = AS1.Util._generatePureData(e.result.items, this.item_directive[d.tp].group), i.render(h, c), this._renderOptionsTags(e), this._renderCategoryTree(e), this._renderDinamicForm(e), this._render_relation_words(this.html.relation_word, e), this._render_relation_contents(this.html[d.tp + "_items"], e), this._suggest_items(this.html.suggest_item, e)
+               } else r.hide(), jQuery(this.html.page_links).hide(), this.plural_search && jQuery(".search_" + e.query.tp + "_page_header").hide(), jQuery(this.html.page_header).hide(), this._render_relation_words(this.html.relation_word, e), jQuery(this.html.query).text(e.query.q), jQuery(this.html[e.query.tp + "_items"]).hide(), jQuery(this.html.options).hide(), jQuery(".resultArea").hide();
+               t.renderSearchMessage(e)
+           },
+           showMessage: function(e, t) {
+               jQuery(this.html.message).html(e), this.showImportantMessageOnly && (t ? jQuery(this.html.message).show() : jQuery(this.html.message).hide())
+           },
+           autoScroll: function() {
+               this.loadingPage++;
+               var e = this.currentQuery.copy();
+               e.page = (e.page || 0) + 1, this.search(e)
+           },
+           selectAll: function() {
+               var e = new this.Query({
+                   q: this.currentQuery.q
+               });
+               this.loadQuery(e)
+           },
+           changeSort: function(e) {
+               if (this.currentQuery) {
+                   var t = this.currentQuery.copy();
+                   t.page = null, e && e.length > 0 ? t.sort = e : t.sort = AS1.Searcher.defaultSort, this.loadQuery(t)
+               }
+           },
+           changeOpt: function(e, t, r) {
+               if (this.currentQuery) {
+                   var i = this.currentQuery.copy();
+                   i.page = null, r && (i.q = "", i.qf = "", i.options = {}), i.options[e] && i.options[e] == t.split && (t = null), i.options[e] = t.split(","), this.loadQuery(i)
+               }
+           },
+           changeFromRangeOpt: function(e, t) {
+               this.currentQuery && e && (query = this.changeOptFieldRange(e, t, "from"), this.loadQuery(query))
+           },
+           changeToRangeOpt: function(e, t) {
+               this.currentQuery && e && (query = this.changeOptFieldRange(e, t, "to"), this.loadQuery(query))
+           },
+           changeFromToRangeOpt: function(e, t) {
+               if (this.currentQuery && e) {
+                   var r = this.currentQuery.copy();
+                   r.options[e] = t, this.loadQuery(r)
+               }
+           },
+           clearOptions: function(e) {
+               var t = this.currentQuery.copy();
+               t.sort = null, t.limit = AS1.Searcher.defaultLimit, jQuery.each(e, function() {
+                   t.options[this] = null
+               }), this.loadQuery(t)
+           },
+           changeOptFieldRange: function(e, t, r) {
+               var i = this.currentQuery.copy();
+               return r || (r = "from"), types = {
+                   from: 0,
+                   to: 2
+               }, i.options[e] ? (opt = i.options[e].join("").match(/(\d*)(~)(\d*)/).slice(1, 4), opt[types[r]] = t, i.options[e] = opt.join("")) : i.options[e] = t + "~", i
+           },
+           changeTemplate: function(e) {
+               if (this.currentQuery) {
+                   var t = this.currentQuery.copy();
+                   t.page = null, t.tp = e, this.removeTemplate(), this["clone_" + e + "_html"].hide().clone().appendTo(".pressObj"), this.loadQuery(t)
+               }
+           },
+           changeLimit: function(e) {
+               if (this.currentQuery) {
+                   var t = this.currentQuery.copy();
+                   t.limit = e, this.loadQuery(t)
+               }
+           },
+           selectSuggestion: function(e) {
+               var t = new this.Query({
+                   q: this.suggestions[e]
+               });
+               this.loadQuery(t)
+           },
+           selectTag: function(e, t) {
+               var r = this.currentQuery.copy();
+               r.page = null;
+               var i = null;
+               if (t) {
+                   var a = this.options[e];
+                   if (i = r.options[e], a.single) i = t && i && i[0] == t ? null : t ? [t] : null;
+                   else if (null == i || jQuery.inArray(t, i) < 0) null == i ? i = [t] : i.push(t);
+                   else {
+                       var s = jQuery.inArray(t, i);
+                       i.splice(s, 1)
+                   }
+                   r.options[e] = i
+               } else r.options[e] = i;
+               this.loadQuery(r)
+           },
+           selectPage: function(e) {
+               var t = this.currentQuery.copy();
+               t.page = e, this.loadQuery(t)
+           },
+           loadQuery: function(e) {
+               var t = "&q=" + this._encodeQuery(e.q || " ");
+               e.qf && (t += "/qf=" + e.qf), e.page && (t += "/page=" + e.page), e.limit && parseInt(e.limit, 10) != this.defaultLimit && (t += "/limit=" + e.limit), e.sort && e.sort != this.defaultSort && (t += "/sort=" + e.sort), e.tp && (t += "/tp=" + e.tp);
+               var r = this;
+               for (var i in this.options)
+                   if (e.options && e.options[i]) {
+                       var a = (this.options[i], e.options[i]);
+                       jQuery.isArray(a) ? jQuery.each(a, function() {
+                           t += "/opt_" + i + "=" + r._encodeQuery(this)
+                       }) : t += "/opt_" + i + "=" + this._encodeQuery(a)
+                   }
+               jQuery.historyLoad(t)
+           },
+           loadedQuery: function(e) {},
+           loadPage: function(e) {
+               if (e.length > 0) {
+                   for (var t = e.split(/\//), r = new this.Query, i = 0; i < t.length; i++) {
+                       var a = t[i].split(/\=/),
+                           s = a[0];
+                       AS1.Util.isIE6Or7() && void 0 === a[1] && (a[1] = "%20");
+                       var n = AS1.Util._decodeQuery(a[1]);
+                       r.loadParam(s, n)
+                   }
+                   if (AS1.Form.qf && jQuery(AS1.Form.qf).attr("value", String(r.qf || " ")), r.limit && jQuery(this.html.select_limit).attr("value", String(r.limit)), r.sort && jQuery(this.html.select_sort).attr("value", String(r.sort)), this.loadedQuery(r), r.c = jQuery.cookie(this.COOKIE_NAME), null == r.c) {
+                       var o = new Date;
+                       o.setTime(o.getTime() + 63072e6), r.c = parseInt(1e11 * Math.random(), 10).toString(), jQuery.cookie(this.COOKIE_NAME, r.c, {
+                           expires: o
+                       })
+                   }
+                   this.loadingPage = 0, this.search(r)
+               }
+           },
+           callback: function(e) {
+               try {
+                   this._doCallback(e)
+               } catch (t) {
+                   var r = t.toString();
+                   t.stack && (r += "\n" + t.stack), this.logError(r), this.searchFailed()
+               }
+           },
+           config: function(e) {
+               jQuery.extend(!0, this, e)
+           },
+           init: function(e) {
+               jQuery.each(e.item_directive, function(t) {
+                   var r = "#search_" + t + "_items",
+                       i = jQuery(r);
+                   i.length > 0 && (AS1.Searcher.html[t + "_items"] = r, AS1.Searcher["clone_" + t + "_html"] = i.clone()), e.plural_search && (AS1.Searcher[t + "_callback"] = function(e) {
+                       e.query.tp = t, AS1.Searcher[t + "_total"] = e.result.total, AS1.Searcher[t + "QueuedQuery"] = null, jQuery.extend(AS1.Searcher[t + "_response"] = {}, e), AS1.Searcher.callback(AS1.Searcher[t + "_response"])
+                   })
+               }), this.config(e), this.initialized = !0, jQuery.historyInit(function(e) {
+                   AS1.Searcher.loadPage(e)
+               }, this.history_src);
+               var t = this;
+               for (var r in this.options) this.options.hasOwnProperty(r) && ! function() {
+                   var e = r,
+                       i = t.options[r];
+                   "tag" == i.type ? jQuery(i.selector).bind("click", function(t) {
+                       for (var r = t.target; r != this;) {
+                           if (jQuery(r).hasClass("_search_tag")) {
+                               jQuery(r).hasClass("_search_tag_all") ? AS1.Searcher.selectTag(e, null) : AS1.Searcher.selectTag(e, jQuery(r).find("._search_tag_name").attr("org_category_name")), t.preventDefault();
+                               break
+                           }
+                           r = r.parentNode
+                       }
+                   }) : "slider" == i.type && (t.sliders[e] = new AS1.Searcher.Slider(e, i))
+               }();
+               this.logClickEnabled && jQuery.each(AS1.Searcher.item_directive, function(e) {
+                   var r = "";
+                   r = AS1.Searcher.item_directive[e].group ? "product" : t.html.item, "." == r[0] && (r = r.substring(1)), jQuery("#search_" + e + "_items").live("click", function(e) {
+                       if ("A" == e.target.nodeName) {
+                           var i = jQuery(e.target).attr("href");
+                           if (i)
+                               for (var a = e.target; a != this;) {
+                                   if (jQuery(a).hasClass(r)) {
+                                       var s = jQuery(a).attr("id"),
+                                           n = /^_search_item_(.*)/.exec(s);
+                                       if (n && null !== n[1]) {
+                                           var o = parseInt(n[1], 10),
+                                               u = t.itemList[o];
+                                           null !== u && (e.preventDefault(), t.logClick(u, o + 1, i))
+                                       }
+                                       break
+                                   }
+                                   a = a.parentNode
+                               }
+                       }
+                   })
+               }), this.autoScrollFg && jQuery(window).scroll(function() {
+                   if (!t.loading) {
+                       var e = jQuery(window).scrollTop() + jQuery(window).height();
+                       t.log("bottom", e), t.log("offset", t.nextPageIndicatorOffset), t.nextPageIndicatorOffset >= 0 && e >= t.nextPageIndicatorOffset && (t.log("loading next page"), t.autoScroll())
+                   }
+               })
+           },
+           Slider: function(e, t) {
+               this.name = e, this.selector = t.selector, this.valueType = t.value_type;
+               var r = t.slider_options || {},
+                   i = this;
+               this.sliderElement().slider(jQuery.extend({
+                   range: !0,
+                   values: [0, 100],
+                   slide: function(e, t) {
+                       i.updateLabel()
+                   },
+                   change: function(e, t) {
+                       i.search()
+                   }
+               }, r))
+           },
+           Query: function(e) {
+               if (this.options = {}, this.limit = AS1.Searcher.defaultLimit, this.sort = AS1.Searcher.defaultSort, this.tp = AS1.Searcher.default_template, e)
+                   for (var t in e)
+                       if ("options" == t)
+                           for (var r in e.options) e.options.hasOwnProperty(r) && (this.options[r] = e.options[r]);
+                       else this[t] = e[t]
+           }
+       },
+       AS1.Searcher.Query.VALID_KEYS = ["q", "page", "c", "limit", "sort", "qf", "tp", "fq"], AS1.Searcher.Query.prototype = {
+           keywordOnly: function() {
+               var e = 0;
+               for (var t in this.options) this.options.hasOwnProperty(t) && e++;
+               return (!this.page || 1 == this.page) && 0 === e
+           },
+           encodeParams: function() {
+               var e = this,
+                   t = {};
+               jQuery.each(AS1.Searcher.Query.VALID_KEYS, function() {
+                   var r = this,
+                       i = e[r];
+                   (i || r.match(/xopt_*/)) && (t[r] = i)
+               });
+               for (var r in e.options)
+                   if (this.options.hasOwnProperty(r)) {
+                       var i = e.options[r];
+                       if ("function" == typeof i) {
+                           if (null == i()) continue;
+                           i = i()
+                       }
+                       jQuery.isArray(i) ? t["opt_" + r + "[]"] = i : t["opt_" + r] = i
+                   }
+               return jQuery.param(t)
+           },
+           loadParams: function(e) {
+               for (var t in e) e.hasOwnProperty(t) && this.loadParam(t, e[t])
+           },
+           loadParam: function(e, t) {
+               var r = /^opt_(.*)/.exec(e);
+               if (r && r[1]) {
+                   var i = r[1],
+                       a = AS1.Searcher.options[i];
+                   a && "tag" == a.type && !jQuery.isArray(t) ? this.options[i] ? this.options[i].push(t) : this.options[i] = [t] : this.options[i] = t
+               } else this[e] = t
+           },
+           copy: function() {
+               return new AS1.Searcher.Query(this)
+           }
+       },
+       AS1.Searcher.Slider.prototype = {
+           updateLabel: function() {
+               if (this.fullRange) {
+                   var e = this.range();
+                   e || (e = this.fullRange), e = [e[0], e[1]], null == e[0] && (e[0] = this.fullRange[0]), null == e[1] && (e[1] = this.fullRange[1]), jQuery(this.selector).find(AS1.Searcher.html.slider_label).text(this.formatLabel(e[0]) + " - " + this.formatLabel(e[1]))
+               }
+           },
+           search: function() {
+               if (!this.updatingSlider) {
+                   var e = AS1.Searcher.currentQuery.copy();
+                   e.page = null;
+                   var t = this.range();
+                   !t || null === t[0] && null === t[1] ? delete e.options[this.name] : e.options[this.name] = this.formatValue(t[0]) + "~" + this.formatValue(t[1]), AS1.Searcher.loadQuery(e)
+               }
+           },
+           sliderElement: function() {
+               return jQuery(this.selector).find(AS1.Searcher.html.slider)
+           },
+           parseDate: function(e) {
+               return e.match(/(\d{4})-(\d{2})-(\d{2})/) ? Date.UTC(parseInt(RegExp.$1, 10), parseInt(RegExp.$2, 10) - 1, parseInt(RegExp.$3, 10)) : parseInt(e, 10)
+           },
+           parseValue: function(e) {
+               return "date" == this.valueType ? this.parseDate(e) : parseFloat(e)
+           },
+           setFullRange: function(e) {
+               this.fullRange = [this.parseValue(e[0]), this.parseValue(e[1])], this.updateLabel()
+           },
+           loadQuery: function() {
+               this.updatingSlider = !0;
+               var e = AS1.Searcher.currentQuery.options[this.name],
+                   t = 0,
+                   r = 100;
+               if (e && e instanceof Array && (e = e[0]), e) {
+                   var i = e.split("~"),
+                       a = this.fullRange;
+                   a && (i[0].length > 0 && (t = (this.parseValue(i[0]) - a[0]) / (a[1] - a[0]) * 100), i[1].length > 0 && (r = (this.parseValue(i[1]) - a[0]) / (a[1] - a[0]) * 100))
+               }
+               this.sliderElement().slider("values", 0, t), this.sliderElement().slider("values", 1, r), this.updateLabel(), this.updatingSlider = !1
+           },
+           range: function() {
+               var e = this.fullRange;
+               if (e) {
+                   var t = this.sliderElement().slider("values", 0),
+                       r = this.sliderElement().slider("values", 1),
+                       i = null,
+                       a = null;
+                   return e[0] != e[1] && (t > 0 && (i = e[0] + t / 100 * (e[1] - e[0])), 100 > r && (a = e[0] + r / 100 * (e[1] - e[0]))), [i, a]
+               }
+               return null
+           },
+           formatValue: function(e) {
+               if (null == e) return "";
+               if ("date" == this.valueType) {
+                   var t = new Date;
+                   return t.setTime(e), t.getFullYear() + "-" + AS1.Searcher.formatTwoDigits(t.getMonth() + 1) + "-" + AS1.Searcher.formatTwoDigits(t.getDate())
+               }
+               return e
+           },
+           formatLabel: function(e) {
+               return this.formatValue(e)
+           }
+       },
+       jQuery.extend({
+           historyCurrentHash: void 0,
+           historyCallback: void 0,
+           historyIframeSrc: void 0,
+           historyNeedIframe: _ua.ltIE6 || _ua.ltIE7 || _ua.ltIE8,
+           historyInit: function(e, t) {
+               jQuery.historyCallback = e, t && (jQuery.historyIframeSrc = t);
+               var r = location.hash.replace(/\?.*$/, "");
+               if (jQuery.historyCurrentHash = r, jQuery.historyNeedIframe) {
+                   "" == jQuery.historyCurrentHash && (jQuery.historyCurrentHash = "#"), jQuery("body").prepend('<iframe id="jQuery_history" style="display: none;" src="javascript:false;"></iframe>');
+                   var i = jQuery("#jQuery_history")[0],
+                       a = i.contentWindow.document;
+                   a.open(), a.close(), a.location.hash = r
+               } else !_ua.Blink && _ua.Webkit && (jQuery.historyBackStack = [], jQuery.historyBackStack.length = history.length, jQuery.historyForwardStack = [], jQuery.lastHistoryLength = history.length, jQuery.isFirst = !0);
+               r && jQuery.historyCallback(r.replace(/^#/, "")), setInterval(jQuery.historyCheck, 100)
+           },
+           historyAddHistory: function(e) {
+               jQuery.historyBackStack || (jQuery.historyBackStack = [], jQuery.historyBackStack.length = history.length), jQuery.historyBackStack.push(e), jQuery.historyForwardStack || (jQuery.historyForwardStack = []), jQuery.historyForwardStack.length = 0, this.isFirst = !0
+           },
+           historyCheck: function() {
+               if (jQuery.historyNeedIframe) {
+                   var e = jQuery("#jQuery_history")[0],
+                       t = e.contentDocument || e.contentWindow.document,
+                       r = t.location.hash.replace(/\?.*$/, "");
+                   r != jQuery.historyCurrentHash && (location.hash = r, jQuery.historyCurrentHash = r, jQuery.historyCallback(r.replace(/^#/, "")))
+               } else if (!_ua.Blink && _ua.Webkit) {
+                   if (jQuery.lastHistoryLength == history.length && jQuery.historyBackStack.length > jQuery.lastHistoryLength && jQuery.historyBackStack.shift(), !jQuery.dontCheck) {
+                       var i = history.length - jQuery.historyBackStack.length;
+                       if (jQuery.lastHistoryLength = history.length, i) {
+                           if (jQuery.isFirst = !1, 0 > i)
+                               for (var a = 0; a < Math.abs(i); a++) jQuery.historyForwardStack.unshift(jQuery.historyBackStack.pop());
+                           else
+                               for (var a = 0; i > a; a++) jQuery.historyBackStack.push(jQuery.historyForwardStack.shift());
+                           var s = jQuery.historyBackStack[jQuery.historyBackStack.length - 1];
+                           void 0 != s && (jQuery.historyCurrentHash = location.hash.replace(/\?.*$/, ""), jQuery.historyCallback(s))
+                       } else if (void 0 == jQuery.historyBackStack[jQuery.historyBackStack.length - 1] && !jQuery.isFirst) {
+                           if (location.hash) {
+                               var r = location.hash;
+                               jQuery.historyCallback(location.hash.replace(/^#/, ""))
+                           } else {
+                               var r = "";
+                               jQuery.historyCallback("")
+                           }
+                           jQuery.isFirst = !0
+                       }
+                   }
+               } else {
+                   var r = location.hash.replace(/\?.*$/, "");
+                   r != jQuery.historyCurrentHash && (jQuery.historyCurrentHash = r,
+                       jQuery.historyCallback(r.replace(/^#/, "")))
+               }
+           },
+           historyLoad: function(e) {
+               var t;
+               if (!_ua.Blink && _ua.Webkit ? t = e : (e = decodeURIComponent(e.replace(/\?.*$/, "")), t = "#" + e, location.hash = t), jQuery.historyCurrentHash = t, jQuery.historyNeedIframe) {
+                   var r = jQuery("#jQuery_history")[0],
+                       i = r.contentWindow.document;
+                   i.open(), i.close(), i.location.hash = t, jQuery.lastHistoryLength = history.length, jQuery.historyCallback(e)
+               } else if (!_ua.Blink && _ua.Webkit) {
+                   jQuery.dontCheck = !0, this.historyAddHistory(e);
+                   var a = function() {
+                       jQuery.dontCheck = !1
+                   };
+                   window.setTimeout(a, 200), jQuery.historyCallback(e), location.hash = t
+               } else jQuery.historyCallback(e)
+           }
+       }),
+       jQuery.cookie = function(e, t, r) {
+           if ("undefined" == typeof t) {
+               var i = null;
+               if (document.cookie && "" != document.cookie)
+                   for (var a = document.cookie.split(";"), s = 0; s < a.length; s++) {
+                       var n = jQuery.trim(a[s]);
+                       if (n.substring(0, e.length + 1) == e + "=") {
+                           i = decodeURIComponent(n.substring(e.length + 1));
+                           break
+                       }
+                   }
+               return i
+           }
+           r = r || {}, null === t && (t = "", r.expires = -1);
+           var o = "";
+           if (r.expires && ("number" == typeof r.expires || r.expires.toUTCString)) {
+               var u;
+               "number" == typeof r.expires ? (u = new Date, u.setTime(u.getTime() + 24 * r.expires * 60 * 60 * 1e3)) : u = r.expires, o = "; expires=" + u.toUTCString()
+           }
+           var l = r.path ? "; path=" + r.path : "",
+               c = r.domain ? "; domain=" + r.domain : "",
+               h = r.secure ? "; secure" : "";
+           document.cookie = [e, "=", encodeURIComponent(t), o, l, c, h].join("")
+       },
+       function(e) {
+           var t = function(e) {
+               this.maxSize = e, this._caches = {}, this._currentSize = 0, this._head = null, this._tail = null
+           };
+           t.prototype = {
+                   put: function(e, t, r) {
+                       if (void 0 === r && (r = 1), r > this.maxSize) return this;
+                       var i = {
+                               key: e,
+                               value: t,
+                               next: null,
+                               prev: null,
+                               size: r
+                           },
+                           a = this.get(e);
+                       if (a) {
+                           for (; this._currentSize - this._caches[e].size + r > this.maxSize;) this.pop();
+                           return this._head.value = t, this._head.size = r, this._caches[e].value = t, this._caches[e].size = r, this
+                       }
+                       for (; this._currentSize + r > this.maxSize;) this.pop();
+                       return this._caches[e] = i, this._head || (this._head = i), this._tail && (i.prev = this._tail, i.prev.next = i, this._caches[this._tail.key].next = i), this._tail = i, this._currentSize += r, this
+                   },
+                   get: function(e) {
+                       var t = this._caches[e];
+                       if (!t) return null;
+                       if (t === this._head) return t.value;
+                       var r = t.next,
+                           i = t.prev;
+                       return r && (this._caches[r.key].prev = i), i && (this._caches[i.key].next = r), this._tail === t && (this._tail = t.prev, this._caches[t.prev.key].next = null), t.prev = null, t.next = this._head, this._caches[this._head.key].prev = t, t.next.prev = t, this._head = t, t.value
+                   },
+                   each: function(e) {
+                       for (var t = this._head; t; t = t.next) {
+                           var r = (this._caches[t.key], e(t.key, t.value));
+                           if (r === !1) break
+                       }
+                       return this
+                   },
+                   pop: function() {
+                       var e = this._tail;
+                       if (!e) return null;
+                       var t = e.prev;
+                       t && (this._caches[t.key].next = null, e.prev.next = null);
+                       var r = e.size;
+                       return delete this._caches[e.key], this._currentSize -= r, this._tail = t || null, e
+                   },
+                   toString: function() {
+                       var e = [];
+                       return this.each(function(t, r) {
+                           e.push("{key:" + t + ", value:" + r + "}")
+                       }), "[" + e.join(",") + "]"
+                   },
+                   size: function() {
+                       return this._currentSize
+                   }
+               },
+               e.suggest = function(r, i) {
+                   function SetPoistionResult() {
+                       var e = OBJInputSearch.offset();
+                       v.css({
+                           top: e.top + r.offsetHeight + "px",
+                           left: e.left + "px"
+                       })
+                   }
+   
+                   function CheckKeyup(t) {
+                       if (/27$|38$|40$/.test(t.keyCode) && v.is(":visible") || /^13$|^9$/.test(t.keyCode) && HiddenResult()) {
+                           if ("keyup" == t.type) return;
+                           switch (t.preventDefault && t.preventDefault(), t.stopPropagation && t.stopPropagation(), t.cancelBubble = !0, t.returnValue = !1, t.keyCode) {
+                               case 38:
+                                   m();
+                                   break;
+                               case 40:
+                                   f();
+                                   break;
+                               case 9:
+                               case 13:
+                                   SetTextToInput(), j = OBJInputSearch.val();
+                                   break;
+                               case 27:
+                                   v.hide()
+                           }
+                       } else if (13 == t.keyCode) {
+                           if (_ua.Gecko && "keyup" == t.type) return;
+                           j = OBJInputSearch.val(), v.hide()
+                       }
+                   }
+   
+                   function n(e, t) {
+                       return e ? e.length > t ? e.substring(0, t - 3) + "..." : e : ""
+                   }
+   
+                   function o(e, t) {
+                       return e ? e.length > t ? e.substring(t, e.length) : e : ""
+                   }
+   
+                   function u(e) {
+                       return String(e).replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,")
+                   }
+   
+                   function DisplaySearchResult() {
+                       var t = e.trim(OBJInputSearch.val()),
+                           r = e.cookie(C);
+                       if (t.length >= i.minchars) {
+                           v.empty();
+                           AddAcResult();
+                           var s = A.get(t),
+                               n = k.get(t),
+                               o = b.get(t),
+                               u = w.get(t);
+                           s ? (   SetPoistionResult(),
+                                   DisplayListSuggest(s, t),
+                                   p(u, t),
+                                   DisplayListCategory(n, t),
+                                   DisplayListItem(o, t)
+   
+                               ) :
+                               (
+                                   jQuery.suggestCallback = function(e) {
+                                       SetPoistionResult(),
+                                           v.hide();
+   
+                                       var r = AddSpanToKeySearh(e, t);
+                                       DisplayListSuggest(r, t),
+                                           A.put(t, r, e.length)
+   
+                                   },
+                                   jQuery.byAnyChanceCallback = function(e) {
+                                       p(e), w.put(t, e, e.length)
+                                   },
+                                   jQuery.categoryCallback = function(e) {
+                                       DisplayListCategory(e, t);
+                                       var r = 0;
+                                       jQuery.each(e, function() {
+                                           r++
+                                       }), k.put(t, e, r)
+                                   },
+                                   jQuery.itemCallback = function(e) {
+                                       DisplayListItem(e, t),
+                                           b.put(t, e, e.length)
+   
+   
+                                   }, e.getScript(i.source + "&" + e.param({
+                                       q: t,
+                                       DisplayListSuggest: r,
+                                       callback: "jQuery.suggestCallback",
+                                       byAnyChanceCallback: "jQuery.byAnyChanceCallback",
+                                       categoryCallback: "jQuery.categoryCallback",
+                                       itemCallback: "jQuery.itemCallback"
+                                   })))
+   
+                       } else v.hide()
+                   }
+                   var aSearch = []
+   
+                   function AddAcResult() {
+                       var sValue = document.getElementById("searchText").value.replace(/\s\s+/g, ' ');
+   
+                       if (sValue.length >= 2) {
+                           aSearch = [];
+                           var intCount = 0;
+                           jQuery(suggestList).each(function(iIndex, sElement) {
+                               if (intCount < CountSuggestOld) {
+                                   if (sElement.label.toString().toLowerCase().indexOf(sValue.toLowerCase()) >= 0) {
+                                       aSearch.push(sElement);
+                                       intCount = intCount + 1;
+                                   }
+                               }
+                           });
+                           var intCountli = 0;
+                           jQuery(aSearch).each(function(iIndex2, sElement2) {
+                               intCountli++;
+                               var strLi = "<li class='clsliSearch' class='' id='liSearch" + intCountli + "' href=" + sElement2.url + ">" + sElement2.label + "</li>";
+                               jQuery(".ac_results").append(strLi);
+                               if (intCount == intCountli) {
+                                   jQuery('#liSearch' + intCountli).addClass('last_suggest_category_item');
+                               }
+                               jQuery('#liSearch' + intCountli).mouseover(function() {
+                                   jQuery(".ac_results").children('li').removeClass('js-suggest-sample-close text-link-blue');
+                                   jQuery(this).addClass('js-suggest-sample-close text-link-blue');
+                               });
+                               jQuery('#liSearch' + intCountli).click(function() {
+                                   document.location.href = this.getAttribute('href');
+                               })
+                           });
+                       }
+                   }
+   
+                   function DisplayListSuggest(t, r) {
+                       if (t) {
+                           if (!t.length && !aSearch.length) return void v.hide();
+                           for (var a = "", s = 0; s < t.length; s++) {
+                               if (s == t.length - 1)
+                                   a += "<li class='clsSuggest last_clsSuggest'>" + t[s] + "</li>";
+                               else
+                                   a += "<li class='clsSuggest'>" + t[s] + "</li>";
+                           };
+                           jQuery(".clsSuggest").remove();
+                           jQuery(v).append(a),
+                               v.children(".clsSuggest").mouseover(function() {
+                                   jQuery(".ac_results").children('li').removeClass('js-suggest-sample-close text-link-blue');
+                                   v.children(".clsSuggest").removeClass(i.selectClass), e(this).addClass(i.selectClass)
+                               }).click(function(e) {
+                                   e.preventDefault(), e.stopPropagation(), SetTextToInput()
+                               });
+                           jQuery("#suggest").append(v);
+                           jQuery(v).show();
+                       }
+   
+   
+                   }
+   
+                   function DisplayListItem(t, r) {
+                       if(FlagDisplay == true)
+                       {
+                       var a = null,
+                           s = null;
+                       jQuery(".click-onselect").remove();
+                       jQuery(t).each(function(t, r) {
+                           v.show();
+                           var sku = r.id;
+                           var gid = r.genre_m;
+                           a = jQuery("<li />"), a.text(r.title), a.addClass("click-onselect"), a.attr("sku", sku), a.attr("gid", gid), a.mouseover(function() {
+                                   v.children("li").removeClass(i.selectClass), e(this).addClass(i.selectClass)
+                               }),
+                               v.append(a)
+                       }), a && a.addClass("last_suggest_category_item")
+                       }
+                   }
+                   
+                   
+                   function DisplayListCategory(t, r) {
+                       if(FlagDisplay==true) 
+                       {
+                       if (AS1.Searcher.currentCuery) var a = AS1.Searcher.currentQuery.copy();
+                       else var a = new AS1.Searcher.Query;
+                       a.q = r;
+                       var s = null,
+                           n = null;
+                       jQuery.each(t, function(t, u) {
+                           var strLstGenre="";
+                           var arrayCountSearchGenre =[];
+                           
+                           jQuery.each(u, function(u, l) {
+                               arrayCountSearchGenre.push(l);
+                               if(strLstGenre=="")
+                               {
+                                   strLstGenre=u;
+                               }
+                               else{strLstGenre=strLstGenre + "," + u }
+                               
+   
+                           })
+   
+                           jQuery.ajax({
+                                   url: genre_url + "get_genre_json.aspx?lstGenre=" + strLstGenre,
+                                   type: "GET",
+                                   dataType: "json",
+                                   error: function(request, status, error) {
+                                   },
+                                   success: function(data) {
+                                       jQuery(".click-onselect-facet").remove();
+                                       var intArr = 0;
+                                       var intIndexGenre=1;
+                                       var intCountDisplay=0;
+                                       var ArraystrGenreText=[];
+                                       for (var GenreItem in data) {
+                                           
+                                           var strGenreText = "";
+                                           if (!data.hasOwnProperty(GenreItem)) continue;
+                                               var obj = data[GenreItem];
+                                               var l=1;
+                                               for (var prop in obj) {
+                                                   if(!obj.hasOwnProperty(prop)) continue;
+                                                    if(strGenreText=="")
+                                                    {
+                                                        strGenreText +=  obj[prop][l.toString()];
+                                                    }
+                                                    else
+                                                    {
+                                                        strGenreText += " ＞ " + obj[prop][l.toString()];
+                                                    }
+                                                   l++;
+                                               }
+                                           
+                                           if(strGenreText=="")
+                                           {
+                                             delete data[GenreItem];
+                                           
+                                           }
+                                           else
+                                           {
+                                               intCountDisplay++;
+                                               ArraystrGenreText.push(strGenreText)
+                                           }
+                                           
+                                       }
+                                       for (var GenreItem in data) {
+                                             v.show(),
+                                             s = jQuery("<li  gid='"+GenreItem+"'/>");
+                                             if(intIndexGenre==intCountDisplay)
+                                             {s.addClass("click-onselect-facet last_suggest_category_item");}
+                                             else {s.addClass("click-onselect-facet");}
+   
+                                            if(jQuery(".clsliSearch")[0]){  
+                                               if(jQuery(".click-onselect-facet ").length > 0 ){
+                                                   jQuery(s).insertAfter(jQuery(".click-onselect-facet").last());
+                                               }
+                                               else {
+                                                   (jQuery(s).insertAfter(".clsliSearch:last"));
+                                               }
+                                             }else {
+                                                   if(jQuery(".click-onselect-facet").length > 0 ){
+                                                   jQuery(s).insertAfter(jQuery(".click-onselect-facet").last());
+                                                   }
+                                                   else {
+                                                        v.prepend(s);
+                                                   }
+                                                    
+                                               }
+   
+                                             s.mouseover(function() {
+                                                 v.children("li").removeClass(i.selectClass), e(this).addClass(i.selectClass)
+                                                              }),
+                                             s.click(function(e) {
+                                                 e.preventDefault(),
+                                                     e.stopPropagation();
+                                                     var elementGidSelect=document.getElementsByClassName('genreSelect-pc180n');
+                                                     elementGidSelect.gid.options[0].value = this.getAttribute('gid');
+                                                     jQuery('#frmSearch').append('<input type="hidden" name="ref" value="catsgt" />');
+                                                     jQuery('#frmSearch').submit()
+                                             });
+                                              var c = jQuery('<span class="suggest_category_query" />');
+                                              s.append(c), c.text(r);
+                                              s.append(ArraystrGenreText[intArr]+ " (" + arrayCountSearchGenre[intArr] + ")"),
+                                              n = s
+                                              intArr++;   
+                                              intIndexGenre++;
+                                           
+                                       }							
+                                   }
+                               });
+                           
+                       }), s && s.addClass("last_suggest_category_item")
+                       }
+                   }
+   
+                   function p(t) {
+                       if (t && t.length) {
+                           for (var r = "", a = '<tr><td class="by_any_chance_title">ひょっとして</td><td colspan="2"></td></tr>', s = 0; s < t.length; s++) r += '<li class="click-onselect">', r += 0 == s && s == t.length - 1 ? '<table class="by_any_chance by_any_chance_double">' + a : 0 == s ? '<table class="by_any_chance by_any_chance_first">' + a : s == t.length - 1 ? '<table class="by_any_chance by_any_chance_last">' : '<table class="by_any_chance">', r += '<tr><td rowspan="2" width="50px">', r += '<img src="' + t[s].img_url + '" id="' + t[s].by_any_chance_item_id + '" width="50px">', r += '</td><td colspan="2">', r += '<span class="by_any_chance_url" id="' + t[s].item_id + '" name="' + t[s].url + '">' + t[s].title + "</span>", r += '</td></tr><tr><td class="by_any_chance_price">', r += "￥" + AS1.Util.toPriceFormat(t[s].price), r += '</td><td class="by_any_chance_send_detail">', r += "⇒詳細へ", r += "</td></tr></table></li>";
+                           v.is(":visible") ? v.prepend(r) : v.html(r).show(), jQuery("table.by_any_chance").attr("width", jQuery("ul.ac_results").width()), v.children("li").mouseover(function() {
+                               v.children("li").removeClass(i.selectClass), e(this).addClass(i.selectClass)
+                           }).click(function(t) {
+                               0 !== e(this).find(".by_any_chance_url").length && (title = e(this).find(".by_any_chance_url").text(), item_id = e(this).find(".by_any_chance_url").attr("id"), by_any_chance_item_id = e(this).find("img").attr("id"), t.preventDefault(), t.stopPropagation())
+                           })
+                       }
+                   }
+   
+                   function AddSpanToKeySearh(t, r) {
+                       for (var a = [], s = jQuery("<div />").text(r).html(), n = 0; n < t.length; n++) {
+                           var o = e.trim(t[n]);
+                           o && (o = jQuery("<div />").text(o).html(), o = o.replace(new RegExp(RegExp.quote(s), "ig"), function(e) {
+                               return jQuery("<div />").append(jQuery("<span />").attr("class", i.matchClass).html(e)).html()
+                           }), a.push(o))
+                       }
+                       return a
+                   }
+   
+                   function HiddenResult() {
+                       if (!v.is(":visible")) return !1;
+                       var e = v.children("li." + i.selectClass);
+                       return e.length || (e = !1), e
+                   }
+   
+                   function SetTextToInput() {
+                       if ($currentResult = HiddenResult(), $currentResult) {
+                           if ($currentResult.hasClass("click-onselect"))
+                               return $currentResult.click(), void v.hide();
+                           if ($currentResult.hasClass("clsliSearch"))
+                               return $currentResult.click(), void v.hide();
+                           if ($currentResult.hasClass("click-onselect-facet"))
+                           {
+                               return $currentResult.click(), void v.hide();
+                           }
+                           
+                           jQuery('#header_search_bar').append('<input type="hidden" name="ref" value="kwdsgt" />');
+                           OBJInputSearch.val($currentResult.text().replace(/(\s\/\s|\s\|\s)/g, ' ')), v.hide(),
+                           jQuery('#header_search_bar').submit(),
+                           i.onSelect && i.onSelect.apply(OBJInputSearch[0])
+                       }
+                   }
+   
+                   function f() {
+                       $currentResult = HiddenResult(), $currentResult ? $currentResult.removeClass(i.selectClass).next().addClass(i.selectClass) : v.children("li:first-child").addClass(i.selectClass)
+                   }
+   
+                   function m() {
+                       $currentResult = HiddenResult(), $currentResult ? $currentResult.removeClass(i.selectClass).prev().addClass(i.selectClass) : v.children("li:last-child").addClass(i.selectClass)
+                   }
+   
+                   var OBJInputSearch = e(r).attr("autocomplete", "off"),
+                       v = e(document.createElement("ul")),
+                       S = null,
+                       j = "",
+                       A = new t(i.maxCacheSize),
+                       k = new t(i.maxCacheSize),
+                       b = new t(i.maxCacheSize),
+                       w = new t(i.maxCacheSize),
+                       C = "search",
+                       x = "." + jQuery(r).attr("class");
+   
+   
+   
+                   i.cookie_name && (C = i.cookie_name),
+                       v.addClass(i.resultsClass).appendTo("body"),
+                       SetPoistionResult(),
+   
+                       e(window).on('load', SetPoistionResult).resize(SetPoistionResult),
+                       OBJInputSearch.blur(function() {
+                           setTimeout(function() {
+                               v.hide()
+                           }, 200)
+                       });
+   
+                   try {
+                       v.bgiframe()
+                   } catch (q) {}
+   
+                   OBJInputSearch.focus(function() {
+                       S = setInterval(function() {
+                           j != OBJInputSearch.val() && (DisplaySearchResult(), j = OBJInputSearch.val())
+                       }, 300)
+                   }), OBJInputSearch.blur(function() {
+                       clearInterval(S), S = null
+                   }), OBJInputSearch.keydown(CheckKeyup)
+               },
+   
+               e.fn.suggest = function(t, r) {
+                   if (getCookie('UCAA') == "on") {
+                       t = t + "?opt_site_flg[]=EC&opt_site_flg[]=BOTH";
+                   } else {
+                       t = t + "?opt_site_flg[]=EC&opt_site_flg[]=BOTH&xopt_ad_flg[]=ADULT";
+                   }
+                   return t ? (r = r || {}, r.source = t,
+                       r.delay = r.delay || 100,
+                       r.resultsClass = r.resultsClass || "ac_results",
+                       r.selectClass = r.selectClass || "js-suggest-sample-close text-link-blue",
+                       r.matchClass = r.matchClass || "ac_match",
+                       r.minchars = r.minchars || 1,
+                       r.delimiter = r.delimiter || "\n",
+                       r.onSelect = r.onSelect || !1,
+                       r.maxCacheSize = r.maxCacheSize || 65536,
+                       this.each(function() {
+                           new e.suggest(this, r)
+                       }), this) : void 0
+               }
+       }(jQuery), RegExp.quote = function(e) {
+   
+           return (e + "").replace(/([.?*+^$[\]\\(){}|-])/g, "\\$1")
+       };
+   /*
+   function getCookie(cname) {
+       var name = cname + "=";
+       var decodedCookie = decodeURIComponent(document.cookie);
+       var ca = decodedCookie.split(';');
+       for (var i = 0; i < ca.length; i++) {
+           var c = ca[i];
+           while (c.charAt(0) == ' ') {
+               c = c.substring(1);
+           }
+           if (c.indexOf(name) == 0) {
+               return c.substring(name.length, c.length);
+           }
+       }
+       return "";
+   }
+   */
+   function getCookie(cname) {
+       var name = cname + "=";
+       var decodedCookie = document.cookie;
+       var ca = decodedCookie.split(';');
+       for (var i = 0; i < ca.length; i++) {
+           var c = ca[i];
+           c = c.replace(/^\s+/,'');
+   
+           if (c.indexOf(name) == 0) {
+               return decodeURIComponent(c.substring(name.length, c.length));
+           }
+       }
+       return "";
+   }
+   

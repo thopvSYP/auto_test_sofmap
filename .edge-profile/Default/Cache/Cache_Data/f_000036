@@ -1,0 +1,779 @@
+<!DOCTYPE HTML>
+
+        <html lang="ja">
+        <head>
+            
+
+	<title>ログイン | ソフマップ[sofmap]</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,maximum-scale=1">
+	<meta name="c-format-detection" content="telephone=no">
+
+	<meta http-equiv="Pragma" content="no-cache">
+	<meta http-equiv="Content-Type" content="text/html;CHARSET=UTF-8">
+	<meta name="author" content="sofmap">
+	<meta name="copyright" content="sofmap">
+	<meta content="ログイン | ソフマップ[sofmap]" name="description">
+	<meta content="ログイン | ソフマップ[sofmap]" name="keyword">
+	<link href="https://stg2-account.sofmap.com/images/favicon.ico" rel="SHORTCUT ICON">
+	<meta content="MSHTML 6.00.2800.1276" name="GENERATOR">
+	<meta property="og:image" content="https://stg2-account.sofmap.com/images/ogp.png">
+	<meta name="twitter:image" content="https://stg2-account.sofmap.com/images/ogp.png">
+	
+	<!-- CSS#FB START -->
+	<link href="https://stg2-account.sofmap.com/static/css/foundation/destyle.css?v=202601262340" type="text/css" rel="STYLESHEET">
+	<link href="https://stg2-account.sofmap.com/static/css/foundation/base.css?v=202601262340" type="text/css" rel="STYLESHEET">
+	<link href="https://stg2-account.sofmap.com/static/css/component/component.css?v=202601262340" type="text/css" rel="STYLESHEET">
+	<link href="https://stg2-account.sofmap.com/static/css/component/component_main.css?v=202601262340" type="text/css" rel="STYLESHEET">
+
+	<!-- variable -->
+	<link href="https://stg2-account.sofmap.com/static/css/layout/body.css?v=202601262340" type="text/css" rel="STYLESHEET">
+	<!-- variable -->
+
+	<!-- project style -->
+	<link href="https://stg2-account.sofmap.com/static/css/project/account_main.css?v=202601262340" type="text/css" rel="STYLESHEET">
+	<!-- project style -->
+
+	<link href="https://stg2-account.sofmap.com/static/css/layout/header.css?v=202601262340" type="text/css" rel="STYLESHEET">
+	<link href="https://stg2-account.sofmap.com/static/css/layout/footer.css?v=202601262340" type="text/css" rel="STYLESHEET">
+
+	<!-- site style -->
+	
+		<link href="https://stg2-account.sofmap.com/static/css/theme/sofmap_ec.css?v=202601262340" type="text/css" rel="STYLESHEET">
+	
+	<!-- site style -->
+
+	<link href="https://stg2-account.sofmap.com/static/css/component/utility.css?v=202601262340" type="text/css" rel="STYLESHEET">
+	<!-- CSS#FB END -->
+
+	<!-- JS#FB START -->
+	<script src="https://stg2-account.sofmap.com/images/static/js/jquery-3.3.1.min.js?v=202603111750" type="text/javascript" charset="utf-8"></script>
+	<script src="https://stg2-account.sofmap.com/static/js/header.js?v=202603111750" type="text/javascript" charset="utf-8" defer></script>
+	<script src="https://stg2-account.sofmap.com/static/js/main_res.js?v=202603111750" type="text/javascript" charset="utf-8" defer></script>
+	<!-- JS#FB END -->
+
+	<link href="/images/static/css/parts_vn.css?v=202601262340" type="text/css" rel="STYLESHEET">
+
+	<!-- header sample スタイル -->
+	<style>
+		.header-temp {
+		ul {
+			padding: 30px;
+		}
+
+		ul li {
+			list-style-type: disc;
+			line-height: 1.8;
+			margin: 0 1em 0;
+		}
+
+		ul li a {
+			color: var(--link-blue);
+		}
+		}
+		
+		
+	</style>
+
+	<!-- header sample JS -->
+	<script>
+		function toggleVisibility(elementId) {
+		const elements = document.querySelectorAll('.header-content');
+		elements.forEach(function (element) {
+			element.classList.add('d-none');
+		});
+
+		const elementToShow = document.getElementById(elementId);
+		elementToShow.classList.remove('d-none');
+		}
+
+		// Override navigator.maxTouchPoints for testing
+		Object.defineProperty(navigator, 'maxTouchPoints', {
+			get: function() {
+				return 0;
+			},
+			configurable: true
+		});
+	</script>
+                    <script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit" async defer></script>
+            
+            <script type="text/javascript">
+                var onloadCallback = function() {
+                        grecaptcha.render('g-recaptcha-widget', {
+                            'sitekey' : '6LfzlNMpAAAAAOFkhZAiJ3n5-McXUt4jWlSNlWeg'
+                        });
+                };
+            </script>
+            <style>
+                .grecaptcha-badge { 
+                    z-index: 100;
+                }
+            </style>
+        </head>
+        <body id="login" class="theme--account theme--sofmap-ec page--login">
+            <!--[contents_id：G5_WWW_GLOBAL_HEADER_1 no-record]--><!--/[contents_id：G5_WWW_GLOBAL_HEADER_1 no-record]-->
+
+<header class="is-minimal d-contents">
+      <div class="l-header">
+        <div class="l-header-nav">
+        <div class="d-flex items-center">
+    <!--[contents_id：G5_ACC_GLOBAL_HEADER_3, sub_contents_id：0, Priority：0, genre：, SKU：, Flow：, category：HTML_PARTS, adult：, site：]--><div id="nav_btn" class="js-nav_btn">
+    <div class="ic js-hover-next-element-show">
+        <button><span class="c-icon-bento-menu text-20 sp:text-18 bg-gray-666 mb-1"></span></button>
+    </div>
+    <ul id="related_services_list" class="js-related_services_list js-hover-target">
+        <li>
+            <a href="https://stg2-www.sofmap.com/" onclick="ga('send','event','banner','click','pc_gheader_ban_sofmapcom',1);">
+                <span><img src="/static/css/icon/logo-sofmap-com.svg" alt="ソフマップドットコム" /></span>
+                <p>ソフマップドットコム</p>
+            </a>
+            <div class="child bg_sofmap" style="display: none;">
+                <span>
+                    <h3><a href="https://stg2-www.sofmap.com/" onclick="ga('send','event','banner','click','pc_gheader_ban_sofmapcom',1);">パソコンの通販なら ソフマップドットコム</a></h3>
+                    <div class="col2link">
+                        <p><a href="https://stg2-www.sofmap.com/product_list.aspx?gid=001010" target="_blank">パソコン</a></p>
+                        <p><a href="https://stg2-www.sofmap.com/product_list.aspx?gid=001020" target="_blank">ゲーミングパソコン・デバイス</a></p>
+                        <p><a href="https://stg2-www.sofmap.com/product_list.aspx?gid=001030" target="_blank">PCパーツ</a></p>
+                        <p><a href="https://stg2-www.sofmap.com/product_list.aspx?gid=001040" target="_blank">液晶モニター・周辺機器</a></p>
+                        <p><a href="https://stg2-www.sofmap.com/product_list.aspx?gid=001050" target="_blank">パソコンソフト</a></p>
+                        <p><a href="https://stg2-www.sofmap.com/product_list.aspx?gid=001060" target="_blank">インク・メディア・電池</a></p>
+                        <p><a href="https://stg2-www.sofmap.com/product_list.aspx?gid=001070" target="_blank">スマートフォン</a></p>
+                        <p><a href="https://stg2-www.sofmap.com/product_list.aspx?gid=001080" target="_blank">カメラ・ビデオカメラ</a></p>
+                        <p><a href="https://stg2-www.sofmap.com/product_list.aspx?gid=001110" target="_blank">家電・照明</a></p>
+                        <p><a href="https://stg2-www.sofmap.com/product_list.aspx?gid=001130" target="_blank">キッチン家電</a></p>
+                    </div>
+                </span>
+            </div>
+        </li>
+        <li>
+            <a href="https://stg2-a.sofmap.com/" onclick="ga('send','event','banner','click','pc_gheader_ban_asofmapcom',1);">
+                <span><img src="/static/css/icon/logo-akisof.svg" alt="ゲーム･アニメ･ホビー専門" /></span>
+                <p>ゲーム･アニメ･ホビー専門</p>
+            </a>
+            <div class="child bg_akisof global_header_disp_none">
+                <span>
+                    <h3>
+                        <a href="https://stg2-a.sofmap.com/" onclick="ga('send','event','banner','click','pc_gheader_ban_asofmapcom',1);">
+                            <i class="txtXS">ゲーム･アニメ･ホビー専門</i><br />
+                            アキバ☆ソフマップ
+                        </a>
+                    </h3>
+                    <div class="col1link">
+                        <p><a href="https://stg2-a.sofmap.com/product_list.aspx?gid=002110" target="_blank">ゲーム</a></p>
+                        <p><a href="https://stg2-a.sofmap.com/product_list.aspx?gid=002120" target="_blank">映像</a></p>
+                        <p><a href="https://stg2-a.sofmap.com/product_list.aspx?gid=002130" target="_blank">音楽</a></p>
+                        <p><a href="https://stg2-a.sofmap.com/product_list.aspx?gid=002140" target="_blank">ホビー</a></p>
+                        <p><a href="https://stg2-a.sofmap.com/product_list.aspx?gid=002310" target="_blank">アニメガ</a></p>
+                        <p><a href="https://stg2-a.sofmap.com/product_list.aspx?gid=002210" target="_blank">R18 成人向け(アダルト)</a></p>
+                    </div>
+                </span>
+            </div>
+        </li>
+        <li>
+            <a href="https://stg2-used.sofmap.com/" onclick="ga('send','event','banner','click','pc_gheader_ban_recolle',1);">
+                <span><img class="w-65" src="/static/css/icon/logo-recolle.svg" alt="中古販売専門「リコレ！」" /></span>
+                <p>中古販売専門「リコレ！」</p>
+            </a>
+            <div class="child bg_recole global_header_disp_none">
+                <span>
+                    <h3><a href="https://stg2-used.sofmap.com/" onclick="ga('send','event','banner','click','pc_gheader_ban_recolle',1);">使い捨てない、体験を。　中古販売専門「リコレ！」</a></h3>
+                    <div class="col2link">
+                        <p><a href="https://stg2-used.sofmap.com/r/category/pc" target="_blank">パソコン</a></p>
+                        <p><a href="https://stg2-used.sofmap.com/r/category/smp" target="_blank">スマホ</a></p>
+                        <p><a href="https://stg2-used.sofmap.com/r/category/tab" target="_blank">タブレット</a></p>
+                        <p><a href="https://stg2-used.sofmap.com/r/category/wtc" target="_blank">スマートウォッチ</a></p>
+                        <p><a href="https://stg2-used.sofmap.com/r/category/mac" target="_blank">Mac</a></p>
+                        <p><a href="https://stg2-used.sofmap.com/r/category/iphone" target="_blank">iPhone</a></p>
+                        <p><a href="https://stg2-used.sofmap.com/r/category/ipad" target="_blank">iPad</a></p>
+                        <p><a href="https://stg2-used.sofmap.com/r/category/surface" target="_blank">Surface</a></p>
+                        <p><a href="https://stg2-used.sofmap.com/r/category/video" target="_blank">ビデオカメラ</a></p>
+                        <p><a href="https://stg2-used.sofmap.com/r/category/cam" target="_blank">デジタルカメラ</a></p>
+                    </div>
+                </span>
+            </div>
+        </li>
+        <li>
+            <a href="https://raku-uru.sofmap.com/" onclick="ga('send','event','banner','click','pc_gheader_ban_rakuulu',1);" target="_blank">
+                <span><img class="w-90" src="/static/css/icon/logo-rakuuru.svg" alt="買取総合サービス「ラクウル」" /></span>
+                <p>買取総合サービス「ラクウル」</p>
+            </a>
+            <div class="child bg_rakuuru global_header_disp_none">
+                <span>
+                    <h3><a href="https://stg2-raku-uru.sofmap.com/" onclick="ga('send','event','banner','click','pc_gheader_ban_rakuulu',1);">買取総合サービス「ラクウル」</a></h3>
+                    <div class="col2link">
+                        <p><a href="https://stg2-raku-uru.sofmap.com/contents/?cid=W_GUIDE_KAITORI">買取の流れ</a></p>
+                        <p><a href="https://stg2-raku-uru.sofmap.com/contents/?cid=W_GUIDE_POINTS">買取に出す前に</a></p>
+                        <p><a href="https://stg2-raku-uru.sofmap.com/contents/index.aspx?cid=W_GUIDE">使い方ガイド</a></p>
+                        <p><a href="https://stg2-raku-uru.sofmap.com/search/">買取アイテム金額検索</a></p>
+                    </div>
+                    <div class="columns-2box">
+                        <div class="column">
+                            <a href="https://itunes.apple.com/jp/app/id1410308806" target="_blank"><img src="/static/css/icon/domain_link/raku-uru_btn_appstore.svg" alt="買取総合サービス「ラクウル」" /></a>
+                        </div>
+                        <div class="column">
+                            <a href="https://play.google.com/store/apps/details?id=com.sofmap.rakuuru" target="_blank"><img src="/static/css/icon/domain_link/raku-uru_btn_googleplay.svg" alt="買取総合サービス「ラクウル」" /></a>
+                        </div>
+                    </div>
+                </span>
+            </div>
+        </li>
+        <li>
+            <a href="https://stg2-119.sofmap.com/" onclick="" target="_blank">
+                <span><img class="w-80" src="/static/css/icon/logo-119.png" alt="くらし応援119" /></span>
+                <p>くらし応援119</p>
+            </a>
+            <div class="child global_header_disp_none">
+                <span>
+                    くらし応援119
+                </span>
+            </div>
+        </li>
+        <li>
+            <a href="https://stg2-www.sofmap.com/pages/?id=gaming_zone&amp;sid=0" onclick="ga('send','event','banner','click','pc_gheader_ban_gamingzone',1);" target="_blank">
+                <span><img src="/static/css/icon/logo-gaming-zone.png" alt="eスポーツ関連総合サイト『GAMING ZONE（ゲーミング・ゾーン）』" /></span>
+                <p>ゲーミング特集サイト</p>
+            </a>
+            <div class="child bg_gaming global_header_disp_none z-22" style="display: none;">
+                <span class="wh gaming">
+                    <h3><a href="https://stg2-www.sofmap.com/pages/?id=gaming_zone&amp;sid=0" onclick="ga('send','event','banner','click','pc_gheader_ban_gamingzone',1);">GAMING ZONE 最新ゲーミングPC・デバイス特集</a></h3>
+                    <div class="col2link wh">
+                        <p><a href="https://stg2-www.sofmap.com/pages/?id=gaming_zone#pickup" target="_blank">ピックアップ商品</a></p>
+                        <p><a href="https://stg2-www.sofmap.com/pages/?id=gaming_zone#cp" target="_blank">セール・特集情報</a></p>
+                        <p><a href="https://stg2-www.sofmap.com/contents/?id=gaming_zone&amp;sid=column" target="_blank">お役立ちコラム</a></p>
+                        <p><a href="https://stg2-www.sofmap.com/pages/?id=gaming_zone#search1" target="_blank">価格で探す</a></p>
+                        <p><a href="https://stg2-www.sofmap.com/pages/?id=gaming_zone#search2" target="_blank">GPUで探す</a></p>
+                        <p><a href="https://stg2-www.sofmap.com/pages/?id=gaming_zone#search4" target="_blank">メーカーで探す</a></p>
+                    </div>
+                </span>
+            </div>
+        </li>
+        <li class="has-no-border">
+            <a href="https://stg2-www.sofmap.com/pages/?id=esports_studio_akiba&amp;sid=0" onclick="ga('send','event','banner','click','pc_gheader_ban_esports_studio',1);">
+                <span><img src="/static/css/icon/logo-esports-studio.png" alt="" /></span>
+                <p>eSports Studio AKIBA</p>
+            </a>
+        </li>
+    </ul>
+</div>
+<!--/[contents_id：G5_ACC_GLOBAL_HEADER_3, sub_contents_id：0]--><!-- CLMT:2026/03/18 18:40:59 -->
+
+	<a class="l-header__item--button header-item--01" href="https://stg2-www.sofmap.com/">
+	    <div class="l-header__image--logo"><img src="https://stg2-account.sofmap.com/static/css/icon/logo-sofmap-ec-blue.svg" alt="ソフマップ・ドットコム"></div>
+	</a>
+</div>
+
+          <div class="l-header__item header-item--02">
+            <!--// for logged out //-->
+            
+        
+        <a class="l-header__button--customer has-icon-chevron-bottom js-hover-next-element-show">
+            <img src="https://stg2-account.sofmap.com/static/css/icon/icon-customer-white.svg" alt="">
+            <span>会員ログイン</span>
+            <span class="ml-auto"><span class="c-mask-chevron"></span></span>            
+        </a>
+        
+    
+
+  <div class="l-header__hover-panel--customer js-hover-target p-header__balloon">
+    <div class="p-header__balloon__container--button">
+    
+      <a class="c-btn p-header__button--login" href="https://stg2-account.sofmap.com/login/login.aspx?member_type=member&RURL=https%3a%2f%2fstg2-www.sofmap.com%2findex.aspx">ログイン</a>
+      <p class="fs-xs mt-3">まだ会員登録されていない方はこちら</p>
+      
+        <button data-id--modal="p-id-modal-header-regist" class="c-btn p-header__button--regist js-btn-modal-unique">新規会員登録</button>
+      
+    </div>
+    <div class="p-header__balloon__container--list pb-2">
+      <h2>会員サービス</h2>
+      <ul class="p-child__list">
+        <li><a href="https://stg2-account.sofmap.com/point_card/index.aspx">会員カード</a></li>
+        <li><a href="https://stg2-account.sofmap.com/wishlist/index.aspx">お気に入り</a></li>
+        <li><a href="https://stg2-order.sofmap.com/order_history/list.aspx">お買い物履歴</a></li>
+        <li><a href="https://stg2-account.sofmap.com/coupon/list.aspx">クーポン</a></li>
+        <li><a href="https://stg2-account.sofmap.com/review/list.aspx">投稿済みレビューリスト</a></li>
+        <li><a href="https://stg2-account.sofmap.com/customer_info/edit.aspx">会員情報変更</a></li>
+        <li><a href="https://stg2-account.sofmap.com/address/list.aspx">お届け先リスト</a></li>
+        <li><a href="https://stg2-account.sofmap.com/sns/index.aspx">ログイン連携</a></li>
+        <li><a href="https://stg2-account.sofmap.com/creditinfo/index.aspx">通常注文用クレジットカード情報</a></li>
+        
+            <li><a href="https://stg2-account.sofmap.com/customer/clubs_upgrade/entry.aspx">会員種別アップグレード</a></li>
+
+      </ul>
+    </div>
+  </div>
+  <!-- /.l-header__hover-panel--customer -->
+  <!--// end for logged out //-->
+
+  <!--// end for logged in //-->
+
+            <!--// end for logged in //-->
+          </div>
+        </div>
+      </div><!-- /.l-header -->
+      <div class="l-header-bar">
+        <div class="l-header-bar--center">
+        </div>
+        <div class="l-header-bar--right">
+          <img class="l-header-bar--right__logo" src="https://stg2-account.sofmap.com/static/css/icon/logo-bicG-header-bar.svg" alt="BicCamera GROUP">
+        </div>
+      </div><!-- /.l-header-bar -->
+      <div class="l-header-bar__panel-parent">
+        <div class="l-header__panel--akisof js-hover-panel-akisof p-header-bar__hover-panel" style="left: 18.3906px;">
+          <div class="p-header-bar__hover-panel__inner">アキバ☆ソフマップ</div>
+        </div>
+        <div class="l-header__panel--used js-hover-panel-used p-header-bar__hover-panel" style="left: 144.172px;">
+          <div class="p-header-bar__hover-panel__inner">中古販売専門店リコレ！</div>
+        </div>
+        <div class="l-header__panel--rakuuru js-hover-panel-rakuuru p-header-bar__hover-panel" style="left: 301.484px;">
+          <div class="p-header-bar__hover-panel__inner">買取総合サービス ラクウル</div>
+        </div>
+        <div class="l-header__panel--gaming js-hover-panel-gaming p-header-bar__hover-panel" style="">
+          <div class="p-header-bar__hover-panel__inner">ゲーミング特集サイト</div>
+        </div>
+      </div>
+    <div class="l-overlay"></div>
+</header>
+
+<div class="p-overlay is-modal-header-regist"></div>
+<section class="c-modal__box has-head p-id-modal-header-regist" id="regist_area">
+</section>
+
+<script src="https://static-fe.payments-amazon.com/checkout.js" charset="utf-8"></script>
+<!-- <link href="/static/css/theme/sofmap_a.css" type="text/css" rel="STYLESHEET"> -->
+<!-- <link href="/static/css/theme/sofmap_used.css" type="text/css" rel="STYLESHEET"> -->
+<link href="/static/css/project/account_main.css?v=202601262340" type="text/css" rel="STYLESHEET">
+
+<!-- modal -->
+<div class="l-overlay is-second-modal"></div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // check refer site for setting class of body
+      var strGetSiteTypeRefer = "COM";
+      $("body").removeClass("theme--sofmap-ec");
+      $("body").removeClass("theme--sofmap-a");
+      $("body").removeClass("theme--sofmap-used");
+      if(strGetSiteTypeRefer == "RIKORE"){
+        $("body").addClass("theme--sofmap-used");
+      }else{
+        $("body").addClass("theme--sofmap-ec");
+      }
+      getPointBalance();
+      getModalRegist();
+    });
+
+     function getModalRegist(){
+        jQuery.ajax({
+            url: "https://stg2-account.sofmap.com/header/include/modal_regist_part.aspx",
+            timeout: 5000,
+            dataType: "html",
+            type:"GET",
+            cache: false,
+            contentType: "application/x-www-form-urlencoded; charset=Shift_JIS",
+            success: function(data, status)
+            {
+                $('#regist_area').html(data);
+                $("#AmazonPayButton2").addClass("w-full c-btn-m1");
+            }, 
+            error: function(data, status)
+            {
+            },
+            complete: function(XMLHttpRequest, status) {
+            }
+        });
+    }
+    
+    function getPointBalance(){
+        $.ajax({
+            url: "https://stg2-account.sofmap.com/header/point_parts.aspx",
+            timeout: 5000,
+            dataType: "html",
+            type:"GET",
+            cache: false,
+            contentType: "application/x-www-form-urlencoded; charset=utf-8",
+            beforeSend: function() {
+                // Any preprocessing before the request is sent
+            },
+            success: function(data, status) {
+              $("#point_balance").html($(data).find("div#pointBalance").html());
+              $("#point_bic").html($(data).find("div#pointBic").html());
+            },
+            error: function(XMLHttpRequest, textStatus, errorThrown) {
+                // Handle error
+            },
+            complete: function(XMLHttpRequest, status) {
+                // Actions to perform after the request completes, regardless of success or failure
+            }
+        });
+    }
+			$(function () {
+				if($('div.c-breadcrumb__container > nav.c-breadcrumb').length > 0)
+				{
+				  initBreadscrum();
+				}
+			});
+
+			function initBreadscrum(){
+				let referURL = "COM";
+				if (referURL == "AKB")
+				{
+					$('div.c-breadcrumb__container > nav.c-breadcrumb > ol > li > a').first().text("アキバ☆ソフマップ");
+					$('div.c-breadcrumb__container > nav.c-breadcrumb > ol > li > a').first().attr("href", "https://stg2-a.sofmap.com/");
+				}
+				else if (referURL == "119")
+				{
+					$('div.c-breadcrumb__container > nav.c-breadcrumb > ol > li > a').first().text("くらし応援119");
+					$('div.c-breadcrumb__container > nav.c-breadcrumb > ol > li > a').first().attr("href", "https://stg2-119.sofmap.com/");
+				}
+				else if (referURL == "RIKORE")
+				{
+					$('div.c-breadcrumb__container > nav.c-breadcrumb > ol > li > a').first().text("リコレ！");
+					$('div.c-breadcrumb__container > nav.c-breadcrumb > ol > li > a').first().attr("href", "https://stg2-used.sofmap.com/");
+				}
+				else
+				{
+					$('div.c-breadcrumb__container > nav.c-breadcrumb > ol > li > a').first().text("ソフマップ・ドットコム");
+					$('div.c-breadcrumb__container > nav.c-breadcrumb > ol > li > a').first().attr("href", "https://stg2-www.sofmap.com/");
+				}
+			}
+</script><!--[contents_id：G5_ACC_LOGIN_EDIT_TOP_1 no-record]--><!--/[contents_id：G5_ACC_LOGIN_EDIT_TOP_1 no-record]-->
+            
+            <div>
+                <main class="l-main bg-gray-f4 pt-6 sp:pt-0">
+                    <div class="c-article c-form-container--col1 p-10 sp:px-5 sp:px-4">
+                        
+                                    <h2 class="c-form-head-s sp:text-17 has-left-border">ソフマップ会員ログインはこちら</h2>
+                        
+                       <div class="d-flex gap-x-16 items-start ml:flex-col">
+                            <section class="w-1/2 c-form-style-01 ml:w-full ml:pt-0">
+                                <h3 class="c-form-head-s mt-6 mb-5 sp:text-17 ml:d-none">登録メールアドレスでログイン</h3>
+                                <div class="p-login-toggle-form-container">
+                                    <button class="min-ml:d-none ml:p-login-slide-toggle js-slide-toggle-next-element c-btn c-btn-blue-fill c-btn-2 has-icon-center w-full text-l">
+                                        <img class="min-ml:d-none w-1p5em" src="/static/css/icon/icon-mail-white-line.svg" alt="">
+                                        <span class="min-ml:d-contents c-btn-text">登録メールアドレスでログイン</span>
+                                    </button>
+                                    
+                                    <div class="min-ml:d-contents js-toggle-content p-4 pb-5" style="display: none;">
+                                        
+                                        <hr class="my-6"><!-- Show only on error -->
+                                        
+                                        <form name="frmLogin" action="https://stg2-account.sofmap.com/login/login.aspx?rc=on" method="post" onsubmit="" id="form_login">
+                                            
+                                            <input type="hidden" name="dept_id" value="s0000000"/>
+                                            <input type="hidden" name="member_type" value="member"/>
+                                            <input type="hidden" name="validation" value="on"/>
+                                            <input type="hidden" name="login_url" value="http://stg2-account.sofmap.com/login/login.aspx"/>
+                                            <input type="hidden" name="login_url_parameter" value="?member_type=member&RURL=https://stg2-www.sofmap.com/index.aspx&rc=on"/>
+                                            
+                                            <input type="hidden" name="lt" id="lt" value="ca328047bd264825b333aee644af2275" />
+                                            <input type="hidden" name="nk" id="nk" value="bWEDKxH/0uudLpCI6MGAqVlw/AL7aWAtMsLO7Z5sP8CJrnUEfCoTljxVzKM4UJKMJmFaOkXo8gE6RjEaDeEI1aAsx4b6bZ7teXhFlmIhgXnHcChkHdxQ+A==" />
+                                            <input type="hidden" name="REQ" value=""/>
+                                            <input type="hidden" name="RURL" value="https%3a%2f%2fstg2-www.sofmap.com%2findex.aspx"/>
+                                            <input type="hidden" name="recaptcha_site" id="recaptcha_site" value="LOGIN" />
+                                            <input type="hidden" name="recaptcha_res" id="recaptcha_res" value="true" />
+                                            <input type="hidden" name="recaptcha_scr" id="recaptcha_scr" value="0.9" />
+                                            <input type="hidden" name="recaptcha_err" id="recaptcha_err" value="INVALID_REASON_UNSPECIFIED" />
+                                            <input type="hidden" name="recaptcha_cha_ts" id="recaptcha_cha_ts" value="2024-07-11T02:44:59.452Z" />
+                                            <input type="hidden" name="recaptcha_hst" id="recaptcha_hst" value="stg2" />
+                                            <input type="hidden" name="recaptcha_act" id="recaptcha_act" value="LOGIN" />
+                                            <input type="hidden" id="g-token" name="g-token" value="" />
+                                            <input type="hidden" id="action-type" name="action-type" value="01" />
+                                            
+                                                <input type="hidden" id="url-api" name="url-api" value="https://stg2-account.sofmap.com/recaptcha/V2.aspx" />
+                                                <input type="hidden" id="site-key" name="site-key" value="6LfzlNMpAAAAAOFkhZAiJ3n5-McXUt4jWlSNlWeg" />
+                                                <input type="hidden" name="recaptcha_ver" id="recaptcha_ver" value="2" />
+                                            
+                                            <input type="hidden" id="error-page" name="error-page" value="/error.aspx" />
+                                            <!--[contents_id：G5_ACC_LOGIN_EDIT_BODY_1 no-record]--><!--/[contents_id：G5_ACC_LOGIN_EDIT_BODY_1 no-record]-->
+                                            <!--[contents_id：G5_ACC_LOGIN_EDIT_BODY_2 no-record]--><!--/[contents_id：G5_ACC_LOGIN_EDIT_BODY_2 no-record]-->
+                                            
+                                                <div id="mess-recaptcha">
+                                                    <p class="msg-recaptcha-valid">認証が正しく行われませんでした。<p>
+                                                    <p class="msg-recaptcha-valid">お手数ですが再度ご入力をお願いします。</p>
+                                                </div>
+                                            
+                                            <ul class="c-list-text has-asterisk text-xs text-red mt-0 mb-4">
+                                                <li>アルファベット・数字はすべて「半角」でご入力ください。</li>
+                                            </ul>
+                                            <input id="customer_id" class="d-block h-3em w-full mb-3" type="email" name="3a21bdda3b1a4af885557ea5a1dd588b" value="" maxlength="128" tabindex="1" placeholder="メールアドレス(ID)">
+                                            
+                                                <!--[contents_id：G5_ACC_LOGIN_EDIT_BODY_3 no-record]--><!--/[contents_id：G5_ACC_LOGIN_EDIT_BODY_3 no-record]-->
+                                            
+                                            <hr class="my-6"><!-- Show only on error -->
+                                            <input  id="custom_pass" class="d-block h-3em w-full" type="password" name="474b0f544e0443c3b8ec812f5c4e28cd" value="" maxlength="16" tabindex="2" placeholder="パスワード">
+                                        
+                                            <!--[contents_id：G5_ACC_LOGIN_EDIT_BODY_4 no-record]--><!--/[contents_id：G5_ACC_LOGIN_EDIT_BODY_4 no-record]-->
+
+                                            
+
+                                            <div class="notification">
+                                                
+                                                
+                                                
+                                                <fieldset class="mt-6 mb-3">
+                                                    <div class="c-checkbox-set items-center">
+                                                        <input type="checkbox" name="" value="" tabindex="5" id="id-regist" />
+                                                        <label for="id-regist" class="text-m">IDを保存する</label>
+                                                    </div>
+                                                </fieldset>
+                                                
+                                                        <div class="g-recaptcha" id="g-recaptcha-widget" data-sitekey="6LfzlNMpAAAAAOFkhZAiJ3n5-McXUt4jWlSNlWeg" data-callback="handleEvent"></div>
+                                                        <div id="msg-err-cb-recaptcha" style="display:none;">
+                                                            <p>認証が正しく行われませんでした。</p>
+                                                            <p>ページを再読込し、再度お試しいただけますでしょうか。</p>
+                                                        </div>
+                                                        <br>
+                                                        
+                                                        <a id="btn-login" onclick='javascript:submitForm()' class="c-btn c-btn-blue-fill c-btn-2 w-full text-l mb-5" href="javascript:" tabindex="4" style="display:none;">
+                                                            <span class="c-btn-text">ログイン</span>
+                                                            <span class="c-mask-chevron"></span>
+                                                        </a>
+
+                                                    <!--[contents_id：G5_ACC_LOGIN_EDIT_BODY_5 no-record]--><!--/[contents_id：G5_ACC_LOGIN_EDIT_BODY_5 no-record]-->
+                                                <ul class="d-flex flex-col gap-y-2 text-m">
+                                                    <li><a class="c-text-link-blue has-icon" href="https://stg2-account.sofmap.com/reminder/index.aspx" tabindex="6"><span class="c-icon--arrow mt-1 mr-1"></span>パスワードを忘れた場合はこちら</a></li>
+                                                    <li><a class="c-text-link-blue has-icon" href="https://www.sofmap.com/contents/?id=member&amp;sid=troubleshooting" tabindex="7"><span class="c-icon--arrow mt-1 mr-1"></span>うまくログインできない場合はこちら</a></li>
+                                                </ul>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="w-1/2 pt-6 pb-8 px-8 bg-gray-f4 ml:d-contents">
+                                <div class="ml:w-full">
+                                    <hr class="min-ml:d-none bdr-gray-ddd my-8">
+                                    <h3 class="c-form-head-s sp:text-17 mb-6 ml:mb-4">外部サイトIDでログイン</h3>
+                                    <div class="d-flex flex-col gap-y-4">
+                                        
+                                                <a class="c-btn c-btn-yahoo-red-fill c-btn-2 has-icon-center w-full text-l" href="https://stg2-account.sofmap.com/login/login.aspx?member_type=member&RURL=https://stg2-www.sofmap.com/index.aspx&rc=on&yahoo_act=LOGIN" tabindex="8">
+                                                <img class="w-1p5em" src="https://stg2-account.sofmap.com/images/static/img/ic_yahoo_wh.svg" alt="">
+                                                    <span class="c-btn-text">Yahoo! JAPAN IDでログイン</span>
+                                                </a>
+                                        
+                                        <hr class="bdr-gray-ddd ml:d-none">
+                                        <div id="AmazonPayButton1" class="amz_loginbtn" style="height: 45px;"></div><script src="https://static-fe.payments-amazon.com/checkout.js" charset="utf-8"></script><script type="text/javascript" charset="utf-8">amazon.Pay.renderButton('#AmazonPayButton1', {merchantId: 'AGRM8QEODZCR2',ledgerCurrency: 'JPY',sandbox: true,checkoutLanguage: 'ja_JP',productType: 'SignIn',placement: 'Other',buttonColor: 'Gold',signInConfig:{payloadJSON: '{"storeId":"amzn1.application-oa2-client.a2927fb5837c484d8a9e11c257e9b871","signInReturnUrl":"https://stg2-account.sofmap.com/sns/xt_amazon_login.aspx","signInScopes":["name","email","postalCode"]}',signature: 'dagMTCy8Y9KmQ0acjTWRRSDFY9rAiCc1Ab8AAMUG7SYbeG+njY27SO3QpnQaTffieSMAWScan8L06na3+dwAHf/6jkBsM0SFmnNVKtlEb3LvOmr7tBo5Zp5ClWG+1Jw1QPqktv6wq6XLdmBwd1zg+bRWWYsB6i6VXII88lMiQKwJm0e6Bs1CWwxRvdyQFH8Yz/u7jhvrYJMqXVYXulDeqU7ceXXUWBCuWp+Rf/CQahk4Oq/aivlIeUmx74Iq4JOb9w1lS6kGaCqzR9/zhj1q8gPK2T+hCzW96jWmNQEKa+whM2dZfA59NQTZjlvI65dL8Te7IA6879LRlB11SPD9mg==',publicKeyId: 'AEKFDANG5W6M4QZ7XWCWPN2Y'}});</script>
+                                        
+                                        
+                                        
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+            
+                    <div class="c-article c-form-container--col1 p-10 sp:px-5 mt-10">
+                        <!-- フリーHTMLここから -->
+                        <!--[contents_id：G5_ACC_LOGIN_EDIT_BODY_8 no-record]--><!--/[contents_id：G5_ACC_LOGIN_EDIT_BODY_8 no-record]-->
+                        <h2 class="c-form-head-s sp:text-17">
+                            <img src="/static/css/icon/icon-biginner.svg" alt="" class="pr-2 pl-2">まだ会員登録されていない方はこちら
+                        </h2>
+                        <p class="text-m mb-5">「会員特価」「買い物リスト」「メールマガジン配信」等のサービスをご利用いただくためには、「ソフマップ会員」の登録が必要です。
+                            <br class="ml:d-none">登録、ご利用は無料です。
+                        </p>
+                        <!-- フリーHTMLここまで -->
+
+                        <div class="d-flex gap-x-16 items-start ml:flex-col">
+                            <section class="w-1/2 pt-18 c-form-style-01 ml:w-full ml:pt-0">
+                                <a class="c-btn c-btn-blue-fill c-btn-2 has-icon-center w-full text-l" href="https://stg2-account.sofmap.com/customer/entry.aspx">
+                                    <img class="w-1p5em" src="https://stg2-account.sofmap.com/images/static/img/ic_mail_wh.svg" alt="">
+                                    <span class="c-btn-text">メールアドレスで新規登録</span>
+                                </a>
+                            </section>
+                            <section class="w-1/2 pt-6 pb-8 px-8 bg-gray-f4 ml:d-contents">
+                                <div class="ml:w-full">
+                                    <hr class="min-ml:d-none bdr-gray-ddd my-8">
+                                    <h3 class="c-form-head-s sp:text-17 mb-6 ml:mb-4">外部サイトIDで新規登録</h3>
+                                    <div class="d-flex flex-col gap-y-4">
+                                        
+                                                <a class="c-btn c-btn-yahoo-red-fill c-btn-2 has-icon-center w-full text-l" href="https://stg2-account.sofmap.com/login/login.aspx?member_type=member&RURL=https://stg2-www.sofmap.com/index.aspx&rc=on&yahoo_act=REGIST" tabindex="8">
+                                                    <img class="w-1p5em" src="https://stg2-account.sofmap.com/images/static/img/ic_yahoo_wh.svg" alt="">
+                                                    <span class="c-btn-text">Yahoo! JAPAN IDで新規登録</span>
+                                                </a>
+                                        
+                                        <hr class="bdr-gray-ddd ml:d-none">
+                                        <div id="AmazonPayButton2" class="amz_loginbtn" style="height: 45px;"></div><script src="https://static-fe.payments-amazon.com/checkout.js" charset="utf-8"></script><script type="text/javascript" charset="utf-8">amazon.Pay.renderButton('#AmazonPayButton2', {merchantId: 'AGRM8QEODZCR2',ledgerCurrency: 'JPY',sandbox: true,checkoutLanguage: 'ja_JP',productType: 'SignIn',placement: 'Other',buttonColor: 'Gold',signInConfig:{payloadJSON: '{"storeId":"amzn1.application-oa2-client.a2927fb5837c484d8a9e11c257e9b871","signInReturnUrl":"https://stg2-account.sofmap.com/sns/xt_amazon_regist.aspx","signInScopes":["name","email","postalCode"]}',signature: 'LjLcFAdtrc/6Dk6+xw6u7LA+7oy/O0dXXU4mjxCTYPQ7liw7d2F88zaw2TrsqAihX8fohDgket6v1wniJ13o2GhMc96d00xV06SYYe/mDOcTMNl3nj+8UKz2y7ryDyEmx3RoP7I/yaWqX/LgKZqKRqggfb/JuNRKmci6u19rSEn31XKgqcUBak72OWKmUcIz2J6risizQDiNgTjxMTuUFzLPIY1Z9eanMWBPossgT6xJBq5Z1CTC/65q5Yw93wyBuHECVRWdGVvs2WxtzNFiQ3x9Pkat4g53EiKjm/ZIkpIVHullk/Tm69pcb1cblq+MQelUqK6XpWLw8/+LGOagEg==',publicKeyId: 'AEKFDANG5W6M4QZ7XWCWPN2Y'}});</script>
+                                        
+                                        
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                        <!--[contents_id：G5_ACC_LOGIN_EDIT_BODY_11 no-record]--><!--/[contents_id：G5_ACC_LOGIN_EDIT_BODY_11 no-record]-->
+                    </div>
+                </main>
+            </div>
+            
+            <!--[contents_id：G5_ACC_LOGIN_EDIT_FOOT_1 no-record]--><!--/[contents_id：G5_ACC_LOGIN_EDIT_FOOT_1 no-record]-->
+
+            <footer class="l-footer is-minimal">
+    <a href="#" id="js-pagetop" class="p-pagetop"><img src="/static/css/icon/arrow-pagetop.svg" alt=""></a>
+    <div class="l-fooer-policy__container">
+        <ul class="l-fooer-policy__list">
+            <li class="is-privacy">
+                <a href="https://privacymark.jp/" target="_blank"><img src="https://www.sofmap.com/ec/top/10580024_10_75_jp.gif"></a>
+                <ul class="c-list-text has-dot">
+                    <li><a href="/contents/?id=regulation&amp;sid=privacypolicy" target="_blank">個人情報保護方針</a></li>
+                    <li><a href="/contents/?id=regulation&amp;sid=secondhand" target="_blank">古物営業法に基づく表示</a></li>
+                </ul>
+            </li>
+            
+            <li class="is-eftc">
+                <a href="https://www.eftc.or.jp/" target="_blank">
+                    <img src="https://www.sofmap.com/images/system_icon/static/img/img_safety.gif">
+                </a>
+                <p>ソフマップは、消費者庁・公正取引委員会認定ルールに従った適正な表示を推進しています。</p>
+            </li>
+        </ul>
+    </div>
+    
+    <small class="l-footer-copyright">
+        Copyright © 2000 Sofmap Co., Ltd. All Rights Reserved.
+    </small>
+</footer>
+
+
+	<SCRIPT language="JavaScript">
+	var request = new XMLHttpRequest();
+	request.open("GET", "https://stg2-www.sofmap.com/"+"login_linkage/pixel.aspx");
+	request.withCredentials = true;
+	request.send(null);
+	
+	var request2 = new XMLHttpRequest();
+	request2.open("GET", "https://stg2-a.sofmap.com/"+"login_linkage/pixel.aspx");
+	request2.withCredentials = true;
+	request2.send(null);
+
+    var request3 = new XMLHttpRequest();
+	request3.open("GET", "https://stg2-account.sofmap.com/"+"login_linkage/pixel.aspx");
+	request3.withCredentials = true;
+	request3.send(null);
+
+    var request4 = new XMLHttpRequest();
+	request4.open("GET", "https://stg2-order.sofmap.com/"+"login_linkage/pixel.aspx");
+	request4.withCredentials = true;
+	request4.send(null);
+
+	var request5 = new XMLHttpRequest();
+	request5.open("GET", "https://stg2-account.sofmap.com/"+"apis/login_status.aspx");
+	request5.withCredentials = true;
+	request5.send(null);
+	</SCRIPT>
+	
+
+<!-- modal start p-id-modal-address-edit -->
+            <img src="/login/lksimg.aspx?lt=a9afa3c01053061c62df81e234e3ab02" width="1" height="1" border="0">
+
+            
+
+	<SCRIPT language="JavaScript">
+	var request = new XMLHttpRequest();
+	request.open("GET", "https://stg2-www.sofmap.com/"+"login_linkage/pixel.aspx");
+	request.withCredentials = true;
+	request.send(null);
+	
+	var request2 = new XMLHttpRequest();
+	request2.open("GET", "https://stg2-a.sofmap.com/"+"login_linkage/pixel.aspx");
+	request2.withCredentials = true;
+	request2.send(null);
+
+    var request3 = new XMLHttpRequest();
+	request3.open("GET", "https://stg2-account.sofmap.com/"+"login_linkage/pixel.aspx");
+	request3.withCredentials = true;
+	request3.send(null);
+
+    var request4 = new XMLHttpRequest();
+	request4.open("GET", "https://stg2-order.sofmap.com/"+"login_linkage/pixel.aspx");
+	request4.withCredentials = true;
+	request4.send(null);
+
+	var request5 = new XMLHttpRequest();
+	request5.open("GET", "https://stg2-account.sofmap.com/"+"apis/login_status.aspx");
+	request5.withCredentials = true;
+	request5.send(null);
+	</SCRIPT>
+	
+
+
+            <script src="/script/recaptcha.js?v=202603111750" type="text/javascript" defer></script>
+
+            <script>
+                var tokenRecaptcha = "";
+                function handleEvent(token){            
+                    tokenRecaptcha = token;
+                    $("#btn-login-temp").attr("style", "display: none;");
+                    $("#btn-login").attr("style", "display: flex;");    
+                    $("#mess-recaptcha").attr("style","display:none;");
+                }
+                function submitForm() {
+                    var token = tokenRecaptcha; 
+                    var  customerMailAddress = $("#customer_id").val();
+                    // START CALL API
+                    debugger;
+                    $.ajax({
+                        url: "https://stg2-account.sofmap.com/recaptcha/V2.aspx",
+                        timeout: 60000,
+                        dataType: "json",
+                        type: "POST",
+                        cache: false,
+                        data: {
+                            "t": "01", //01: LOGIN
+                            "m": customerMailAddress, // Replace this with the logic to get the email address
+                            "k": '6LfzlNMpAAAAAOFkhZAiJ3n5-McXUt4jWlSNlWeg',
+                            "g": token, // Assuming 'token' is already defined
+                            "u": window.location.href.substr(0, window.location.href.indexOf('?')),
+                            "r": window.location.search
+                        },
+                        contentType: "application/x-www-form-urlencoded; charset=UTF-8",
+                        beforeSend: function() {
+                            // Code to execute before sending the request (optional)
+                        },
+                        success: function(data) {
+                            // CALL API SUCCESS
+							// SOFMAP_EC_GEN5_TEST-1273: Submit login form when actived recaptcha V2.
+                            if(data.tokenProperties !== undefined && data.tokenProperties.valid == 'true' && data.riskAnalysis.score != "" && data.riskAnalysis.score >= 0.4){
+                                //TOKEN VALID , RECAPTCHA OK
+                                debugger;
+                                $("#recaptcha_site").val("LOGIN");
+                                $("#recaptcha_ver").val("2");
+                                $("#recaptcha_res").val(data.tokenProperties.valid);
+                                $("#recaptcha_scr").val(data.riskAnalysis.score);
+                                $("#recaptcha_err").val(data.tokenProperties.invalidReason);
+                                $("#recaptcha_cha_ts").val(data.tokenProperties.createTime);
+                                $("#recaptcha_hst").val(data.tokenProperties.hostname);
+                                $("#recaptcha_act").val(data.tokenProperties.action);
+								$('#form_login').attr('action', strTargetUrl);
+                                $("#form_login").submit();
+                            } else {
+                                //TOKEN INVALID , RECAPTCHA NG
+                                debugger;
+                                $("#msg-err-cb-recaptcha").attr("style","display:block;");
+                                $("#btn-login-temp").attr("style", "display: flex;");
+                                $("#btn-login").attr("style", "display: none;");
+                                console.log("Recaptcha failed! Try again!")
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            // CALL API FAIL
+                            $("#msg-err-cb-recaptcha").attr("style","display:block;");
+                            $("#btn-login-temp").attr("style", "display: flex;");
+                            $("#btn-login").attr("style", "display: none;");
+                            console.error(error);
+                        }
+                    });
+
+                }
+
+                function submitFormNonRecaptcha(){
+                    $("#form_login").submit();
+                }
+
+                document.querySelectorAll('*').forEach(el => {
+                    if (el.shadowRoot) {
+                        const target = el.shadowRoot.querySelector('picture.amazonpay-signin-button-sandbox-logo');
+                        if (target) {
+                        target.style.display = 'none';
+                        }
+                    }
+                });
+            </script>
+        </body>
+        </html>

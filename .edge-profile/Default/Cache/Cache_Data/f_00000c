@@ -1,0 +1,1211 @@
+﻿'use strict';
+
+/* =========================================
+  Swiper settings
+========================================= */
+
+// top page
+if (document.querySelectorAll('.swiper.p-swiper-top-kv-banner').length > 0) {
+  const swiperCheckedProduct = new Swiper('.swiper.p-swiper-top-kv-banner', {
+    slidesPerView: 'auto',
+    loopAdditionalSlides: 1,
+    centeredSlides: true,   // スライドを中央に配置
+    // preloadImages: false,
+    // lazy: {
+    //   loadPrevNext: true,
+    // },
+    // initialSlide: 0,        // 最初のスライド（1枚目）を中央にする
+    loop: true,            // 必要に応じてループを有効にする
+    autoplay: {
+      delay: 4000,
+    },
+    speed: 1000,
+    // spaceBetween: 12,
+    // resistanceRatio: 0, // バウンス不可
+    navigation: {
+      nextEl: '.swiper.p-swiper-top-kv-banner .swiper-button-next',
+      prevEl: '.swiper.p-swiper-top-kv-banner .swiper-button-prev',
+    },
+    pagination: {
+      el: '.swiper.p-swiper-top-kv-banner .swiper-pagination',
+      clickable: true, // ドットをクリック可能にする
+    },
+    breakpoints: {
+      660: {
+        spaceBetween: 12,
+      },
+      0: {
+        spaceBetween: 5,
+      },
+    },
+  });
+}
+
+// p-swiper-top-kv-banner-sp
+if (document.querySelectorAll('.swiper.p-swiper-top-kv-banner-sp').length > 0) {
+  const swiperProductDiff = new Swiper('.swiper.p-swiper-top-kv-banner-sp.swiper', {
+    slidesPerGroup: 1,
+    // slidesPerView: 1,
+    spaceBetween: 0,
+    resistanceRatio: 0, // バウンス不可
+    navigation: {
+      nextEl: '.swiper.p-swiper-top-kv-banner-sp .swiper-button-next',
+      prevEl: '.swiper.p-swiper-top-kv-banner-sp .swiper-button-prev',
+    },
+    loop: true,
+    watchOverflow: true,
+    autoplay: {
+      delay: 4000,
+    },
+    speed: 1000,
+  })
+}
+
+// p-swiper-top-ranking-sp
+if (document.querySelectorAll('.p-swiper-top-ranking-sp').length > 0) {
+  const swiperProductDiff = new Swiper('.p-swiper-top-ranking-sp.swiper', {
+    slidesPerGroup: 1,
+    // slidesPerView: 1.5,
+    spaceBetween: 0,
+    resistanceRatio: 0, // バウンス不可
+    // navigation: {
+    //   nextEl: '.p-swiper-top-ranking-sp .swiper-button-next',
+    //   prevEl: '.p-swiper-top-ranking-sp .swiper-button-prev',
+    // },
+    pagination: {
+      el: '.p-swiper-top-ranking-sp .swiper-pagination',
+    },
+    loop: true,
+    watchOverflow: true,
+  })
+}
+
+
+// col1half common
+if (document.querySelectorAll('.js-swiper-settings-col1half').length > 0) {
+
+  // Swiperの基本設定
+  const swiperSettingsCol1Half = {
+    centeredSlides: true,   // スライドを中央に配置
+    initialSlide: 0,      // 最初のスライド（1枚目）を中央にする
+    slidesPerGroup: 1,
+    slidesPerView: 1.5,
+    preloadImages: false,
+    lazy: {
+      loadPrevNext: true,
+    },
+    spaceBetween: 10,
+    resistanceRatio: 0, // バウンス不可
+    loop: true,
+    watchOverflow: true,
+    navigation: {
+      nextEl: '.js-swiper-settings-col1half .swiper-button-next',
+      prevEl: '.js-swiper-settings-col1half .swiper-button-prev',
+    },
+    pagination: {
+      el: '.js-swiper-settings-col1half .swiper-pagination',
+    },
+    autoplay: {
+      delay: 4000,
+    },
+    speed: 1000,
+  };
+
+  document.querySelectorAll('.js-swiper-settings-col1half').forEach((swiperEl, index) => {
+    // スライドの総数を取得
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+
+    // 自動再生オプション（各要素ごとに判定）
+    const swiperOptionsAutoplay = swiperEl.classList.contains('is-autoplay') ? {
+      autoplay: {
+        delay: 4000,
+      },
+      speed: 500,
+    } : {};
+
+    // Swiperの設定
+    const swiperInstance = new Swiper(swiperEl, {
+      ...swiperSettingsCol1Half,
+      ...swiperOptionsAutoplay, // autoplay設定を追加
+      loop: slideCount > swiperSettingsCol1Half.slidesPerView, // スライド数が多い場合のみループ
+      navigation: {
+        nextEl: swiperEl.querySelector('.swiper-button-next'), // 各スライダーに対して正しいボタンを使用
+        prevEl: swiperEl.querySelector('.swiper-button-prev'),
+      },
+      pagination: { // 1ページに複数共通スワイパーがある場合、ページ送りをつける場合はswiperを識別するためのIDが必要
+        el: `#${swiperEl.id} .swiper-pagination`, // 各スライダーのpaginationを指定
+        clickable: true, // ドットをクリック可能にする
+      }
+    });
+  });
+}
+
+
+// スライド幅を整数に設定する関数
+// 罫線デザインの場合、リサイズ時、横幅に端数があるとスライド幅のボーダーが表示されないことがある
+function setSlideWidthsToInteger() {
+  const slides = document.querySelectorAll('.swiper-slide');
+  slides.forEach(slide => {
+    const width = Math.floor(slide.offsetWidth);
+    slide.style.width = `${width}px`;
+  });
+}
+
+// ranking_list
+if (document.querySelectorAll('.js-swiper-settings-ranking-top').length > 0) {
+  const swiperSettingsRankingTop = {
+    slidesPerGroup: 5, //5枚ずつスライド
+    slidesPerView: 5,
+    // spaceBetween: 10,
+    spaceBetween: 7,
+    resistanceRatio: 0, // バウンス不可
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    loop: true,
+    pagination: {
+      el: ".swiper-pagination",
+      type: "fraction",
+    },
+    breakpoints: { // minで設定
+      1701: {
+        slidesPerGroup: 5,
+        slidesPerView: 5,
+      },
+      1501: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      1216: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+      },
+      1001: {
+        slidesPerGroup: 2,
+        slidesPerView: 2,
+      },
+      821: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+        spaceBetween: 10,
+        // freeMode: true,
+        // pagination: false,
+        scrollbar: {
+          el: '.swiper-scrollbar',
+          hide: false,
+        },
+      },
+      769: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+        spaceBetween: 10,
+      },
+      661: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+        spaceBetween: 10,
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2, // レイアウト的にこれは2個並び
+        spaceBetween: 10,
+      },
+    }
+  };
+
+  document.querySelectorAll('.js-swiper-settings-ranking-top').forEach((swiperEl, index) => {
+    // スライドの総数を取得
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+    // Swiperの設定
+    const swiperInstance = new Swiper(swiperEl, {
+      ...swiperSettingsRankingTop,
+      navigation: {
+        nextEl: `#${swiperEl.id} .swiper-button-next`,
+        prevEl: `#${swiperEl.id} .swiper-button-prev`,
+      },
+      pagination: {
+        el: `#${swiperEl.id} .swiper-pagination`,
+        type: 'fraction',
+      },
+      loop: slideCount > swiperSettingsRankingTop.slidesPerView, // スライドの数がloopの必要数より多い場合にtrue
+    });
+  });
+}
+
+
+// product_list checked
+if (document.querySelectorAll('.swiper.p-swiper-checked-product').length > 0) {
+  const swiperCheckedProduct = new Swiper('.swiper.p-swiper-checked-product', {
+    slidesPerView: 3.7,
+    spaceBetween: 25,
+    resistanceRatio: 0, // バウンス不可
+    navigation: {
+      nextEl: '.swiper.p-swiper-checked-product .swiper-button-next',
+      prevEl: '.swiper.p-swiper-checked-product .swiper-button-prev',
+    },
+    loop: false,
+    breakpoints: { // minで設定
+      1501: { slidesPerView: 3.5 },
+      1216: { slidesPerView: 2.5 },
+      1: { slidesPerView: 2.3 },
+    }
+  });
+
+}
+
+// product diff
+if (document.querySelectorAll('.swiper.p-swiper-product-diff__tbody').length > 0) {
+  // Swiperの初期化
+
+  const swiperProductDiffOptions = {
+    slidesPerView: 5.5,
+    resistanceRatio: 0, // バウンス不可
+    freeMode: {
+      enabled: false,
+      momentumRatio: 0.3,
+      momentumVelocityRatio: 0.35,
+    },
+    navigation: {
+      nextEl: '.swiper.p-swiper-product-diff__tbody .swiper-button-next',
+      prevEl: '.swiper.p-swiper-product-diff__tbody .swiper-button-prev',
+    },
+    breakpoints: { // minで設定
+      1501: { slidesPerView: 5.5 },
+      1216: { slidesPerView: 4.5 },
+      1001: { slidesPerView: 3.5 },
+      661: { slidesPerView: 2.5 },
+      1: { slidesPerView: 2.3 },
+    }
+  }
+
+
+
+  let swiperProductDiff = new Swiper('.swiper.p-swiper-product-diff__tbody', swiperProductDiffOptions);
+
+  // Swiperのスライドが変更されたときの処理
+  swiperProductDiff.on('slideChange', function () {
+    const $nextButton = document.querySelector('.swiper.p-swiper-product-diff__tbody .swiper-button-next');
+    const $swiperProductDiffElement = document.querySelector('.swiper.p-swiper-product-diff__tbody');
+    // swiper右端のグラデーション有無
+    if ($nextButton.classList.contains('swiper-button-disabled')) {
+      $swiperProductDiffElement.classList.add('no-gradient');
+    } else {
+      $swiperProductDiffElement.classList.remove('no-gradient');
+    }
+  });
+
+  // 高さを揃える関数
+  function setEqualHeight() {
+    // ページの load イベントと resize イベントに関数をバインド
+    window.addEventListener('load', handleHeightAlignment);
+    window.addEventListener('resize', handleHeightAlignment);
+
+    function handleHeightAlignment() {
+      // 一旦既存の高さ設定をクリア
+      document.querySelectorAll('.p-diff__td:not(.p-diff-spec__head), .p-swiper-product-diff__thead div:not(.p-diff-spec__head)').forEach(function (element) {
+        element.style.height = '';
+      });
+
+      // 各 .swiper-slide 内の .p-diff__td の高さを揃える
+      document.querySelectorAll('.swiper-slide').forEach(function (slide) {
+        slide.querySelectorAll('.p-diff__td').forEach(function (divElement, index) {
+          if (divElement.classList.contains('p-diff-spec__head')) return; // 高さ調整対象外
+
+          var allDivsWithSameIndex = document.querySelectorAll(`.swiper-slide .p-diff__td:nth-child(${index + 1})`);
+          var maxHeight = 0;
+
+          allDivsWithSameIndex.forEach(function (siblingDiv) {
+            if (!siblingDiv.classList.contains('p-diff-spec__head')) {
+              maxHeight = Math.max(maxHeight, siblingDiv.offsetHeight);
+            }
+          });
+
+          allDivsWithSameIndex.forEach(function (siblingDiv) {
+            if (!siblingDiv.classList.contains('p-diff-spec__head')) {
+              siblingDiv.style.height = `${maxHeight + 1}px`; // 1px補正
+            }
+          });
+        });
+      });
+
+      // .p-swiper-product-diff__thead の子要素の高さを揃える
+      document.querySelectorAll('.p-swiper-product-diff__thead').forEach(function (thead) {
+        thead.querySelectorAll('div').forEach(function (divElement, index) {
+          if (divElement.classList.contains('p-diff-spec__head')) return; // 高さ調整対象外
+
+          var allDivsWithSameIndex = document.querySelectorAll(`.p-swiper-product-diff__thead div:nth-child(${index + 1}), .swiper-slide .p-diff__td:nth-child(${index + 1})`);
+          var maxHeight = 0;
+
+          allDivsWithSameIndex.forEach(function (siblingDiv) {
+            if (!siblingDiv.classList.contains('p-diff-spec__head')) {
+              maxHeight = Math.max(maxHeight, siblingDiv.clientHeight);
+            }
+          });
+
+          allDivsWithSameIndex.forEach(function (siblingDiv) {
+            if (!siblingDiv.classList.contains('p-diff-spec__head')) {
+              siblingDiv.style.height = `${maxHeight + 1}px`; // 1px補正
+            }
+          });
+        });
+      });
+    }
+
+  }
+
+  // 高さを揃える関数を実行
+  setEqualHeight();
+
+  document.addEventListener('DOMContentLoaded', function () {
+
+    // orderを付与
+    document.querySelectorAll('.swiper.p-swiper-product-diff__tbody .swiper-slide').forEach(function (element, index) {
+      element.style.order = index + 1;
+    });
+
+    // 移動ボタンの状態を更新する関数
+    function updateButtonStates() {
+      document.querySelectorAll('.swiper.p-swiper-product-diff__tbody .swiper-slide').forEach(function (element) {
+        const order = parseInt(element.style.order);
+        const moveLeftButton = element.querySelector('.js-btn-diff-move-left');
+        const moveRightButton = element.querySelector('.js-btn-diff-move-right');
+
+        if (order === 1) {
+          moveLeftButton.classList.add('is-disabled');
+        } else {
+          moveLeftButton.classList.remove('is-disabled');
+        }
+
+        const maxOrder = document.querySelectorAll('.swiper.p-swiper-product-diff__tbody .swiper-slide').length;
+        if (order === maxOrder) {
+          moveRightButton.classList.add('is-disabled');
+        } else {
+          moveRightButton.classList.remove('is-disabled');
+        }
+      });
+    }
+
+    // 列を削除後のナビゲーションボタンの表示の有無
+    function updateNavigationButtons() {
+      const slidesPerView = swiperProductDiff.params.slidesPerView;
+      // 表示されているDOM要素のスライド数を取得
+      const visibleSlideCount = document.querySelectorAll('.swiper-slide').length;
+
+      // スライド数がslidesPerViewより多ければナビゲーションボタンを表示
+      if (slidesPerView >= 3.5) {
+        if (visibleSlideCount > slidesPerView) {
+          document.querySelector('.swiper-button-next').style.display = 'block';
+          document.querySelector('.swiper-button-prev').style.display = 'block';
+        } else {
+          document.querySelector('.swiper-button-next').style.display = 'none';
+          document.querySelector('.swiper-button-prev').style.display = 'none';
+        }
+      } else {
+        document.querySelector('.swiper-button-next').style.display = 'none';
+        document.querySelector('.swiper-button-prev').style.display = 'none';
+      }
+    }
+
+    // 順番を再割り当てする関数
+    function reorderSlides() {
+      const slides = document.querySelectorAll('.swiper.p-swiper-product-diff__tbody .swiper-slide');
+      slides.forEach((slide, index) => {
+        slide.style.order = index + 1;
+      });
+      updateButtonStates();
+    }
+
+
+    // 右へ移動
+    document.querySelectorAll('.js-btn-diff-move-right').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const element = button.closest('.swiper.p-swiper-product-diff__tbody .swiper-slide');
+        const currentOrder = parseInt(element.style.order);
+        const siblings = document.querySelectorAll('.swiper-slide');
+
+        siblings.forEach(function (sibling) {
+          const siblingOrder = parseInt(sibling.style.order);
+          if (siblingOrder === currentOrder + 1) {
+            sibling.style.order = siblingOrder - 1;
+          }
+        });
+
+        element.style.order = currentOrder + 1;
+        updateButtonStates();
+      });
+    });
+
+    // 左へ移動
+    document.querySelectorAll('.js-btn-diff-move-left').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const element = button.closest('.swiper.p-swiper-product-diff__tbody .swiper-slide');
+        const currentOrder = parseInt(element.style.order);
+        const siblings = document.querySelectorAll('.swiper-slide');
+
+        siblings.forEach(function (sibling) {
+          const siblingOrder = parseInt(sibling.style.order);
+          if (siblingOrder === currentOrder - 1) {
+            sibling.style.order = siblingOrder + 1;
+          }
+        });
+
+        element.style.order = currentOrder - 1;
+        updateButtonStates();
+      });
+    });
+
+    // 削除
+    document.querySelectorAll('.js-btn-diff-delete').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const element = button.closest('.swiper.p-swiper-product-diff__tbody .swiper-slide');
+        // 表示されているDOM要素のスライド数を取得
+        const visibleSlideCount = document.querySelectorAll('.swiper.p-swiper-product-diff__tbody .swiper-slide').length;
+
+        if (visibleSlideCount <= 2) {
+          alert(' 商品比較には商品を２つ以上選択する必要があります。');
+          return;
+        }
+
+        // 削除しつづけてhiddenエリアに潜ってコントロール不能になるのを回避
+        if (visibleSlideCount <= 4) {
+          // Swiperを破棄して再初期化
+          swiperProductDiff.destroy(true, true);
+          swiperProductDiff = new Swiper('.swiper.p-swiper-product-diff__tbody', swiperProductDiffOptions);
+          // console.log('再構築');
+        }
+
+        element.remove();
+        reorderSlides();
+        updateButtonStates();
+        updateNavigationButtons();
+
+      });
+    });
+
+    // 初回のボタン状態の更新
+    updateButtonStates();
+  });
+
+
+  // スライド幅を整数に
+  setSlideWidthsToInteger();
+  swiperProductDiff.on('resize', setSlideWidthsToInteger);
+
+
+} // if end
+
+
+function adjustTableOrInitSwiper() {
+  if (document.querySelectorAll('.swiper.p-swiper-recommend-diff').length > 0) {
+
+    // Swiperの初期化
+    const swiperTest = new Swiper('.swiper.p-swiper-recommend-diff', {
+      resistanceRatio: 0, // バウンス不可
+      freeMode: {
+        enabled: false,
+        momentumRatio: 0.3,
+        momentumVelocityRatio: 0.35,
+      },
+      navigation: {
+        nextEl: '.swiper.p-swiper-recommend-diff .swiper-button-next',
+        prevEl: '.swiper.p-swiper-recommend-diff .swiper-button-prev',
+      },
+      breakpoints: { // minで設定
+        1501: { slidesPerView: 4 },
+        1216: { slidesPerView: 3 },
+        1001: { slidesPerView: 2 },
+        767: { slidesPerView: 1 },
+      }
+    });
+
+
+    // 高さを揃える関数
+    function setEqualHeight() {
+      // ページの load イベントと resize イベントに関数をバインド
+      window.addEventListener('load', handleHeightAlignment);
+      window.addEventListener('resize', handleHeightAlignment);
+
+      function handleHeightAlignment() {
+        // 一旦既存の高さ設定をクリア
+        document.querySelectorAll('.p-diff__td, .thead .th').forEach(function (element) {
+          element.style.height = '';
+        });
+
+        // 各 .swiper-slide に対して処理を行う
+        document.querySelectorAll('.swiper-slide').forEach(function (slide) {
+          // 各 .swiper-slide 内の .p-diff__td 要素に対して処理を行う
+          slide.querySelectorAll('.p-diff__td').forEach(function (divElement, index) {
+            // 同じインデックスの要素を取得
+            var allDivsWithSameIndex = document.querySelectorAll('.swiper-slide .p-diff__td:nth-child(' + (index + 1) + ')');
+            var maxHeight = 0;
+
+            // 同じインデックスの要素の高さを比較して最大の高さを取得
+            allDivsWithSameIndex.forEach(function (siblingDiv) {
+              var height = siblingDiv.offsetHeight;
+              if (height > maxHeight) {
+                maxHeight = height;
+              }
+            });
+
+            // 最大の高さを持つ div 要素に height 属性を追加
+            allDivsWithSameIndex.forEach(function (siblingDiv) {
+              siblingDiv.style.height = maxHeight; // ボタンの位置がずれるので1px補正
+            });
+          });
+        });
+
+        // .thead の子要素に対しても同じ処理を行う
+        document.querySelectorAll('.thead').forEach(function (thead) {
+          thead.querySelectorAll('.th').forEach(function (thElement, index) {
+            // 同じインデックスの要素を取得
+            var allDivsWithSameIndex = document.querySelectorAll('.thead .th:nth-child(' + (index + 1) + '), .swiper-slide .p-diff__td:nth-child(' + (index + 1) + ')');
+            var maxHeight = 0;
+
+            // 同じインデックスの要素の高さを比較して最大の高さを取得
+            allDivsWithSameIndex.forEach(function (siblingDiv) {
+              var height = siblingDiv.clientHeight;
+              if (height > maxHeight) {
+                maxHeight = height;
+              }
+            });
+
+            // 最大の高さを持つ div 要素に height 属性を追加
+            allDivsWithSameIndex.forEach(function (siblingDiv) {
+              siblingDiv.style.height = maxHeight + 1 + 'px'; // ボタンの位置がずれるので1px補正
+            });
+          });
+        });
+      }
+    }
+
+    // 高さを揃える関数を実行
+    setEqualHeight();
+
+  }
+}
+
+
+document.addEventListener('DOMContentLoaded', adjustTableOrInitSwiper);
+window.addEventListener('resize', adjustTableOrInitSwiper);
+
+
+
+// product detail modal thumnail col8 
+if (document.querySelectorAll('#p-swiper-product-modal-thumbnail').length > 0) {
+
+  const swiperProductDiff = new Swiper('#p-swiper-product-modal-thumbnail.swiper', {
+    slidesPerView: 8,
+    spaceBetween: 10,
+    resistanceRatio: 0, // バウンス不可
+    navigation: {
+      nextEl: '#p-swiper-product-modal-thumbnail .swiper-button-next',
+      prevEl: '#p-swiper-product-modal-thumbnail .swiper-button-prev',
+    },
+    pagination: {
+      el: '#p-swiper-product-modal-thumbnail .swiper-pagination',
+      type: 'fraction',
+    },
+    // loop: true,
+    watchOverflow: true,
+    breakpoints: { // minで設定
+      1501: {
+        slidesPerView: 8,
+      },
+      1216: {
+        slidesPerView: 8,
+      },
+    }
+  });
+
+}
+
+// product detail col7
+if (document.querySelectorAll('.js-swiper-settings-col7').length > 0) {
+
+  const swiperSettingsCol7 = {
+    slidesPerGroup: 7,
+    slidesPerView: 7,
+    spaceBetween: 28,
+    resistanceRatio: 0, // バウンス不可
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    // loop: true,
+    // loopAdditionalSlides: 7,
+    watchOverflow: true,
+    breakpoints: { // minで設定
+      1501: {
+        slidesPerGroup: 7,
+        slidesPerView: 7,
+        // loopAdditionalSlides: 7,
+      },
+      1216: {
+        slidesPerGroup: 6,
+        slidesPerView: 6,
+        // loopAdditionalSlides: 6,
+      },
+      1001: {
+        slidesPerGroup: 5,
+        slidesPerView: 5,
+        // loopAdditionalSlides: 5,
+      },
+      661: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+        // loopAdditionalSlides: 4,
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2.3,
+        // loopAdditionalSlides: 1,
+        spaceBetween: 10,
+      },
+    }
+  };
+
+  document.querySelectorAll('.js-swiper-settings-col7').forEach((swiperEl, index) => {
+    // スライドの総数を取得
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+    // Swiperの設定
+    const swiperInstance = new Swiper(swiperEl, {
+      ...swiperSettingsCol7,
+      navigation: {
+        nextEl: `#${swiperEl.id} .swiper-button-next`,
+        prevEl: `#${swiperEl.id} .swiper-button-prev`,
+      },
+      pagination: {
+        el: `#${swiperEl.id} .swiper-pagination`,
+        type: 'fraction',
+      },
+      loop: slideCount > swiperSettingsCol7.slidesPerView, // スライドの数がloopの必要数より多い場合にtrue
+    });
+  });
+}
+
+
+// common col6 topページ用
+if (document.querySelectorAll('.js-swiper-settings-col6').length > 0) {
+  const swiperSettingsCol6 = {
+    initialSlide: 0,
+    slidesPerGroup: 6,
+    slidesPerView: 6,
+    resistanceRatio: 0,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    loop: false,
+    watchOverflow: true, //スライド数が足りない場合はスライダーを無効にする
+    breakpoints: {
+      1500: {
+        slidesPerGroup: 6,
+        slidesPerView: 6,
+      },
+      1216: {
+        slidesPerGroup: 5,
+        slidesPerView: 5,
+      },
+      1001: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      661: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+        pagination: {
+          el: '.swiper-pagination',
+          type: 'bullets',
+          clickable: true,
+        },
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2.3,
+        spaceBetween: 10,
+      },
+    }
+  };
+  // 【topページ用】
+  if (document.querySelectorAll('.view--pc.page--top').length > 0) {
+    const swiperTargets = [
+      '#p-swiper-top-recommend',
+      '#p-swiper-recently-viewed'
+    ];
+
+    let counts = [];
+
+    // 各セレクター毎にslide数を取得
+    swiperTargets.forEach(selector => {
+      const targetElement = document.querySelector(selector);
+      if (!targetElement) {
+        counts.push(0); // 要素が見つからなければカウントは 0 とする
+        return;
+      }
+      const swiperSlides = targetElement.querySelectorAll('.swiper-slide');
+      counts.push(swiperSlides.length);
+    });
+
+    const totalSlideCount = counts.reduce((a, b) => a + b, 0);
+    // console.log("各セレクターのスライド数:", counts);
+    // console.log("合計スライド数:", totalSlideCount);
+
+    // 合計で分岐
+    if (totalSlideCount >= 7) {
+      // console.log("合計が7以上");
+      // swiper適用
+    } else { // 合計が6以下の場合
+      // console.log("合計が6以下の場合の処理");
+      swiperTargets.forEach(selector => {
+        const targetElement = document.querySelector(selector);
+        if (!targetElement) return;
+
+        const container = targetElement.closest('.p-swiper-top-recommends__container');
+        if (container) {
+          container.classList.add('has-no-swiper');
+        }
+      });
+      // それぞれのスライド数に応じた分岐
+      if (counts[0] <= 3 && counts[1] <= 3) {
+        const targetElements = swiperTargets.map(selector => document.querySelector(selector));
+        targetElements.forEach(element => {
+          element?.querySelector('.swiper-wrapper')?.classList.add('is-col3');
+        });
+      } else if (counts[0] === 4 || counts[1] === 4) {
+        // どちらかが4の場合、4の方に is-col4、もう一方に is-col2 を追加
+        const targetElements = swiperTargets.map(selector => document.querySelector(selector));
+        const idx = counts.indexOf(4); // 4 が見つかった要素のインデックス
+        targetElements[idx]?.querySelector('.swiper-wrapper')?.classList.add('is-col4');
+        targetElements[1 - idx]?.querySelector('.swiper-wrapper')?.classList.add('is-col2');
+      } else if (counts[0] === 5 || counts[1] === 5) {
+        // どちらかが5の場合、5の方に is-col5、もう一方に is-col1 を追加
+        const targetElements = swiperTargets.map(selector => document.querySelector(selector));
+        const idx = counts.indexOf(5); // 5 が見つかった要素のインデックス
+        targetElements[idx]?.querySelector('.swiper-wrapper')?.classList.add('is-col5');
+        targetElements[1 - idx]?.querySelector('.swiper-wrapper')?.classList.add('is-col1');
+      }
+    }
+  }
+
+  //親要素に has-no-swiper クラスを持たないものだけを取得
+  const swiperContainers = Array.from(document.querySelectorAll('.js-swiper-settings-col6'))
+    .filter(container => !container.closest('.has-no-swiper'));
+
+
+  // 各SwiperコンテナのIDに対応するページネーションタイプを定義
+  const paginationTypes = {
+    'p-swiper-top-recommend': 'bullets',
+    'p-swiper-recently-viewed': 'bullets',
+    // 'example-swiper-container-2': 'fraction', // 分数形式
+  };
+
+
+  swiperContainers.forEach((swiperEl) => {
+    // スライドの総数を取得
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+    // data-space-between の値を取得
+    const spaceBetween = swiperEl.dataset.spaceBetween ? parseInt(swiperEl.dataset.spaceBetween, 10) : 28;
+
+    // SwiperコンテナのIDを取得
+    const swiperId = swiperEl.id;
+
+    // IDに対応するページネーションタイプを取得（デフォルトは'bullets'）
+    const paginationType = paginationTypes[swiperId] || 'bullets';
+
+    // Swiperの設定
+    new Swiper(swiperEl, {
+      ...swiperSettingsCol6,
+      spaceBetween: spaceBetween,
+      navigation: {
+        nextEl: `#${swiperId} .swiper-button-next`,
+        prevEl: `#${swiperId} .swiper-button-prev`,
+      },
+      pagination: {
+        el: `#${swiperId} .swiper-pagination`,
+        type: paginationType,
+        clickable: paginationType === 'bullets', // 'bullets'タイプの場合のみクリック可能にする
+      },
+      loop: slideCount > swiperSettingsCol6.slidesPerView,
+    });
+  });
+
+}
+
+
+
+
+
+
+// col6
+if (document.querySelectorAll('#p-swiper-others-bought').length > 0) {
+
+  const swiperSettingsOthersBought = new Swiper('#p-swiper-others-bought.swiper', {
+    slidesPerGroup: 6,
+    slidesPerView: 6,
+    spaceBetween: 28,
+    resistanceRatio: 0, // バウンス不可
+    navigation: {
+      nextEl: '#p-swiper-others-bought .swiper-button-next',
+      prevEl: '#p-swiper-others-bought .swiper-button-prev',
+    },
+    watchOverflow: true, //スライド数が足りない場合はスライダーを無効にする
+    breakpoints: { // minで設定
+      1501: {
+        slidesPerGroup: 6,
+        slidesPerView: 6,
+      },
+      1216: {
+        slidesPerGroup: 5,
+        slidesPerView: 5,
+      },
+      1001: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      661: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2.3,
+        spaceBetween: 10,
+      },
+    }
+  });
+
+}
+
+
+// common col5
+if (document.querySelectorAll('.js-swiper-settings-col5').length > 0) {
+  const swiperSettingsCol5 = {
+    initialSlide: 0,
+    slidesPerGroup: 6,
+    slidesPerView: 6,
+    resistanceRatio: 0,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    loop: false,
+    watchOverflow: true, //スライド数が足りない場合はスライダーを無効にする
+    breakpoints: {
+      1216: {
+        slidesPerGroup: 5,
+        slidesPerView: 5,
+      },
+      1001: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      661: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+        pagination: {
+          el: '.swiper-pagination',
+          type: 'bullets',
+          clickable: true,
+        },
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2.3,
+        spaceBetween: 10,
+      },
+    }
+  };
+
+  //親要素に has-no-swiper クラスを持たないものだけを取得
+  const swiperContainers = Array.from(document.querySelectorAll('.js-swiper-settings-col5'))
+    .filter(container => !container.closest('.has-no-swiper'));
+
+
+  // 各SwiperコンテナのIDに対応するページネーションタイプを定義
+  const paginationTypes = {
+    'p-swiper-top-recommend': 'bullets',
+    'p-swiper-recently-viewed': 'bullets',
+    // 'example-swiper-container-2': 'fraction', // 分数形式
+  };
+
+
+  swiperContainers.forEach((swiperEl) => {
+    // スライドの総数を取得
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+    // data-space-between の値を取得
+    const spaceBetween = swiperEl.dataset.spaceBetween ? parseInt(swiperEl.dataset.spaceBetween, 10) : 28;
+
+    // SwiperコンテナのIDを取得
+    const swiperId = swiperEl.id;
+
+    // IDに対応するページネーションタイプを取得（デフォルトは'bullets'）
+    const paginationType = paginationTypes[swiperId] || 'bullets';
+
+    // Swiperの設定
+    new Swiper(swiperEl, {
+      ...swiperSettingsCol5,
+      spaceBetween: spaceBetween,
+      navigation: {
+        nextEl: `#${swiperId} .swiper-button-next`,
+        prevEl: `#${swiperId} .swiper-button-prev`,
+      },
+      pagination: {
+        el: `#${swiperId} .swiper-pagination`,
+        type: paginationType,
+        clickable: paginationType === 'bullets', // 'bullets'タイプの場合のみクリック可能にする
+      },
+      loop: slideCount > swiperSettingsCol5.slidesPerView,
+    });
+  });
+
+}
+
+
+// col4
+if (document.querySelectorAll('#p-swiper-special-gift').length > 0 &&
+  !(document.body.classList.contains('view--pc') && document.body.classList.contains('page--product-detail'))) {
+
+  const swiperSettingsCol4 = new Swiper('#p-swiper-special-gift.swiper', {
+    slidesPerGroup: 4,
+    slidesPerView: 4,
+    spaceBetween: 40,
+    resistanceRatio: 0, // バウンス不可
+    navigation: {
+      nextEl: '#p-swiper-special-gift .swiper-button-next',
+      prevEl: '#p-swiper-special-gift .swiper-button-prev',
+    },
+    pagination: {
+      el: '#p-swiper-special-gift .swiper-pagination',
+      type: 'fraction',
+    },
+    loop: false,
+    watchOverflow: true,
+    breakpoints: { // minで設定
+      1501: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      1216: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+      },
+      1001: {
+        slidesPerGroup: 3,
+        slidesPerView: 3,
+      },
+      661: {
+        slidesPerGroup: 2,
+        slidesPerView: 2,
+      },
+      1: {
+        slidesPerGroup: 2,
+        slidesPerView: 2.3,
+        spaceBetween: 15,
+      },
+    }
+  });
+
+}
+
+// col4
+if (document.querySelectorAll('.view--pc.page--product-detail #p-swiper-special-gift').length > 0) {
+
+  const swiperSettingsCol4 = new Swiper('#p-swiper-special-gift.swiper', {
+    slidesPerGroup: 4,
+    slidesPerView: 4,
+    spaceBetween: 40,
+    resistanceRatio: 0, // バウンス不可
+    navigation: {
+      nextEl: '#p-swiper-special-gift .swiper-button-next',
+      prevEl: '#p-swiper-special-gift .swiper-button-prev',
+    },
+    pagination: {
+      el: '#p-swiper-special-gift .swiper-pagination',
+      type: 'fraction',
+    },
+    loop: false,
+    watchOverflow: true, //スライド数が足りない場合はスライダーを無効にする
+    breakpoints: { // minで設定
+      1501: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+        spaceBetween: 40,
+      },
+      1216: {
+        slidesPerGroup: 4,
+        slidesPerView: 4,
+        spaceBetween: 40,
+      },
+      // 1001: {
+      //   slidesPerGroup: 3,
+      //   slidesPerView: 3,
+      // },
+      // 661: {
+      //   slidesPerGroup: 2,
+      //   slidesPerView: 2,
+      // },
+      // 1: {
+      //   slidesPerGroup: 2,
+      //   slidesPerView: 2.25,
+      //   spaceBetween: 15,
+      // },
+    }
+  });
+
+}
+
+// col3
+if (document.querySelectorAll('#p-swiper-top-card-col3').length > 0) {
+
+  // Swiperの基本設定
+  const swiperSettingsCol3 = {
+    slidesPerGroup: 1,
+    slidesPerView: 3,
+    spaceBetween: 25,
+    resistanceRatio: 0, // バウンス不可
+    watchOverflow: true,
+    breakpoints: { // minで設定
+      // 必要に応じて追加
+    }
+  };
+
+  document.querySelectorAll('#p-swiper-top-card-col3').forEach((swiperEl, index) => {
+    // スライドの総数を取得
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+
+    // 自動再生オプション（各要素ごとに判定）
+    const swiperOptionsAutoplay = swiperEl.classList.contains('is-autoplay') ? {
+      autoplay: {
+        delay: 4000,
+      },
+      speed: 500,
+    } : {};
+
+    // Swiperの設定
+    const swiperInstance = new Swiper(swiperEl, {
+      ...swiperSettingsCol3,
+      ...swiperOptionsAutoplay, // autoplay設定を追加
+      loop: slideCount > swiperSettingsCol3.slidesPerView, // スライド数が多い場合のみループ
+      navigation: {
+        nextEl: swiperEl.querySelector('.swiper-button-next'), // 各スライダーに対して正しいボタンを使用
+        prevEl: swiperEl.querySelector('.swiper-button-prev'),
+      },
+      pagination: {
+        el: swiperEl.querySelector('.swiper-pagination'), // 各スライダーのpaginationを指定
+        type: 'fraction',
+      }
+    });
+  });
+}
+
+// col2
+if (document.querySelectorAll('.js-swiper-settings-col2').length > 0) {
+
+  const swiperSettingsCol2 = new Swiper('.js-swiper-settings-col2.swiper', {
+    slidesPerGroup: 2,
+    slidesPerView: 2,
+    spaceBetween: 10,
+    resistanceRatio: 0, // バウンス不可
+    navigation: {
+      nextEl: '.js-swiper-settings-col2 .swiper-button-next',
+      prevEl: '.js-swiper-settings-col2 .swiper-button-prev',
+    },
+    pagination: {
+      el: '.js-swiper-settings-col2 .swiper-pagination',
+    },
+    loop: true,
+    watchOverflow: true,
+  });
+
+}
+
+// common col2 IDあり
+// if (document.querySelectorAll('.js-swiper-settings-col2').length > 0) {
+
+//   const swiperSettingsCol2 = {
+//     slidesPerGroup: 2,
+//     slidesPerView: 2,
+//     spaceBetween: 28,
+//     resistanceRatio: 0, // バウンス不可
+//     navigation: {
+//       nextEl: '.swiper-button-next',
+//       prevEl: '.swiper-button-prev',
+//     },
+//     watchOverflow: true,
+//     pagination: {
+//       el: '.swiper-pagination',
+//       clickable: true, // ドットをクリック可能にする
+//     },
+//     breakpoints: { // minで設定
+//       1: {
+//         slidesPerGroup: 2,
+//         slidesPerView: 2,
+//         // loopAdditionalSlides: 1,
+//         spaceBetween: 10,
+//       },
+//     }
+//   };
+
+//   document.querySelectorAll('.js-swiper-settings-col2').forEach((swiperEl, index) => {
+//     // スライドの総数を取得
+//     const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+//     // Swiperの設定
+//     const swiperInstance = new Swiper(swiperEl, {
+//       ...swiperSettingsCol2,
+//       navigation: {
+//         nextEl: `#${swiperEl.id} .swiper-button-next`,
+//         prevEl: `#${swiperEl.id} .swiper-button-prev`,
+//       },
+//       pagination: {
+//         el: `#${swiperEl.id} .swiper-pagination`,
+//       },
+//       loop: slideCount > swiperSettingsCol2.slidesPerView, // スライドの数がloopの必要数より多い場合にtrue
+//     });
+//   });
+// }
+
+// col1 common
+if (document.querySelectorAll('.js-swiper-settings-col1').length > 0) {
+
+  // Swiperの基本設定
+  const swiperSettingsCol1 = {
+    slidesPerGroup: 1,
+    slidesPerView: 1,
+    spaceBetween: 0,
+    resistanceRatio: 0, // バウンス不可
+    watchOverflow: true,
+    breakpoints: { // minで設定
+      // 必要に応じて追加
+    }
+  };
+
+  document.querySelectorAll('.js-swiper-settings-col1').forEach((swiperEl, index) => {
+    // スライドの総数を取得
+    const slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
+
+    // 自動再生オプション（各要素ごとに判定）
+    const swiperOptionsAutoplay = swiperEl.classList.contains('is-autoplay') ? {
+      autoplay: {
+        delay: 4000,
+      },
+      speed: 500,
+    } : {};
+
+    // Swiperの設定
+    const swiperInstance = new Swiper(swiperEl, {
+      ...swiperSettingsCol1,
+      ...swiperOptionsAutoplay, // autoplay設定を追加
+      loop: slideCount > swiperSettingsCol1.slidesPerView, // スライド数が多い場合のみループ
+      navigation: {
+        nextEl: swiperEl.querySelector('.swiper-button-next'), // 各スライダーに対して正しいボタンを使用
+        prevEl: swiperEl.querySelector('.swiper-button-prev'),
+      },
+      pagination: {
+        el: `#${swiperEl.id} .swiper-pagination`, // 各スライダーのpaginationを指定
+      }
+    });
+  });
+}
+
+

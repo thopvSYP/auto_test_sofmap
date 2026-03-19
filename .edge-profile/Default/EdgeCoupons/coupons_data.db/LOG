@@ -1,0 +1,5 @@
+2026/03/18-16:37:17.012 4f6c Creating DB C:\Users\PhamVanTho\Downloads\auto_test_sofmap\.edge-profile\Default\EdgeCoupons/coupons_data.db since it was missing.
+2026/03/18-16:37:17.020 4f6c Reusing MANIFEST C:\Users\PhamVanTho\Downloads\auto_test_sofmap\.edge-profile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/03/18-16:37:17.028 6cf8 Level-0 table #5: started
+2026/03/18-16:37:17.033 6cf8 Level-0 table #5: 681601 bytes OK
+2026/03/18-16:37:17.038 6cf8 Delete type=0 #3
