@@ -32,23 +32,33 @@ async function performLogin(): Promise<void> {
 
   try {
     await page.goto(`${baseURL}/index.aspx`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(2000);
 
-    // Kiểm tra nếu đã login sẵn từ session cũ
-    const logoutElement = page.getByText('ログアウト').first();
-    if (await logoutElement.isVisible({ timeout: 3000 }).catch(() => false)) {
+    // Kiểm tra đã login sẵn: hover menu → tìm link ログアウト
+    const memberMenuArea = page.locator('xpath=/html/body/header/div[1]/div/div[1]/div[2]');
+    await memberMenuArea.waitFor({ state: 'visible', timeout: 10000 });
+    await memberMenuArea.hover();
+    await page.waitForTimeout(1000);
+
+    const logoutLink = page.getByRole('link', { name: 'ログアウト' }).first();
+    if (await logoutLink.isVisible({ timeout: 3000 }).catch(() => false)) {
       console.log('✅ Đã đăng nhập sẵn từ session trước!');
       await context.storageState({ path: AUTH_FILE });
       return;
     }
+
+    // Đóng dropdown trước khi login
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(500);
 
     while (true) {
       const memberMenu = page.getByText('会員ログイン').first();
       await memberMenu.waitFor({ state: 'visible', timeout: 10000 });
       await memberMenu.hover();
 
-      const loginLink = page.getByRole('link', { name: 'ログイン' }).first();
-      await loginLink.waitFor({ state: 'visible' });
-      await loginLink.click();
+      const loginLinkBtn = page.getByRole('link', { name: 'ログイン' }).first();
+      await loginLinkBtn.waitFor({ state: 'visible' });
+      await loginLinkBtn.click();
       await page.waitForLoadState('domcontentloaded');
 
       const emailInput = page.getByPlaceholder('メールアドレス(ID)');
@@ -78,9 +88,13 @@ async function performLogin(): Promise<void> {
       break;
     }
 
+    // Xác nhận login thành công: hover menu → kiểm tra ログアウト
     await page.waitForTimeout(2000);
-    const finalLogout = page.getByText('ログアウト').first();
-    await expect(finalLogout).toBeVisible({ timeout: 15000 });
+    await memberMenuArea.hover();
+    await page.waitForTimeout(1000);
+
+    const finalLogoutLink = page.getByRole('link', { name: 'ログアウト' }).first();
+    await expect(finalLogoutLink).toBeVisible({ timeout: 15000 });
 
     console.log('✅ Login thành công!');
     await context.storageState({ path: AUTH_FILE });
@@ -155,11 +169,12 @@ test('Scenario: Order sản phẩm trên Sofmap', async ({ page }) => {
 
   for (let i = 1; i <= MAX_PRODUCT_ATTEMPTS; i++) {
     console.log(`📌 Bước 6: Chọn sản phẩm thứ ${i}...`);
-    const productImage = page.locator(
-      `xpath=/html/body/div[3]/div/main/div/section/ol/li[${i}]/div[1]/div[1]/a/img`
+    // Click vào thẻ <a> cha thay vì <img> (tránh lỗi lazy-load nằm ngoài viewport)
+    const productLink = page.locator(
+      `xpath=/html/body/div[3]/div/main/div/section/ol/li[${i}]/div[1]/div[1]/a`
     );
-    await productImage.scrollIntoViewIfNeeded({ timeout: 15000 });
-    await productImage.click({ force: true });
+    await productLink.scrollIntoViewIfNeeded({ timeout: 15000 });
+    await productLink.click();
     await page.waitForLoadState('domcontentloaded');
 
     console.log('📌 Bước 7: Thêm sản phẩm vào giỏ hàng...');
